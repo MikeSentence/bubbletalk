@@ -1,7 +1,7 @@
 {
-  "name": "连读教练 · 英语听说跟读训练",
-  "short_name": "连读教练",
-  "description": "拆解老外高频口语句的连读听感，慢速/常速跟读、录音纠音、听力测验，数据存在本机。",
+  "name": "泡泡听说 BubbleTalk · 英语听说跟读训练",
+  "short_name": "泡泡听说",
+  "description": "泡泡听说 BubbleTalk：拆解老外高频口语句的连读听感，慢速/常速跟读、录音纠音、听力测验，数据存在本机。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./index.html",

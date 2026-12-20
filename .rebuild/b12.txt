@@ -1,0 +1,75 @@
+816|05|the happiest person in the world|世上最幸福的人|She looks like the happiest person in the world.|她看起来是世上最幸福的人。|Winning makes me the happiest person in the world.|赢了让我成了世上最幸福的人。
+817|07|sit up all night|熬通宵|Don't sit up all night playing games.|别通宵打游戏。|He will sit up all night to finish the work.|他会熬通宵把活干完。
+818|01,04|see each other again|再次见面|It was great meeting you — hope we can see each other again.|很高兴认识你——希望还能再见。|We should see each other again soon.|我们找时间再见一面吧。
+819|13|playing football on the playground|在操场踢球|The boys are playing football on the playground.|男孩们正在操场上踢足球。|We watched them playing football on the playground.|我们看他们在操场上踢球。
+820|15|have a meeting|开会|We will have a meeting at three.|我们三点开会。|They are going to have a meeting tomorrow.|他们明天要开会。
+821|08,06|details about clearance|通关细节|Can you give me some details about clearance?|你能给我讲讲通关的细节吗？|He explained the details about clearance to us.|他给我们解释了通关的细节。
+822|09|a continuous supply of blood|持续供血|The body needs a continuous supply of blood.|身体需要持续的血液供应。|A continuous supply of blood keeps the brain working.|持续的供血让大脑保持运转。
+823|05|made him feel comfortable|让他感到舒服|Her kind words made him feel comfortable.|她亲切的话让他感到很舒服。|The warm room made him feel comfortable.|暖和的房间让他觉得很舒服。
+824|14|other than what you think|与你想的不同|The result is quite other than what you think.|结果和你以为的完全不同。|The answer is quite other than what you think.|答案跟你想的不一样。
+825|13|stopped talking|停止交谈|They stopped talking when their boss came in.|老板进来时他们停止了交谈。|The kids stopped talking at once.|孩子们立刻不说话了。
+826|05|the examination being over|考试结束|We were glad of the examination being over and went out to celebrate.|考试结束我们很高兴，出去庆祝了。|She felt glad of the examination being over.|考试结束了她很开心。
+827|17|by far the largest|目前最大的|It is by far the largest cake I've ever seen.|这是我见过的最大的蛋糕。|This is by far the largest room in the hotel.|这是酒店里目前最大的房间。
+828|16|whichever you choose|无论你选哪个|Whichever you choose, I'll support you.|不管你选哪个，我都支持你。|Whichever you choose, the result is the same.|无论你选哪个，结果都一样。
+829|03,06|connect this wire|连接这根电线|Can you connect this wire to the TV for me?|你能帮我把这根电线接到电视上吗？|Connect this wire to the television first.|先把这根电线接到电视上。
+830|05|impressed on my memory|铭记在我的记忆里|That day is strongly impressed on my memory.|那一天深深印在我的记忆里。|The story was strongly impressed on my memory.|那个故事深深铭刻在我的记忆中。
+831|08,06|the right bus for|去……的正确公交|Excuse me, is this the right bus for downtown?|打扰一下，这趟车是去市中心的吗？|Am I on the right bus for the airport?|我坐的是去机场的车吗？
+832|14|is covered with forest|被森林覆盖|Half of the mountain is covered with forest.|这座山有一半被森林覆盖。|Much of the land is covered with forest.|这片土地大部分被森林覆盖。
+833|13|arguing over|为……争论|They are arguing over where to eat.|他们正为去哪儿吃饭争论。|Stop arguing over small things.|别为小事争论了。
+834|03,06|wait a moment|等一下|Wait a moment, I'm on the phone.|稍等，我在接电话。|Could you wait a moment, please?|请您稍等一下好吗？
+835|10|waiting for the elevator|等电梯|We can take the stairs instead of waiting for the elevator.|我们可以走楼梯，不用等电梯。|Waiting for the elevator takes forever.|等电梯要等半天。
+836|19|a clear conscience laughs at false accusation|问心无愧|Stay calm — a clear conscience laughs at false accusation.|沉住气——问心无愧，无端指责一笑置之。|He never worries; a clear conscience laughs at false accusation.|他从不担心，问心无愧便不怕诬告。
+837|09|a headache|头疼|I have a headache after staring at the screen.|盯着屏幕看久了，我头疼。|She has a headache and needs to rest.|她头疼，需要休息。
+838|05|glared at|怒视|She glared at him and walked away.|她怒视着他走开了。|He glared at the noisy kid.|他怒视着那个吵闹的孩子。
+839|02|assure you that|向你保证|I assure you that the food is safe.|我向你保证食物是安全的。|Let me assure you that everything is fine.|我向你保证一切都好。
+840|08|can't afford to|负担不起|We can't afford to buy a new car.|我们买不起新车。|She can't afford to take a holiday.|她没法负担一次假期。
+841|18|so that I could|以便我能够|I spoke slowly so that I could be understood.|我说得很慢，好让别人听懂。|I hurried so that I could catch the train.|我赶路以便能赶上火车。
+842|05|some rather bad news|一些坏消息|I have some rather bad news about the project.|关于这个项目我有些坏消息。|There's some rather bad news from the hospital.|医院那边传来一些坏消息。
+843|04|the right thing at the right time|在合适的时候说合适的话|Say the right thing at the right time.|在合适的时候说合适的话。|It's about the right thing at the right time.|关键是在合适的时机说合适的话。
+844|18|no wonder|难怪|No wonder you're tired, you worked all night.|难怪你累，你熬了一整夜。|No wonder he's late, the traffic is terrible.|难怪他迟到，路上堵得厉害。
+845|03,06,10|call me back|给我回电话|Could you ask her to call me back?|你能让她给我回个电话吗？|Tell him to call me back later.|让他晚点给我回电话。
+846|14|in the swimming pool|在游泳池里|The kids are playing in the swimming pool.|孩子们正在游泳池里玩。|It's too crowded in the swimming pool.|游泳池里太挤了。
+847|07|work hard to support|努力工作养活|They have to work hard to support their family.|他们必须努力工作养家。|My parents work hard to support the family.|我父母努力工作养活一家人。
+848|19|kill two birds with one stone|一举两得|He can kill two birds with one stone by working from home.|在家办公，他能一举两得。|This way, we can kill two birds with one stone.|这样我们就能一举两得。
+849|09,06|taking medicine|吃药|He is taking medicine for his cough.|他正在吃止咳药。|Are you taking medicine for the pain?|你在吃止痛药吗？
+850|03,06|go to a dancing party with me|和我一起去舞会|Will you go to a dancing party with me on Saturday?|周六能和我一起去参加舞会吗？|Come on, go to a dancing party with me.|来吧，和我一起去舞会。
+851|13|drop in|顺便拜访|Drop in anytime you're free.|有空随时来坐坐。|Feel free to drop in for coffee.|随时欢迎顺路来喝杯咖啡。
+852|05|talking so frankly|说得这么直白|He was upset by her talking so frankly.|她说话这么直白，让他很不舒服。|Talking so frankly may hurt some people.|说得太直可能会伤到人。
+853|08,06|by air or by train|坐飞机还是坐火车|Will you travel by air or by train?|你坐飞机去还是坐火车去？|We can go by air or by train.|我们可以坐飞机也可以坐火车。
+854|05|how glad I am|我有多高兴|You can't imagine how glad I am to see you.|你想象不到见到你我有多高兴。|How glad I am that you came!|你来了我太高兴了！
+855|16,04|keep his promise|守信|A man should keep his promise.|男人应当信守诺言。|He failed to keep his promise.|他没能信守承诺。
+856|16|even if she doesn't love me|即使她不爱我|Even if she doesn't love me, I'll still be her friend.|即使她不爱我，我还是会做她的朋友。|I'll keep waiting, even if she doesn't love me.|即使她不爱我，我也会一直等下去。
+857|02|did not accept it|没有接受|She got the job offer but did not accept it.|她拿到了录用通知，但没有接受。|I did not accept it because I was too busy.|我没接受是因为太忙了。
+858|16|bothered by English|为英语烦恼|Don't be bothered by English grammar.|别为英语语法烦恼。|He is always bothered by English tests.|他总为英语考试发愁。
+859|16|fail to pass the exam|考试不及格|He studied hard so he wouldn't fail to pass the exam.|他努力学习，免得考试不及格。|Many students fail to pass the exam each year.|每年都有很多学生考试不及格。
+860|15|hanging the lamp from the ceiling|把灯吊在天花板上|They are hanging the lamp from the ceiling.|他们正把灯往天花板上吊。|We talked about hanging the lamp from the ceiling.|我们讨论了把灯吊在天花板上的事。
+861|17|more important to be healthy|健康更重要|It is more important to be healthy than to be thin.|健康比瘦更重要。|Remember, it is more important to be healthy.|记住，健康更重要。
+862|14|the world was flat|地球是平的|People once believed the world was flat.|人们曾相信地球是平的。|He told us that the world was flat.|他跟我们说地球是平的。
+863|19|old tunes are sweetest and old friends are surest|老友最可靠|My grandma says old tunes are sweetest and old friends are surest.|我奶奶说老调最甜美，老友最可靠。|Old tunes are sweetest and old friends are surest, don't forget your old pals.|老调最甜，老友最真，别忘了老朋友。
+864|02|doesn't like swimming|不喜欢游泳|He doesn't like swimming in cold water.|他不喜欢在冷水里游泳。|She says she doesn't like swimming at all.|她说她一点也不喜欢游泳。
+865|14|guards the liberty|保障自由|The law guards the liberty of every citizen.|法律保障每个公民的自由。|Free speech guards the liberty of the people.|言论自由捍卫人民的自由。
+866|09|examined the soldier's wound|检查战士的伤口|The nurse examined the soldier's wound.|护士检查了战士的伤口。|They examined the soldier's wound under the light.|他们在灯下仔细检查了战士的伤口。
+867|17|the harder I study|我越努力|The harder I study, the better my grades get.|我越努力，成绩越好。|The harder I study, the more I learn.|我越用功，学到的越多。
+868|11|the sky was crystal clear|天空湛蓝|We went hiking when the sky was crystal clear.|天空湛蓝时我们去徒步了。|The sky was crystal clear after the rain.|雨后天空湛蓝清澈。
+869|11|in the rainy season|在雨季|The walls get wet in the rainy season.|雨季墙壁会返潮。|We stay indoors a lot in the rainy season.|雨季我们常待在室内。
+870|14|a part of our everyday life|我们日常生活的一部分|Phones are now a part of our everyday life.|手机现在是我们日常生活的一部分。|The internet has become a part of our everyday life.|互联网已成为我们日常生活的一部分。
+871|19|fool sometimes|有时犯傻|We are all a fool sometimes, so forgive yourself.|我们都有犯傻的时候，原谅自己吧。|Every man is a fool sometimes, but none at all times.|每个人都有犯傻的时候，但没有人永远愚蠢。
+872|05|dreamed of traveling|梦想去旅行|She dreamed of traveling around the world.|她梦想环游世界。|I dreamed of traveling by train across Europe.|我梦想坐火车穿越欧洲。
+873|16|I wish I were a bird|我要是一只鸟|I wish I were a bird so I could fly home.|我要是一只鸟就能飞回家了。|When I see planes, I wish I were a bird.|看到飞机时，我就希望自己是只鸟。
+874|14|made up her mind|下定决心|She hasn't made up her mind about the job.|这份工作她还没拿定主意。|Susan finally made up her mind to go.|苏珊终于下决心去了。
+875|04|do you good|对你有好处|A walk in the sun would do you good.|在阳光下散散步对你有好处。|Some fresh air will do you good.|呼吸点新鲜空气对你有好处。
+876|05|the days that I spent with you|和你一起度过的日子|I cherish the days that I spent with you.|我珍惜和你一起度过的日子。|I will never forget the days that I spent with you.|我永远不会忘记和你一起度过的日子。
+877|09|my nose is running|流鼻涕|I can't stop sneezing and my nose is running.|我喷嚏打个不停，还流鼻涕。|My nose is running and I keep sneezing.|我流鼻涕，还老打喷嚏。
+878|05|dreams of being|梦想成为|He dreams of being a doctor.|他梦想当医生。|She dreams of being on TV.|她梦想上电视。
+879|14|is covered by water|被水覆盖|Two thirds of the planet is covered by water.|地球的三分之二被水覆盖。|The low land is covered by water after the rain.|雨后低洼地被水淹没。
+880|10|knocking at the door|敲门|Someone is knocking at the door.|有人在敲门。|I heard someone knocking at the door.|我听见有人在敲门。
+881|08|take you to the hospital|带你去医院|This bus will take you to the hospital.|这趟车会带你去医院。|The taxi will take you to the hospital in ten minutes.|出租车十分钟就能送你去医院。
+882|13|celebrated his birthday|庆祝他的生日|We celebrated his birthday at a small restaurant.|我们在一家小餐馆给他过了生日。|The kids celebrated his birthday with cake and games.|孩子们吃蛋糕、做游戏，给他庆祝生日。
+883|13|misplaced this book|把这本书放错|I misplaced this book on the wrong shelf.|我把这本书放错书架了。|Someone misplaced this book in the kitchen.|有人把这本书错放到厨房了。
+884|12|a shameful part|可耻的角色|He played a shameful part in the cheating.|他在作弊事件中扮演了可耻的角色。|No one wants to play a shameful part.|没人愿意扮演不光彩的角色。
+885|02|as a matter of fact|事实上|As a matter of fact, I've never been there.|事实上，我从没去过那儿。|As a matter of fact, she's my sister.|事实上，她是我姐姐。
+886|12|speak against|直言反对|She is not afraid to speak against unfair rules.|她不怕公开反对不公平的规定。|Few people dare to speak against the boss.|很少有人敢直言反对老板。
+887|17|in spite of|尽管|In spite of the pain, he finished the race.|尽管很疼，他还是跑完了比赛。|They went out in spite of the cold.|尽管天冷，他们还是出门了。
+888|16|no matter what happened|不管发生什么|No matter what happened, she stayed calm.|不管发生什么，她都很镇定。|No matter what happened, we must stay together.|不管发生什么，我们都要在一起。
+889|14|the location of the hidden treasure|藏宝地点|The map shows the location of the hidden treasure.|这张地图标出了藏宝的地点。|They searched for the location of the hidden treasure.|他们寻找藏宝的地点。
+890|12|enjoys a quiet life|享受宁静生活|He enjoys a quiet life in the countryside.|他在乡下过着宁静的生活。|She enjoys a quiet life with her cat.|她带着猫，享受着宁静的生活。

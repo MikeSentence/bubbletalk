@@ -1,0 +1,32 @@
+966|18|for fear that|生怕/以免|She spoke softly for fear that the baby would wake up.|她轻声说话，生怕吵醒宝宝。|He didn't call for fear that she would be busy.|他没打电话，怕她在忙。
+967|07|regret to inform you|遗憾地通知你|We regret to inform you that your application was not successful.|我们遗憾地通知您，您的申请未通过。|I regret to inform you that the flight is canceled.|很遗憾地通知您，航班取消了。
+968|07|continue my learning|继续学习|I plan to continue my learning after graduation.|我打算毕业后继续学习。|I will continue my learning until I master it.|我会继续学习，直到掌握为止。
+969|14|one of the greatest poets|最伟大的诗人之一|Du Fu is one of the greatest poets in Chinese history.|杜甫是中国历史上最伟大的诗人之一。|He is one of the greatest poets of his time.|他是那个时代最伟大的诗人之一。
+970|07|taking over their jobs|取代他们的工作|Robots are taking over their jobs in the factory.|机器人在工厂里取代他们的工作。|People worry about machines taking over their jobs.|人们担心机器会抢走他们的工作。
+971|10|full of things she did not need|装满她不需要的东西|The drawer was full of things she did not need.|抽屉里塞满了她不需要的东西。|Her bag was full of things she did not need.|她的包里装满了她用不上的东西。
+972|05|did not annoy me|没让我生气|His joke did not annoy me at all.|他的玩笑一点也没让我生气。|The noise did not annoy me much.|那噪音没怎么烦到我。
+973|14|personal questions|私人问题|It's rude to ask personal questions.|问私人问题是不礼貌的。|She refused to answer personal questions.|她拒绝回答私人问题。
+974|16|as long as|只要|We can eat anywhere as long as it's cheap.|只要便宜，在哪儿吃都行。|You can go as long as you're home by ten.|只要十点前到家，你就可以去。
+975|05,06|get married so early|这么早结婚|They don't want to get married so early.|他们不想这么早结婚。|Why did you get married so early?|你们为什么这么早结婚？
+976|04|end this dependence|结束这种依赖|You should find a job and end this dependence.|你该找份工作，结束这种依赖。|She wanted to end this dependence on her family.|她想结束对家里的依赖。
+977|03,06|find out for me|帮我查查|Could you find out for me when the store opens?|你能帮我查查商店几点开门吗？|Please find out for me if the flight is on time.|请帮我查一下航班是否准点。
+978|07|chances of employment|就业机会|Good computer skills improve your chances of employment.|好的电脑技能能增加你的就业机会。|The course helps improve her chances of employment.|这门课程有助于提高她的就业机会。
+979|16|she'll blow her stack|她会大发雷霆|If you're late again, she'll blow her stack.|你再迟到，她会大发雷霆的。|Tell her the truth, or she'll blow her stack.|跟她说实话，不然她会暴跳如雷。
+980|01|grateful for information about|感激提供……的信息|I would be grateful for information about the course.|如能提供课程信息，我将不胜感激。|She would be grateful for information about the job.|如能提供这份工作的信息，她会很感激。
+981|18|because he was nervous|因为他紧张|He didn't speak because he was nervous.|他因为紧张没说话。|His hands shook because he was nervous.|他紧张得手直抖。
+982|01|shakes hands|握手|He always shakes hands when he meets a client.|他见客户时总是握手。|She shakes hands with everyone at the meeting.|她在会上和每个人握手。
+983|15|along the river bank|沿着河岸|We walked along the river bank at sunset.|日落时我们沿着河岸散步。|There is a path along the river bank.|沿着河岸有一条小路。
+984|18|results from|由……造成|His weight problem results from overeating.|他的体重问题源于吃得太多。|Much stress results from overwork.|很多压力来自过度劳累。
+985|17|have one thing in common|有一个共同点|The two plans have one thing in common.|这两个计划有一个共同点。|All the stories have one thing in common.|这些故事都有一个共同点。
+986|05|back clearly to me|清晰地浮现在我脑海|That summer comes back clearly to me.|那个夏天清晰地浮现在我脑海。|The scene still comes back clearly to me.|那场景至今仍清晰地浮现在我眼前。
+987|05|the most wonderful day of my life|我一生中最美好的一天|It was the most wonderful day of my life.|那是我一生中最美好的一天。|Today is the most wonderful day of my life.|今天是我一生中最美好的一天。
+988|05|waiting for my favorite songs|等着我最爱的歌|I spent the evening waiting for my favorite songs.|我一晚上都在等我最爱的歌。|I remember waiting for my favorite songs on the radio.|我记得那时守着收音机等最爱的歌。
+989|18|he'll go to see the film|他会去看那部电影|She says he'll go to see the film tonight.|她说他今晚会去看那部电影。|I think he'll go to see the film with us.|我想他会和我们一起去看那部电影。
+990|08|pay the fine|交罚款|You have to pay the fine before borrowing more books.|再借书之前你得先交清罚款。|He had to pay the fine for the lost book.|他得为弄丢的书交罚款。
+991|05|at the top of my voice|扯着嗓子|I had to shout at the top of my voice to be heard.|我得扯着嗓子喊才有人听见。|I called your name at the top of my voice.|我扯着嗓子喊你的名字。
+992|04|apply it to practice|把它应用于实践|Students should learn how to apply it to practice.|学生应该学会把它应用于实践。|It's hard to apply it to practice.|把它用到实践中很难。
+993|09,06|the most effective way to lose weight|最有效的减肥方法|Running is the most effective way to lose weight for me.|对我来说跑步是最有效的减肥方法。|What's the most effective way to lose weight?|最有效的减肥方法是什么？
+994|08|excluding hand luggage|不含手提行李|The allowance is 30 kilos, excluding hand luggage.|限额是 30 公斤，不含手提行李。|The weight limit is 23 kilos, excluding hand luggage.|重量限额是 23 公斤，手提行李除外。
+995|09|putting on a little weight|胖了一点|I've been putting on a little weight lately.|我最近胖了一点。|Don't worry, putting on a little weight is normal.|别担心，胖一点很正常。
+996|07|replacing people with computers|用电脑取代人|The factory is replacing people with computers.|工厂正用电脑取代人工。|Some worry about replacing people with computers.|有人担心用电脑取代人工。
+997|10|next to the refrigerator|冰箱旁边|I saw a mouse next to the refrigerator.|我看见冰箱旁边有只老鼠。|The cat is sleeping next to the refrigerator.|猫正在冰箱旁边睡觉。

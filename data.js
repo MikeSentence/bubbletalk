@@ -1,11 +1,11 @@
 /* ============================================================
- * 英语连读教练 · 高频口语句库
+ * 泡泡听说 BubbleTalk · 高频口语句库
  * ------------------------------------------------------------
  * 每条数据结构：
  *  id     唯一编号
  *  en     完整英文短句
  *  zh     中文意思
- *  cat    场景分类
+ *  cats   分类编号数组（可多个，编号见文件末尾 window.CATEGORIES 编码表；第 1 个为主分类）
  *  ipa    整句音标（美音）
  *  sound  中文近似谐音（只是辅助，不能当标准）
  *  words  逐词拆解：
@@ -22,7 +22,7 @@
 window.PHRASES = [
   /* ---------- 寒暄开场 ---------- */
   {
-    id: 1, cat: '寒暄开场',
+    id: 1, cats: ['01', '06'],
     en: "How's it going?", zh: '最近怎么样？/ 还好吗？',
     ipa: '/haʊz ɪt ˈɡoʊɪŋ/', sound: '豪-贼特-狗影',
     words: [
@@ -38,7 +38,7 @@ window.PHRASES = [
     tip: '这是最常见的打招呼，不是真的问「怎么去」，等于「你好吗」。回答 Good / Not bad / Same old 即可。'
   },
   {
-    id: 2, cat: '寒暄开场',
+    id: 2, cats: ['01', '06'],
     en: "What's up?", zh: '咋了？/ 最近如何？/ 有啥事？',
     ipa: '/wʌts ʌp/', sound: '瓦茨阿普',
     words: [
@@ -53,7 +53,7 @@ window.PHRASES = [
     tip: '既是打招呼，也可以是「出什么事了」。朋友之间随口一句，非常高频。'
   },
   {
-    id: 3, cat: '寒暄开场',
+    id: 3, cats: ['01'],
     en: 'Long time no see.', zh: '好久不见。',
     ipa: '/lɔːŋ taɪm noʊ siː/', sound: '龙-太姆-诺-西',
     words: [
@@ -69,7 +69,7 @@ window.PHRASES = [
     tip: '固定说法，语法上有点特别但老外天天用，见到很久没见的人就能说。'
   },
   {
-    id: 4, cat: '寒暄开场',
+    id: 4, cats: ['01'],
     en: 'Nice to meet you.', zh: '很高兴认识你。',
     ipa: '/naɪs tə miːt juː/', sound: '奈-斯特-米特-优',
     words: [
@@ -86,7 +86,7 @@ window.PHRASES = [
     tip: '初次见面标准句。注意 meet you 在快速口语里几乎都读成「米丘」。'
   },
   {
-    id: 5, cat: '寒暄开场',
+    id: 5, cats: ['01'],
     en: "I've heard a lot about you.", zh: '我听说过你很多事。/ 久仰大名。',
     ipa: '/aɪv hɜːrd ə lɑːt əbaʊt juː/', sound: '艾夫-赫德-阿-拉特-阿包特-优',
     words: [
@@ -106,7 +106,7 @@ window.PHRASES = [
 
   /* ---------- 请求询问 ---------- */
   {
-    id: 6, cat: '请求询问',
+    id: 6, cats: ['03', '06'],
     en: 'May I have a look?', zh: '我可以看一下吗？',
     ipa: '/meɪ aɪ hæv ə lʊk/', sound: '美-艾-哈夫-阿-卢克',
     words: [
@@ -124,7 +124,7 @@ window.PHRASES = [
     tip: '礼貌请求的标准开头。May I 比 Can I 更正式一点。你举的例子就是这个结构。'
   },
   {
-    id: 7, cat: '请求询问',
+    id: 7, cats: ['03', '06'],
     en: 'Can I get a coffee?', zh: '能给我来杯咖啡吗？',
     ipa: '/kən aɪ ɡet ə ˈkɔːfi/', sound: '肯-奈-盖-达-考费',
     words: [
@@ -142,7 +142,7 @@ window.PHRASES = [
     tip: '点单万能句。把 coffee 换成任何东西都能用：Can I get a water / a burger / a receipt?'
   },
   {
-    id: 8, cat: '请求询问',
+    id: 8, cats: ['03', '06'],
     en: 'Could you do me a favor?', zh: '能帮我个忙吗？',
     ipa: '/kʊd juː duː miː ə ˈfeɪvər/', sound: '库-揪-度-米-阿-费沃',
     words: [
@@ -161,7 +161,7 @@ window.PHRASES = [
     tip: '非常地道的求助开头。记住 Could you → 「库揪」，do me a → 「度米阿」。'
   },
   {
-    id: 9, cat: '请求询问',
+    id: 9, cats: ['03', '06'],
     en: 'Do you mind if I sit here?', zh: '我坐这儿你介意吗？',
     ipa: '/djuː maɪnd ɪf aɪ sɪt hɪr/', sound: '揪-迈恩-迪夫-艾-西特-希尔',
     words: [
@@ -181,7 +181,7 @@ window.PHRASES = [
     tip: '回答「不介意」要说 No, not at all / Go ahead，别用 Yes（那是介意）。'
   },
   {
-    id: 10, cat: '请求询问',
+    id: 10, cats: ['03', '06'],
     en: 'Can you give me a hand?', zh: '能搭把手吗？',
     ipa: '/kən juː ɡɪv miː ə hænd/', sound: '肯-优-给夫-米-阿-汉德',
     words: [
@@ -202,7 +202,7 @@ window.PHRASES = [
 
   /* ---------- 日常回应 ---------- */
   {
-    id: 11, cat: '日常回应',
+    id: 11, cats: ['02'],
     en: "I don't know.", zh: '我不知道。',
     ipa: '/aɪ doʊnt noʊ/', sound: '艾-冬特-诺',
     words: [
@@ -218,7 +218,7 @@ window.PHRASES = [
     tip: '注意 don’t 的 t 不发音，很多人听成 "don know"，这就是失爆。'
   },
   {
-    id: 12, cat: '日常回应',
+    id: 12, cats: ['02'],
     en: "That's fine.", zh: '没关系。/ 好的。',
     ipa: '/ðæts faɪn/', sound: '扎茨-饭',
     words: [
@@ -233,7 +233,7 @@ window.PHRASES = [
     tip: '既能表示「没关系」，也能表示「可以」，看语境。'
   },
   {
-    id: 13, cat: '日常回应',
+    id: 13, cats: ['02'],
     en: 'Sounds good.', zh: '听起来不错。/ 行啊。',
     ipa: '/saʊndz ɡʊd/', sound: '桑兹-古德',
     words: [
@@ -248,7 +248,7 @@ window.PHRASES = [
     tip: '表示同意的高频口语，比 OK 更自然。'
   },
   {
-    id: 14, cat: '日常回应',
+    id: 14, cats: ['02'],
     en: 'No big deal.', zh: '没什么大不了的。',
     ipa: '/noʊ bɪɡ diːl/', sound: '诺-必格-迪尔',
     words: [
@@ -264,7 +264,7 @@ window.PHRASES = [
     tip: '安慰别人或表示不在意，语气轻松。'
   },
   {
-    id: 15, cat: '日常回应',
+    id: 15, cats: ['02'],
     en: 'I was just saying.', zh: '我就是随口说说。',
     ipa: '/aɪ wəz dʒʌst ˈseɪɪŋ/', sound: '艾-沃兹-加斯特-赛影',
     words: [
@@ -282,7 +282,7 @@ window.PHRASES = [
 
   /* ---------- 表达想法 ---------- */
   {
-    id: 16, cat: '表达想法',
+    id: 16, cats: ['02'],
     en: 'I mean...', zh: '我是说……/ 我的意思是……',
     ipa: '/aɪ miːn/', sound: '艾-敏',
     words: [
@@ -297,7 +297,7 @@ window.PHRASES = [
     tip: '美国人说话超高频的口头填充，用来解释或修正自己前面说的话。'
   },
   {
-    id: 17, cat: '表达想法',
+    id: 17, cats: ['02'],
     en: 'You know what?', zh: '你知道吗？/ 我跟你说……',
     ipa: '/juː noʊ wʌt/', sound: '优-诺-瓦特',
     words: [
@@ -312,7 +312,7 @@ window.PHRASES = [
     tip: '开启一个话题或突然想到什么时的口头语，不是在真的问你知道什么。'
   },
   {
-    id: 18, cat: '表达想法',
+    id: 18, cats: ['02'],
     en: 'The thing is...', zh: '问题是……/ 事情是这样的……',
     ipa: '/ðə θɪŋ ɪz/', sound: '泽-星-一兹',
     words: [
@@ -327,7 +327,7 @@ window.PHRASES = [
     tip: '引出真正想说的重点或难处，非常地道。'
   },
   {
-    id: 19, cat: '表达想法',
+    id: 19, cats: ['02'],
     en: 'As far as I know...', zh: '据我所知……',
     ipa: '/əz fɑːr əz aɪ noʊ/', sound: '厄兹-发尔-厄兹-艾-诺',
     words: [
@@ -344,7 +344,7 @@ window.PHRASES = [
     tip: '表达「我了解到的信息是……」，给自己留余地。'
   },
   {
-    id: 20, cat: '表达想法',
+    id: 20, cats: ['02'],
     en: "What I'm saying is...", zh: '我想说的是……',
     ipa: '/wʌt aɪm ˈseɪɪŋ ɪz/', sound: '瓦特-艾姆-赛影-一兹',
     words: [
@@ -362,7 +362,7 @@ window.PHRASES = [
 
   /* ---------- 口语缩减（连读核心） ---------- */
   {
-    id: 21, cat: '口语缩减',
+    id: 21, cats: ['20', '15'],
     en: "I'm going to...", zh: '我打算……（口语 = I’m gonna）',
     ipa: '/aɪm ˈɡoʊɪŋ tə/', sound: '艾姆-狗影-特',
     words: [
@@ -378,7 +378,7 @@ window.PHRASES = [
     tip: '这是听不懂老外的头号原因：going to 几乎永远说成 gonna。'
   },
   {
-    id: 22, cat: '口语缩减',
+    id: 22, cats: ['20'],
     en: 'I want to...', zh: '我想……（口语 = I wanna）',
     ipa: '/aɪ wɑːnt tə/', sound: '艾-旺特-特',
     words: [
@@ -394,7 +394,7 @@ window.PHRASES = [
     tip: '和 gonna 一样必记。注意 want to 后面还有个 to，别漏掉语义。'
   },
   {
-    id: 23, cat: '口语缩减',
+    id: 23, cats: ['20'],
     en: "I've got to...", zh: '我必须……（口语 = I’ve gotta）',
     ipa: '/aɪv ɡɑːt tə/', sound: '艾夫-嘎特-特',
     words: [
@@ -410,7 +410,7 @@ window.PHRASES = [
     tip: 'gotta = have got to = must，语气比 must 更口语。'
   },
   {
-    id: 24, cat: '口语缩减',
+    id: 24, cats: ['20', '03'],
     en: 'Let me...', zh: '让我来……（口语 = lemme）',
     ipa: '/let miː/', sound: '莱特-米',
     words: [
@@ -425,7 +425,7 @@ window.PHRASES = [
     tip: '高频到几乎都读 lemme。听见 lemme 别懵，就是 let me。'
   },
   {
-    id: 25, cat: '口语缩减',
+    id: 25, cats: ['20'],
     en: 'Give me...', zh: '给我……（口语 = gimme）',
     ipa: '/ɡɪv miː/', sound: '给夫-米',
     words: [
@@ -440,7 +440,7 @@ window.PHRASES = [
     tip: 'gimme a second / gimme a break 都是超常用搭配。'
   },
   {
-    id: 26, cat: '口语缩减',
+    id: 26, cats: ['20'],
     en: 'Kind of...', zh: '有点儿……（口语 = kinda）',
     ipa: '/kaɪnd əv/', sound: '凯恩德-厄夫',
     words: [
@@ -457,7 +457,7 @@ window.PHRASES = [
 
   /* ---------- 出行购物 ---------- */
   {
-    id: 27, cat: '出行购物',
+    id: 27, cats: ['08', '06'],
     en: 'How much is this?', zh: '这个多少钱？',
     ipa: '/haʊ mʌtʃ ɪz ðɪs/', sound: '豪-马奇-一兹-贼斯',
     words: [
@@ -474,7 +474,7 @@ window.PHRASES = [
     tip: '购物必备。也可以简单说 How much?'
   },
   {
-    id: 28, cat: '出行购物',
+    id: 28, cats: ['08', '06'],
     en: "Where's the restroom?", zh: '洗手间在哪儿？',
     ipa: '/werz ðə ˈrestruːm/', sound: '外尔兹-泽-瑞斯特鲁姆',
     words: [
@@ -489,7 +489,7 @@ window.PHRASES = [
     tip: '美语用 restroom，英式常说 toilet / loo。'
   },
   {
-    id: 29, cat: '出行购物',
+    id: 29, cats: ['08'],
     en: "I'm just looking.", zh: '我随便看看。',
     ipa: '/aɪm dʒʌst ˈlʊkɪŋ/', sound: '艾姆-加斯特-卢king',
     words: [
@@ -504,7 +504,7 @@ window.PHRASES = [
     tip: '店员来搭话时，这句能礼貌地把他打发走。'
   },
   {
-    id: 30, cat: '出行购物',
+    id: 30, cats: ['02'],
     en: "It's up to you.", zh: '由你决定。/ 看你。',
     ipa: '/ɪts ʌp tə juː/', sound: '一茨-阿普-特-优',
     words: [
@@ -521,5 +521,26 @@ window.PHRASES = [
   }
 ];
 
-/* 场景分类顺序 */
-window.CATEGORIES = ['全部', '寒暄开场', '请求询问', '日常回应', '表达想法', '口语缩减', '出行购物'];
+/* 分类编码表：编号 -> 名称 / 说明。句子的 cats 数组存的就是这里的编号，可多个。 */
+window.CATEGORIES = [
+  { code: '01', name: '寒暄开场', desc: '打招呼、告别、道谢、祝福、请客、寒暄搭话' },
+  { code: '02', name: '应答表态', desc: '同意/反对、确认/否认、回应对方、给出看法' },
+  { code: '03', name: '请求帮助', desc: '请求、提供帮助、指令、提醒、邀约' },
+  { code: '04', name: '建议劝告', desc: '建议、劝告、鼓励、给主意（should / better / Let\'s / Don\'t…）' },
+  { code: '05', name: '情绪感受', desc: '喜怒哀乐、喜好、惊讶、遗憾、抱怨、感谢' },
+  { code: '06', name: '日常询问', desc: '提问、打听信息或看法（带问号的句子）' },
+  { code: '07', name: '工作学习', desc: '上班、求职、开会、校园、考试、学习' },
+  { code: '08', name: '出行购物', desc: '交通、问路、旅行、购物、价格、付款' },
+  { code: '09', name: '饮食健康', desc: '吃喝、点餐、生病、就医、运动、作息、减肥' },
+  { code: '10', name: '居家生活', desc: '家务、住房、邻居、宠物、家庭日常、打电话' },
+  { code: '11', name: '时间天气', desc: '时间、日期、日程、天气、季节' },
+  { code: '12', name: '人物描述', desc: '描写人的性格、外貌、能力、身份、关系' },
+  { code: '13', name: '做事过程', desc: '做某事、发生某个动作或事件' },
+  { code: '14', name: '状态描述', desc: '事物/情况是什么样、存在与否、性质判断' },
+  { code: '15', name: '计划打算', desc: '将来打算、决定、意图、安排' },
+  { code: '16', name: '假设条件', desc: '如果/只要/不管/即使/万一等条件与让步' },
+  { code: '17', name: '比较对照', desc: '比较、对比、差异、最…、倍数' },
+  { code: '18', name: '因果逻辑', desc: '因为/所以/导致/以便/难怪等因果与目的' },
+  { code: '19', name: '谚语格言', desc: '谚语、格言、固定说法、比喻' },
+  { code: '20', name: '口语缩减', desc: 'gonna / wanna / gotta / lemme / gimme / kinda 等缩读（精讲层）' }
+];

@@ -1,0 +1,75 @@
+891|14|close to a million|接近一百万|The cost is close to a million dollars.|费用接近一百万美元。|The number of visitors is close to a million.|游客数量接近一百万。
+892|07|prohibited from smoking|禁止吸烟|Students are prohibited from smoking.|学生禁止吸烟。|You are prohibited from smoking anywhere in the building.|整栋楼内禁止吸烟。
+893|18|brings new problems|带来新问题|Fast growth brings new problems.|快速发展带来新问题。|Success often brings new problems.|成功常常带来新的问题。
+894|14|appears to be your friend|看起来是你的朋友|She appears to be your friend, but be careful.|她看起来是你的朋友，但要当心。|He appears to be your friend on the surface.|他表面上看起来像是你的朋友。
+895|09|I am so full|我太饱了|No thanks, I am so full I can't move.|不吃了，我饱得动不了了。|I am so full, but that cake looks great.|我吃得太撑了，可那蛋糕看着真诱人。
+896|14|the other is|另一个是|I have two brothers. One is a teacher, the other is a doctor.|我有两个兄弟，一个是老师，另一个是医生。|One bag is mine, the other is hers.|一个包是我的，另一个是她的。
+897|08|overdue|逾期|Your library books are three days overdue.|你借的书已经逾期三天了。|The rent is three days overdue.|房租已经拖了三天。
+898|13|falling off her bicycle|从自行车上摔下来|She was afraid of falling off her bicycle.|她害怕从自行车上摔下来。|She still remembers falling off her bicycle.|她仍记得从自行车上摔下来的事。
+899|17|different from country to country|各国各不相同|Food is different from country to country.|食物各国各不相同。|Customs are different from country to country.|风俗习惯各国不同。
+900|14|not only did I know her|不仅认识她|Not only did I know her, I went to school with her.|我不仅认识她，还和她同过校。|Not only did I know her, we grew up together.|我不仅认识她，还是一起长大的。
+901|14|the best-known movie awards|最著名的电影奖|Everyone knows the best-known movie awards.|人人都知道最著名的电影奖。|The best-known movie awards show is on tonight.|最著名的电影颁奖礼今晚播出。
+902|04|do something about|对……采取行动|You have to do something about the noise.|你得想办法解决这噪音。|The government must do something about traffic.|政府必须对交通问题采取措施。
+903|03,06|join us for dinner|和我们一起吃晚饭|Would you like to join us for dinner tonight?|今晚愿意和我们一起吃晚饭吗？|Please join us for dinner after work.|下班后请和我们一起吃饭。
+904|06|a company's greatest wealth|公司最大的财富|Many bosses say people are a company's greatest wealth.|很多老板说人才是公司最大的财富。|She believes staff are a company's greatest wealth.|她相信员工是公司最大的财富。
+905|12|thinks himself somebody|自以为了不起|He acts as if he thinks himself somebody.|他表现得自以为了不起。|He always thinks himself somebody.|他总觉得自己是个人物。
+906|07|the summit of my career|我事业的巅峰|I want to reach the summit of my career.|我想攀上事业的巅峰。|This job is the summit of my career.|这份工作是我事业的巅峰。
+907|16|no matter whether|无论是否|It is no matter whether you win or lose.|输赢都没关系。|No matter whether it rains, we'll go.|不管下不下雨，我们都去。
+908|14|against the rules|违规|Hand ball is against the rules in soccer.|足球里手球是犯规的。|You can't park here — it's against the rules.|这儿不能停车——是违规的。
+909|09|assisted the doctor|协助医生|A young nurse assisted the doctor during the operation.|一位年轻护士在手术中协助医生。|She assisted the doctor for three hours.|她协助医生做了三个小时。
+910|02|on my own time|在我自己的时间|I only do this on my own time.|我只在自己的时间做这事。|Reading on my own time is my habit.|业余时间读书是我的习惯。
+911|17|different from those of others|和别人不同|My plan is different from those of others.|我的计划和别人的不同。|Her choice is different from those of others.|她的选择与别人不同。
+912|08|write down the date|写下日期|Please write down the date before you leave.|离开前请写下日期。|Don't forget to write down the date of the meeting.|别忘了写下开会的日期。
+913|16|I wish I'd known|早知道就好了|I wish I'd known the truth before I signed.|早知道真相，我就不签了。|I wish I'd known you were coming.|早知道你要来就好了。
+914|06|your secret for a long, happy life|长寿快乐的秘诀|What is your secret for a long, happy life?|你长寿快乐的秘诀是什么？|I'd love to know your secret for a long, happy life.|我很想知道你长寿快乐的秘诀。
+915|07|a position of great responsibility|责任重大的职位|She has a position of great responsibility in the company.|她在公司担任一个责任重大的职位。|It's a position of great responsibility.|这是个责任重大的职位。
+916|02|secret love affairs|秘密情事|The newspaper wrote about his secret love affairs.|报纸写了他的绯闻。|Rumors spread about his secret love affairs.|关于他秘密情事的传闻传开了。
+917|08|run much more frequently|班次密得多|The trains run much more frequently on weekdays.|工作日火车班次密得多。|Buses run much more frequently in the morning.|早上公交班次密多了。
+918|01|delighted to accept the invitation|欣然接受邀请|She was delighted to accept the invitation to dinner.|她欣然接受了晚餐邀请。|We are delighted to accept the invitation.|我们非常乐意接受邀请。
+919|07,06|the final examination|期末考试|The final examination is coming soon.|期末考试快到了。|How did you do on the final examination?|你期末考试考得怎么样？
+920|09|keep people alive longer|让人活得更久|Better food and medicine keep people alive longer.|更好的食物和药物让人活得更久。|Modern hospitals help keep people alive longer.|现代医院帮助人们活得更久。
+921|06|go to sleep right away|立刻睡着|I can't go to sleep right away after coffee.|喝了咖啡我没法马上睡着。|Try to go to sleep right away, it's late.|尽量马上睡吧，不早了。
+922|07,06|when the manager is out|经理不在时|She runs the shop when the manager is out.|经理不在时由她管店。|Who is in charge when the manager is out?|经理不在时谁负责？
+923|13,06|a notebook from|笔记本|She borrowed a notebook from her classmate.|她向同学借了一个笔记本。|Can I borrow a notebook from you?|我能向你借个笔记本吗？
+924|10|doing some washing|洗衣服|She is doing some washing in the bathroom.|她正在卫生间洗衣服。|I was doing some washing when you called.|你打电话时我正在洗衣服。
+925|06|exciting incidents|刺激的事|He told us about some exciting incidents on the trip.|他给我们讲了旅途中一些激动人心的事。|The movie is full of exciting incidents.|这部电影满是惊险刺激的情节。
+926|02|as far as|就……而言|As far as money is concerned, we're fine.|钱方面我们没问题。|As far as I am concerned, the plan works.|就我而言，这个计划可行。
+927|08,06|the maximum weight allowance|最大重量限额|The maximum weight allowance is 30 kilos.|最大重量限额是 30 公斤。|What is the maximum weight allowance for luggage?|行李的最大重量限额是多少？
+928|13|under his arm|夹在腋下|He walked in with a newspaper under his arm.|他腋下夹着份报纸走了进来。|He stood there with a box under his arm.|他站在那儿，腋下夹着个箱子。
+929|17|differ from each other|彼此不同|The twins differ from each other in personality.|这对双胞胎性格不同。|Their opinions differ from each other.|他们的看法各不相同。
+930|14|they really do exist|确实存在|You can't see them, but they really do exist.|你看不见它们，但它们确实存在。|Many people doubt it, but they really do exist.|很多人不信，但它们确实存在。
+931|14,06|familiar with|熟悉|Are you familiar with this software?|你熟悉这个软件吗？|She is familiar with the local customs.|她熟悉当地的风俗。
+932|14|with their right hands|用右手|People usually hold chopsticks with their right hands.|人们通常用右手拿筷子。|Most players throw the ball with their right hands.|大多数球员用右手投球。
+933|04|only by working hard|只有努力|Only by working hard can you pass the exam.|只有努力才能通过考试。|Only by working hard can we reach our goals.|只有努力才能达成目标。
+934|04,09|in a couple of days|过几天|The cold will go away in a couple of days.|感冒过几天就会好。|I'll be back in a couple of days.|我过几天就回来。
+935|14|the spirit of their age|时代精神|Their music captured the spirit of their age.|他们的音乐捕捉到了那个时代的精神。|The book reflects the spirit of their age.|这本书反映了那个时代的精神。
+936|18|all alone|独自一人|She finished the project all alone.|她独自一人完成了项目。|He did it all alone without any help.|他不要任何帮助，独自完成了。
+937|06,05|does it take to make|需要多少|How long does it take to make a cake?|做个蛋糕要多长时间？|How much paper does it take to make the box?|做这个盒子需要多少纸？
+938|18|mouths to feed|要养活的人|He works three jobs with so many mouths to feed.|要养活这么多人，他打着三份工。|With four mouths to feed, he can't lose his job.|有四张嘴要养，他不能丢了工作。
+939|07|the speech I'm supposed to give|我要做的演讲|I'm nervous about the speech I'm supposed to give.|要做的演讲让我很紧张。|She helped me with the speech I'm supposed to give.|她帮我准备了我要做的演讲。
+940|06|at 6:30 sharp|六点半整|The meeting starts at 6:30 sharp.|会议六点半整开始。|Please be at 6:30 sharp.|请六点半整到。
+941|01,07|on behalf of|代表|On behalf of the whole team, thank you.|我代表全队感谢你。|I'm speaking on behalf of the students.|我代表学生们发言。
+942|11|since coming back from America|从美国回来后|He looks different since coming back from America.|从美国回来后他看起来不一样了。|She started her own business since coming back from America.|从美国回来后她创业了。
+943|14|make up in public|当众化妆|She doesn't like to make up in public.|她不喜欢当众化妆。|Many young women make up in public now.|现在很多年轻女性当众补妆。
+944|08,06,04|transfer to|换乘|You need to transfer to Line 2 at the next station.|你需要在下一站换乘 2 号线。|Where should I transfer to the airport bus?|我该在哪儿换乘机场大巴？
+945|12|in fact a fool|其实是个傻瓜|He looked smart but was in fact a fool.|他看着精明，其实是个傻瓜。|He talked big but was in fact a fool.|他说得天花乱坠，其实是个蠢货。
+946|13|did not come back any more|再也没回来|The cat ran away and did not come back any more.|猫跑了，再也没回来。|He left and did not come back any more.|他走了以后就再也没回来。
+947|01|congratulated us on|祝贺我们|They congratulated us on our wedding.|他们祝贺我们结婚。|Friends congratulated us on the good news.|朋友们就这个好消息向我们道贺。
+948|09|can't help eating|忍不住吃|I can't help eating snacks at night.|我晚上忍不住要吃零食。|She can't help eating chocolate when she's sad.|她难过时忍不住吃巧克力。
+949|10|vacuuming the floor|用吸尘器吸地|She is vacuuming the floor in the living room.|她正在客厅吸尘。|He was vacuuming the floor when I arrived.|我到的时候他正在吸地。
+950|19|until the seas run dry and the rocks crumble|直到海枯石烂|He promised to love her until the seas run dry and the rocks crumble.|他发誓爱她到海枯石烂。|They say they'll stay together until the seas run dry and the rocks crumble.|他们说会在一起直到海枯石烂。
+951|14|a broken small old gray stone bridge|一座破旧的小石桥|We crossed a broken small old gray stone bridge.|我们走过一座破烂古老的小石桥。|A broken small old gray stone bridge stood by the village.|村边立着一座破旧的小石桥。
+952|18|taking over the world|接管世界|Some people fear robots are taking over the world.|有人担心机器人正在接管世界。|The kids act as if they are taking over the world.|孩子们表现得好像要接管世界似的。
+953|18|create many problems|产生很多问题|Too many cars create many problems.|车太多会带来很多问题。|Fast growth can create many problems.|过快的增长会带来很多问题。
+954|04|nothing better for you than|没有比……更好的|There's nothing better for you than a good breakfast.|没有什么比一顿好早餐对你更好的了。|After a long day, there's nothing better for you than a hot bath.|忙了一天，没什么比洗个热水澡更舒服。
+955|04|depend on yourself|依靠自己|Learn to depend on yourself first.|先学会依靠自己。|In a new city, you have to depend on yourself.|在陌生的城市，你得靠自己。
+956|01|our sincere welcome|我们诚挚的欢迎|Please accept our sincere welcome.|请接受我们诚挚的欢迎。|We offer our sincere welcome to all the guests.|我们向所有来宾致以诚挚的欢迎。
+957|17|living in the country to|住乡下胜过|I prefer living in the country to living in a big city.|比起大城市，我更喜欢住在乡下。|She prefers living in the country to staying in town.|她更喜欢住在乡下而不是城里。
+958|09,06|a typical dish of this country|这个国家的特色菜|Can you recommend a typical dish of this country?|你能推荐一道这个国家的特色菜吗？|He ordered a typical dish of this country.|他点了一道当地特色菜。
+959|09|beat any exercise machine|比任何健身器材都管用|They say climbing stairs can beat any exercise machine.|他们说爬楼梯比任何健身器材都管用。|A good run will beat any exercise machine.|好好跑一跑比什么健身器材都强。
+960|16|had it not been for|要不是|Had it not been for your help, I would have failed.|要不是你帮忙，我就失败了。|Had it not been for the rain, we would have arrived earlier.|要不是下雨，我们早就到了。
+961|16|the boss will not be fully satisfied|老板不会完全满意|No matter what you do, the boss will not be fully satisfied.|不管你怎么做，老板都不会完全满意。|Even if you finish early, the boss will not be fully satisfied.|就算你提前完成，老板也不会完全满意。
+962|16|if he had not broken|要不是他弄坏了|If he had not broken his leg, he would be playing now.|要不是摔断了腿，他现在还在踢球。|If he had not broken the rules, he would still be on the team.|要是他没犯规，现在还在队里。
+963|04|might as well|还不如|We might as well stay home, it's raining.|下雨了，我们还不如待在家。|You might as well tell me the truth.|你还不如跟我说实话。
+964|03|put me in the picture|把情况告诉我|Please put me in the picture about what happened.|请把发生的情况告诉我。|He put me in the picture about the new project.|他跟我讲清了新项目的情况。
+965|07|look up information|查资料|I use my phone to look up information.|我用手机查资料。|She spent an hour to look up information for the report.|她花了一个小时为报告查资料。

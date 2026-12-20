@@ -1,0 +1,75 @@
+141|06|who told you that|谁告诉你的|Who told you that? It's not true.|谁告诉你的？那不是真的。|Who told you that I was leaving?|谁跟你说我要走了？
+142|06|kicking off|开球/开始|Who's kicking off, us or them?|现在是谁开球，我们还是他们？|The game is kicking off in five minutes.|比赛五分钟后开始。
+143|02,06|I suppose so|我想是吧|Will he come? — Yes, I suppose so.|他会来吗？——是的，我想是吧。|I suppose so, but I'm not sure.|我也这么想，但不确定。
+144|08|can't miss it|一定能找到|The station is next to the bank — you can't miss it.|车站在银行旁边——你一定能找到。|Just follow the signs, you can't miss it.|跟着指示牌走，准能找到。
+145|06|any messages for me|有我的留言吗|Any messages for me while I was out?|我出去的时候有我的留言吗？|I'm back — any messages for me?|我回来了——有我的留言吗？
+146|04|be so modest|别这么谦虚|Come on, don't be so modest.|得了吧，别这么谦虚。|Don't be so modest — you won the prize!|别谦虚了——你得奖了！
+147|03|give me that|少来这套|Don't give me that! I know you're lying.|少来这套！我知道你在撒谎。|Oh, don't give me that excuse.|哦，别跟我来这套借口。
+148|12|a smart boy|聪明的男孩|He is a smart boy, he learns fast.|他是个聪明的男孩，学得很快。|He fixed the radio himself — he is a smart boy.|他自己修好了收音机——真是个机灵的孩子。
+149|12|just a child|只是个孩子|Don't be too hard on him, he is just a child.|别对他太严厉，他只是个孩子。|He is just a child, he didn't know better.|他只是个孩子，他不懂事。
+150|02,06|can't follow you|听不懂/跟不上|Sorry, I can't follow you. Say it again?|抱歉，我没听懂。再说一遍好吗？|Slow down, I can't follow you.|说慢点，我跟不上。
+151|09|sort of ill|有点不舒服|After lunch I felt sort of ill.|午饭后我感觉有点不舒服。|I felt sort of ill, so I went home early.|我觉得有点不舒服，就提前回家了。
+152|15|good idea|好主意|I have a good idea for the party.|关于聚会我有个好主意。|That's a good idea — let's try it.|好主意，我们试试吧。
+153|11|growing cool|渐渐变凉|It is growing cool, bring a jacket.|天渐渐凉了，带件外套。|The evenings are growing cool these days.|这些天晚上越来越凉了。
+154|02|seems all right|看起来没问题|The plan seems all right to me.|这个计划我觉得没问题。|It seems all right, let's go ahead.|看来没问题，我们继续吧。
+155|05|going too far|太过分了|That joke is going too far.|那个玩笑开得太过分了。|You're going too far with that comment.|你这话说得太过分了。
+156|03,06|use your pen|用你的笔|May I use your pen for a second?|可以用一下你的笔吗？|Can I use your pen to sign this?|我能借用你的笔签个字吗？
+157|09|a bad cold|重感冒|She had a bad cold and stayed home.|她得了重感冒，待在家里。|I caught a bad cold last week.|我上周得了重感冒。
+158|02,06|good idea|好主意|A picnic by the lake? That's a good idea.|湖边野餐？真是个好主意。|That's a good idea, I'll call him now.|好主意，我现在就给他打电话。
+159|14|the answer is zero|白忙一场|After all that effort, the answer is zero.|费了那么大劲，结果是白忙一场。|No sales today — the answer is zero.|今天一笔生意都没有——白忙一场。
+160|06|what does she like|她喜欢什么|What does she like for her birthday?|她生日喜欢什么？|What does she like to eat?|她喜欢吃什么？
+161|04|as soon as possible|尽快|Please reply as soon as possible.|请尽快回复。|Send me the file as soon as possible.|请尽快把文件发给我。
+162|12|hardly speak|几乎说不出话|He was so tired he can hardly speak.|他累得几乎说不出话来。|He can hardly speak a word of English.|他几乎一句英语都说不了。
+163|12|talks big|吹牛|He always talks big but never delivers.|他总是吹牛，却从不兑现。|Don't believe him, he talks big.|别信他，他爱吹牛。
+164|13|won an election|赢得选举|He won an election by a small margin.|他以微弱优势赢得了选举。|She won an election for class president.|她赢得了班长选举。
+165|12|a football fan|足球迷|I am a football fan, I never miss a match.|我是个足球迷，从不错过比赛。|My brother is a football fan too.|我哥哥也是个足球迷。
+166|16|if only I could|要是能……就好了|If only I could speak English fluently.|要是我能说一口流利的英语就好了。|If only I could go with you.|要是我能和你一起去就好了。
+167|15|be right there|马上就到|Hold on, I'll be right there.|等一下，我马上就到。|Give me two minutes, I'll be right there.|给我两分钟，我马上到。
+168|01|see you at six|六点见|At the cafe, I'll see you at six.|咖啡馆，我们六点见。|I'll see you at six at the station.|六点车站见。
+169|06|true or false|对还是错|Is it true or false that he's leaving?|他要走这件事是真的还是假的？|Tell me, is it true or false?|告诉我，这是真是假？
+170|03,06|read it for me|读给我听|Can you just read it for me?|你能直接读给我听吗？|Just read it for me — I left my glasses at home.|读给我听吧——我把眼镜落家里了。
+171|19|knowledge is power|知识就是力量|My teacher always says knowledge is power.|我老师总说知识就是力量。|Knowledge is power, so keep learning.|知识就是力量，所以要坚持学习。
+172|03|out of my way|别挡道|Move out of my way, I'm in a hurry!|让开，我赶时间！|Get out of my way, I'm late.|别挡道，我要迟到了。
+173|14|time is running out|时间不多了|Hurry up, time is running out.|快点，时间不多了。|Time is running out, we need a decision.|时间不多了，我们得做决定。
+174|12|good friends|好朋友|We are good friends from college.|我们是大学时的好朋友。|We've been good friends for years.|我们做朋友好多年了。
+175|09,06|what's your trouble|哪儿不舒服/怎么了|You look pale. What's your trouble?|你脸色苍白，哪儿不舒服？|What's your trouble, young man?|小伙子，你怎么了？
+176|02|did fairly well|做得不错|You did fairly well on the test.|你考试考得还算不错。|For a beginner, you did fairly well.|作为初学者，你做得相当不错。
+177|19|clothes make the man|人要衣装|He bought a new suit — clothes make the man.|他买了套新西装——人要衣装。|Clothes make the man, so dress well for the interview.|人要衣装，面试要穿得体面。
+178|08,06|miss the bus|错过公交|Did you miss the bus again?|你又错过公交车了？|Hurry, or we'll miss the bus.|快点，不然我们要错过公交了。
+179|04|lose your head|惊慌失措|Don't lose your head, we still have time.|别慌，我们还有时间。|Stay calm and don't lose your head.|保持冷静，别惊慌失措。
+180|12|take a joke|经得起玩笑|Be careful, he can't take a joke.|小心点，他经不起玩笑。|He can't take a joke, so don't tease him.|他开不得玩笑，别逗他。
+181|14|owes my uncle|欠我叔叔|He owes my uncle a lot of money.|他欠我叔叔很多钱。|He owes my uncle $100 from last month.|他上个月就欠我叔叔 100 美元。
+182|06,05|how are things going|进展如何|How are things going with the new project?|新项目进展得怎么样？|Long time no see! How are things going?|好久不见！最近怎么样？
+183|01,06,05|how are you recently|最近怎么样|How are you recently? Busy with work?|你最近怎么样？工作忙吗？|Hi Tom, how are you recently?|嗨汤姆，最近好吗？
+184|02|know all about it|全都知道|Don't explain, I know all about it.|别解释了，我全都知道。|She thinks I know all about it.|她以为我什么都知道。
+185|14|really takes time|确实需要时间|Be patient, it really takes time.|耐心点，这确实需要时间。|It really takes time to heal.|这确实需要时间才能恢复。
+186|14|against the law|违法|Parking here is against the law.|在这儿停车是违法的。|It's against the law to drive without a license.|无证驾驶是违法的。
+187|19|love me, love my dog|爱屋及乌|He hates cats, but love me, love my dog.|他讨厌猫，可爱屋及乌嘛。|Love me, love my dog — my family comes with me.|爱我就要接受我的一切——我的家人也一样。
+188|09|mouth is watering|流口水|My mouth is watering just looking at that cake.|光看着那块蛋糕我就流口水。|The smell is amazing — my mouth is watering.|这香味太馋人了——我都流口水了。
+189|03,06|speak louder|大声点|Speak louder, please, I can't hear you.|请大声点，我听不见。|Can you speak louder? The line is bad.|你能大声点吗？信号不好。
+190|07|has no job|没有工作|This boy has no job, so he stays home.|这个男孩没有工作，所以待在家里。|He has no job and no plan.|他没工作也没打算。
+191|10|my own|我自己的|This house is my own, no rent.|这房子是我自己的，不用交租。|I want a place of my own.|我想要一个属于自己的地方。
+192|06|what happened to you|你怎么了|You look upset. What happened to you?|你看起来不开心，怎么了？|What happened to you? You're bleeding!|你怎么了？你在流血！
+193|11|just in time|正好赶上|You are just in time for dinner.|你正好赶上吃晚饭。|The bus came just in time.|公交车来得正是时候。
+194|09|work out|锻炼|You need to work out more often.|你需要多锻炼。|I work out at the gym every morning.|我每天早上在健身房锻炼。
+195|09,06|hand feels cold|手很凉|Your hand feels cold — are you okay?|你的手好凉——你没事吧？|Come here, your hand feels cold.|过来，你的手摸起来冰凉。
+196|04|be so childish|别这么幼稚|Come on, don't be so childish.|行了，别这么孩子气。|Don't be so childish — share your toys.|别这么小气——把玩具分给人家。
+197|04|trust to chance|碰运气|Prepare well, don't trust to chance.|好好准备，别碰运气。|Don't trust to chance — book the tickets now.|别碰运气——现在就订票。
+198|08|fasten your seat belt|系好安全带|Please fasten your seat belt.|请系好您的安全带。|Fasten your seat belt before we take off.|起飞前请系好安全带。
+199|07|a large income|高收入|He has a large income from his business.|他做生意收入很高。|A large income doesn't always mean happiness.|高收入并不总意味着幸福。
+200|12|looks very healthy|看起来很健康|He looks very healthy for his age.|就他的年纪而言，他看起来很健康。|She looks very healthy after her holiday.|度假回来后她气色很健康。
+201|13|paused for a reply|停下来等回答|He paused for a reply, but no one spoke.|他停下来等回答，但没人说话。|She paused for a reply and looked at me.|她停下来等着回答，看着我。
+202|13|repaired his house|修房子|He repaired his house after the storm.|暴风雨过后他修了房子。|He repaired his house all by himself.|他一个人修好了自己的房子。
+203|13|suggested a picnic|提议野餐|He suggested a picnic in the park.|他提议去公园野餐。|She suggested a picnic for Sunday.|她提议周日去野餐。
+204|01|a gift for you|给你的礼物|Here's a gift for you, open it!|这是给你的礼物，打开看看！|I brought a gift for you from Japan.|我从日本给你带了份礼物。
+205|08,06|how much does it cost|多少钱|I like this bike. How much does it cost?|我喜欢这辆自行车。多少钱？|How much does it cost to rent a car?|租一辆车要多少钱？
+206|08|caught the last bus|赶上末班车|I caught the last bus home.|我赶上了回家的末班车。|Luckily, I caught the last bus.|幸好我赶上了最后一班车。
+207|14|could hardly speak|几乎说不出话|I was so nervous I could hardly speak.|我紧张得几乎说不出话来。|After the race, I could hardly speak.|跑完比赛，我几乎说不出话。
+208|15|try that|得试试|That sounds fun, I'll have to try that.|听起来很有趣，我得试试。|I'll have to try that recipe.|我得试试那个食谱。
+209|05|proud of you|为你骄傲|I'm very proud of you, son.|儿子，我为你感到骄傲。|We're so proud of you for finishing.|你坚持完成了，我们真为你骄傲。
+210|02|doesn't make sense|说不通|It doesn't make sense to buy a new one.|买新的说不通。|His story doesn't make sense.|他的说法讲不通。
+211|03|make yourself at home|别拘束|Come in and make yourself at home.|进来吧，别拘束。|Make yourself at home, I'll get some tea.|随便坐，我去泡茶。
+212|08|needs washing|需要洗|My car needs washing after the trip.|旅行回来我的车该洗了。|The dog needs washing too.|狗也该洗澡了。
+213|02|none of your business|不关你的事|It's none of your business how I spend my money.|我怎么花钱不关你的事。|None of your business, leave me alone!|不关你的事，别烦我！
+214|14|not a sound|一点声音也没有|Not a sound was heard in the empty hall.|空荡荡的大厅里一点声音也没有。|Not a sound came from the sleeping baby.|睡着的宝宝一点声音也没出。
+215|02,06|always the case|总是这样|Trains are late — that's always the case.|火车晚点——总是这样。|Why is it always the case when I'm in a hurry?|为什么我一赶时间就总是这样？

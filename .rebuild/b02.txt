@@ -1,0 +1,76 @@
+65|12|my age|和我同岁|My cousin is my age.|我表弟和我同岁。|He is my age, but he acts like a kid.|他和我同岁，但行为还像个孩子。
+66|01|here you are|给你/这就是|Here you are, one large coffee.|给您，一杯大杯咖啡。|Here you are, your change.|给您，找您的零钱。
+67|14|no one knows|没人知道|No one knows where he went.|没人知道他去了哪儿。|No one knows the answer.|没人知道答案。
+68|04|take it easy|放轻松|Take it easy, it's just a test.|放轻松，只是一次考试。|Take it easy and breathe.|别紧张，深呼吸。
+69|05,06|what a pity|真遗憾|What a pity you can't come.|你不能来真是太遗憾了。|You missed the concert? What a pity!|你错过音乐会了？太可惜了！
+70|08,06|anything else|还要别的吗|Anything else I can get you?|还需要我给您拿点别的吗？|Anything else for the barbecue?|烧烤还要买点什么吗？
+71|DROP
+72|03,06|do me a favor|帮个忙|Do me a favor and open the window.|帮个忙，把窗打开。|Can you do me a favor?|你能帮我个忙吗？
+73|03|help yourself|随便吃/别客气|Help yourself to some fruit.|随便吃点水果。|Help yourself, there's plenty of food.|别客气，吃的多着呢。
+74|09|I'm on a diet|我在节食|No cake for me, I'm on a diet.|我不吃蛋糕，我在节食。|I'm on a diet, so just a salad.|我在节食，来份沙拉就行。
+75|01,06,04|keep in touch|保持联系|Let's keep in touch after graduation.|毕业后我们保持联系。|Keep in touch, okay?|保持联系，好吗？
+76|19,04|time is money|时间就是金钱|We should take a taxi — time is money.|我们该打车——时间就是金钱。|Stop chatting, time is money.|别聊了，时间就是金钱。
+77|06,10,03|who's calling|请问是哪位|May I ask who's calling?|请问是哪一位？|Who's calling, please?|请问是哪位来电？
+78|02|you did right|你做得对|You did right to tell her the truth.|你把真相告诉她，做得对。|Don't worry, you did right.|别担心，你做得对。
+79|05|set me up|出卖我/给我下套|You set me up! That was a trap.|你出卖我！那是个圈套。|I can't believe you set me up like that.|真不敢相信你那样算计我。
+80|03,06|can I help you|需要帮忙吗|Can I help you find something?|需要我帮您找点什么吗？|Hello, can I help you?|您好，需要帮忙吗？
+81|01|enjoy yourself|玩得开心|Enjoy yourself at the party.|在聚会上玩得开心。|Enjoy yourself and don't worry about work.|好好玩，别惦记工作。
+82|03,06|excuse me|打扰一下|Excuse me, is this seat taken?|打扰一下，这个座位有人吗？|Excuse me, could you say that again?|打扰一下，你能再说一遍吗？
+83|03,06|give me a hand|帮我一下|Could you give me a hand with these boxes?|你能帮我搬一下这些箱子吗？|Give me a hand, will you?|帮我一下，行吗？
+84|DROP
+85|02,06|I have no idea|我不知道|I have no idea what he's talking about.|我完全不知道他在说什么。|Where is it? I have no idea.|它在哪儿？我一点头绪都没有。
+86|02,06|just made it|刚好赶上|I just made it to the station before the train left.|我在火车开走前刚好赶到车站。|Five minutes late? No, I just made it.|迟到五分钟？不，我刚好赶上了。
+87|02|see to it|负责处理|Don't worry, I'll see to it myself.|别担心，我会亲自处理。|I'll see to it that the door is locked.|我会确保门锁好。
+88|14,06|in a hurry|赶时间|Sorry, I'm in a hurry.|抱歉，我在赶时间。|I'm in a hurry, so can we talk later?|我正赶时间，晚点再聊行吗？
+89|12|her field|她的本行|Ask her, it's her field.|问她吧，这是她的本行。|Law is her field, not mine.|法律是她的本行，不是我的。
+90|DROP
+91|05,06|just wonderful|真是太好了（可反讽）|We got the day off? Just wonderful!|今天放假？真是太好了！|The train is late again. Just wonderful!|火车又晚点了。真是“太好了”！
+92|06|what about you|你呢|I'm fine, what about you?|我很好，你呢？|I like tea. What about you?|我喜欢喝茶，你呢？
+93|02|owe me one|欠我个人情|I covered your shift, so you owe me one.|我替你顶了班，你欠我个人情。|You owe me one after this favor.|这次帮你之后，你可欠我个人情。
+94|01|you're welcome|不客气|Thank you so much. — You're welcome.|太感谢你了。——不客气。|You're welcome, it was no trouble at all.|不客气，一点也不麻烦。
+95|06|any day will do|哪天都行|Monday or Friday? Any day will do.|周一还是周五？哪天都行。|Any day will do for our meeting.|我们开会哪天都行。
+96|06|are you kidding|你在开玩笑吧|Are you kidding? The flight is canceled?|你在开玩笑吧？航班取消了？|Are you kidding me? That's crazy.|你在逗我吗？太离谱了。
+97|01,06|congratulations|恭喜|Congratulations on your new job!|恭喜你找到新工作！|Congratulations! When's the wedding?|恭喜！婚礼定在什么时候？
+98|02|can't help it|忍不住/没办法|I know it's bad, but I can't help it.|我知道这样不好，可我就是忍不住。|I can't help it — I laugh every time I see it.|我没办法，每次看到都想笑。
+99|02|didn't mean it|不是那个意思|I'm sorry, I didn't mean it.|对不起，我不是那个意思。|I didn't mean it like that.|我不是那个意思。
+100|03|fix you up|帮你安排|Don't worry, I'll fix you up with a ticket.|别担心，我帮你弄张票。|I'll fix you up with a place to stay.|我会帮你安排住的地方。
+101|02,06|sounds great|听起来不错|Dinner at eight? That sounds great.|八点吃晚饭？听起来不错。|Your plan sounds great to me.|你的计划我觉得很不错。
+102|11,06|fine day|好天气|It's a fine day for a walk.|今天天气好，适合散步。|Another fine day, isn't it?|又是好天气，不是吗？
+103|02,06|so far, so good|到目前为止还不错|How's the new job? — So far, so good.|新工作怎么样？——到目前为止还不错。|So far, so good, we're on schedule.|到目前为止一切顺利，我们按计划进行。
+104|06|what time is it|几点了|What time is it? My watch stopped.|几点了？我的表停了。|Excuse me, what time is it?|打扰一下，现在几点了？
+105|04|you can make it|你能做到|You can make it, just don't give up.|你能做到的，别放弃就行。|You can make it to the top, I believe in you.|你能登上顶峰，我相信你。
+106|04|control yourself|克制一下|Control yourself, it's just a game.|克制点，这只是场比赛。|Control yourself, everyone is watching.|注意克制，大家都看着呢。
+107|08,06|by train|坐火车|He came by train, not by plane.|他是坐火车来的，不是坐飞机。|Are you going by train or by car?|你坐火车去还是开车去？
+108|09|ill in bed|卧病在床|He is ill in bed with a fever.|他发烧卧病在床。|She has been ill in bed all week.|她病了一整周，一直卧床。
+109|12|lacks courage|缺乏勇气|He lacks courage to speak in public.|他缺乏当众讲话的勇气。|He never tries anything new — he lacks courage.|他从不尝试新事物——他缺乏勇气。
+110|01,06|how's everything|一切都好吗|Hi, how's everything going?|嗨，一切都还好吗？|How's everything at the new office?|新办公室那边一切都顺利吗？
+111|02|I have no choice|我别无选择|I have no choice but to accept it.|我别无选择，只能接受。|Sorry, I have no choice.|抱歉，我没有别的选择。
+112|09|I like ice-cream|我喜欢冰淇淋|I like ice-cream, especially in summer.|我喜欢吃冰淇淋，尤其是夏天。|I like ice-cream more than cake.|比起蛋糕我更喜欢冰淇淋。
+113|05,06|I love this game|我太爱这项运动了|I love this game, it's so exciting.|我太爱这项运动了，太刺激了。|Basketball? I love this game.|篮球？我的最爱。
+114|02|try my best|尽力|I'll try my best to finish it on time.|我会尽力按时完成。|I'll try my best, but I can't promise.|我会尽力，但没法保证。
+115|02|on your side|站在你这边|I'm on your side, whatever you decide.|不管你做什么决定，我都站在你这边。|Don't worry, I'm on your side.|别担心，我站在你这边。
+116|19|no pain, no gain|不劳无获|My trainer says no pain, no gain.|我的教练说不吃苦就没收获。|No pain, no gain — keep running!|不劳无获——继续跑！
+117|02,06|it depends|看情况|Will you come? — Well, it depends.|你会来吗？——噢，得看情况。|It depends on the price.|这得看价格。
+118|02,06|all for it|全都赞成|A company trip? We're all for it.|公司组织出游？我们全都赞成。|We're all for it if it saves money.|如果能省钱，我们全都支持。
+119|05,06|what a good deal|真划算|Two for one? What a good deal!|买一送一？真划算！|What a good deal, I'll take it.|真划算，我买了。
+120|06,04|what should I do|我该怎么办|I lost my wallet. What should I do?|我钱包丢了，该怎么办？|What should I do if he says no?|要是他拒绝，我该怎么办？
+121|02|asked for it|自找的|Don't blame me — you asked for it.|别怪我——是你自找的。|You asked for it by teasing the dog.|你去逗狗，自讨苦吃。
+122|02|you have my word|我向你保证|I'll be there, you have my word.|我会到的，我向你保证。|You have my word — I won't tell anyone.|我保证——不会告诉任何人。
+123|02|believe it or not|信不信由你|Believe it or not, I finished it in one hour.|信不信由你，我一小时就做完了。|Believe it or not, he's only sixteen.|信不信由你，他才十六岁。
+124|04|count on me|指望我|Don't count on me for a ride tonight.|今晚别指望我送你。|Don't count on me to remember your birthday.|别指望我记得你的生日。
+125|04|fall for it|上当|It's a scam, don't fall for it!|这是骗局，别上当！|Don't fall for it, that email is fake.|别上当，那封邮件是假的。
+126|03|let me down|让我失望|Please don't let me down this time.|这次请别让我失望。|You promised. Don't let me down.|你答应过的，别让我失望。
+127|19|easy come, easy go|来得快去得也快|He lost his winnings in a week — easy come, easy go.|他一周就把赢的钱输光了——来得快去得也快。|Easy come, easy go, don't be sad.|来得容易去得快，别难过。
+128|01|beg your pardon|请再说一遍/请原谅|I beg your pardon, I didn't catch that.|对不起，我没听清。|I beg your pardon for being so late.|这么晚才到，请您原谅。
+129|15|be back soon|马上回来|Wait here, I'll be back soon.|在这儿等，我马上回来。|I'll be back soon, don't lock the door.|我很快回来，别锁门。
+130|15|check it out|去看看/查查|That sounds interesting, I'll check it out.|听起来挺有意思，我去看看。|I'll check it out and let you know.|我去查一下，然后告诉你。
+131|14,06|a long story|说来话长|Why are you late? It's a long story.|你怎么迟到了？说来话长。|How did you two meet? It's a long story.|你们俩怎么认识的？说来话长。
+132|11,06|Sunday today|今天是星期天|It's Sunday today, the shops are closed.|今天是星期天，商店都关门了。|Is it Sunday today? I lost track.|今天星期天吗？我都过糊涂了。
+133|04|wait and see|等着瞧|Just wait and see, he'll come back.|等着瞧吧，他会回来的。|Let's wait and see what happens.|我们等着看会怎样吧。
+134|04|make up your mind|下定决心/做决定|Make up your mind, we're leaving in ten minutes.|快做决定，我们十分钟后出发。|You have to make up your mind soon.|你得尽快拿定主意。
+135|02|that's all I need|我就要这些|A hot shower, that's all I need.|洗个热水澡，我就要这些。|Thanks, that's all I need for now.|谢谢，目前我就要这些。
+136|14|view is great|景色很棒|Come to the balcony, the view is great.|来阳台，景色很棒。|The view is great from this hotel room.|这间酒店房间看出去的景色很棒。
+137|19|the wall has ears|隔墙有耳|Keep your voice down, the wall has ears.|小声点，隔墙有耳。|Remember, the wall has ears, so be careful.|记住，隔墙有耳，说话小心。
+138|08|comes a bus|车来了|Hurry, there comes a bus.|快点，车来了。|Look, there comes a bus to the airport.|看，去机场的巴士来了。
+139|11,06|what day is today|今天星期几|What day is today? I keep losing track.|今天星期几？我总是记不住。|What day is today, Monday or Tuesday?|今天星期几，周一还是周二？
+140|06|what do you think|你怎么看|What do you think of my new jacket?|你觉得我的新夹克怎么样？|We're moving next month. What do you think?|我们下个月搬家，你觉得呢？

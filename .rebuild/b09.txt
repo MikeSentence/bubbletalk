@@ -1,0 +1,75 @@
+591|13,06|discovered America|发现美洲|Who discovered America?|是谁发现了美洲？|They say Columbus discovered America.|据说是哥伦布发现了美洲。
+592|19|god helps those who help themselves|天助自助者|Don't just pray — God helps those who help themselves.|别光祈祷——天助自助者。|God helps those who help themselves, so get to work.|天助自助者，赶紧行动起来。
+593|14|put away|存起来|He has a nice sum of money put away for retirement.|他存了一大笔钱养老。|She managed to put away some money every month.|她设法每个月都存点钱。
+594|14,06|insured against|投保了……险|The house is insured against fire.|这房子投了火险。|Are you insured against theft?|你投了防盗险吗？
+595|07|learn everything by rote|死记硬背|Don't learn everything by rote, try to understand.|别什么都死记硬背，试着理解。|Some students learn everything by rote.|有些学生什么都靠死记硬背。
+596|12|terrible man when he's angry|生气时很可怕|Stay away — he's a terrible man when he's angry.|离远点——他生气时很可怕。|Everyone knows he's a terrible man when he's angry.|大家都知道他生气时很吓人。
+597|08|on my way to|在去……的路上|I stopped for coffee on my way to the office.|我在去办公室的路上停下来买了咖啡。|I'm on my way to the grocery store.|我正走在去杂货店的路上。
+598|05|sick of|受够了|I'm sick of this rainy weather.|这阴雨天我受够了。|She's sick of hearing the same excuse.|听同样的借口她都听烦了。
+599|01|helping in time|及时帮忙|Thank you for helping in time.|谢谢你及时帮忙。|I appreciate you helping in time.|谢谢你第一时间来帮我。
+600|13|the day it was released|发行当天|The game sold out the day it was released.|这游戏发行当天就卖光了。|She got the phone the day it was released.|手机首发当天她就买到了。
+601|02|whether the story is true|故事是否属实|Nobody knows whether the story is true.|没人知道这个故事是不是真的。|She asked whether the story is true.|她问这事是不是真的。
+602|07|passed the test|通过考试|She was happy that she passed the test.|她通过了考试，很开心。|Everyone who passed the test gets a certificate.|通过考试的人都会拿到证书。
+603|09|my doctor's advice|医生的建议|I will seek my doctor's advice about the pain.|我会就这疼痛去咨询医生的意见。|I always follow my doctor's advice.|我一向听医生的话。
+604|09|popular among children|受孩子们欢迎|This cartoon is popular among children.|这部动画片很受孩子们欢迎。|The snack is popular among children and adults.|这种零食大人小孩都爱吃。
+605|03,06|get this film developed|冲洗这卷胶卷|Can I get this film developed here?|我能在这里冲洗这卷胶卷吗？|Where can I get this film developed?|我在哪儿能冲洗这卷胶卷？
+606|05|tired of everything|对一切都厌倦|He looked tired of everything.|他看上去对一切都厌倦了。|After the long week, I'm tired of everything.|漫长的一周过后，我对什么都提不起劲。
+607|03|do it by ourselves|我们自己做|We can do it by ourselves.|我们自己能做。|We want to do it by ourselves.|我们想自己做这件事。
+608|07|the quantity you require|你们需要的数量|Please tell me the quantity you require.|请告诉我你们需要的数量。|We can meet the quantity you require.|你们需要的数量我们能满足。
+609|14,06|ever solved this problem|解决过这个问题|Nobody has ever solved this problem in our class.|我们班从没人解决过这个问题。|Have you ever solved this problem before?|你以前解决过这个问题吗？
+610|14|covers 100 square meters|占地 100 平方米|The garden covers 100 square meters.|这个花园占地 100 平方米。|The shop covers 100 square meters.|这家店占地 100 平方米。
+611|05|enjoyed the stamps|喜爱这些邮票|The kids enjoyed the stamps and traded them.|孩子们很喜欢这些邮票，还互相交换。|Collectors enjoyed the stamps at the show.|收藏爱好者在展会上大饱眼福。
+612|13|overlooked a print error|漏掉印刷错误|The editor overlooked a print error in the book.|编辑漏掉了书里的一个印刷错误。|She overlooked a print error on page ten.|她漏掉了第十页的一个印刷错误。
+613|05|frightened Clara|吓坏了克拉拉|The sudden barking frightened Clara.|突如其来的狗叫吓坏了克拉拉。|The loud noise frightened Clara.|巨响吓坏了克拉拉。
+614|13|coming onto the field|进场|The teams are coming onto the field now.|队员们现在正在进场。|The players are coming onto the field.|球员们正在步入球场。
+615|14|a mark of ink|一块墨迹|She found a mark of ink on the desk.|她在桌上发现一块墨迹。|A mark of ink wouldn't come off.|一块墨迹怎么都擦不掉。
+616|14,06|water in the bottle|瓶里的水|Is there any water in the bottle?|瓶子里还有水吗？|There is no water in the bottle.|瓶子里没有水。
+617|05|gone a little too far|有点过分|His joke has gone a little too far.|他的玩笑开得有点过分了。|The teasing has gone a little too far.|这调侃有点过头了。
+618|DROP
+619|18|because of the rain|因为下雨|The match was canceled because of the rain.|比赛因下雨取消了。|We stayed inside because of the rain.|因为下雨我们待在屋里。
+620|04|make good use of|好好利用|Make good use of your time at school.|在学校要好好利用时间。|She manages to make good use of every minute.|她设法把每一分钟都用得值。
+621|04|save unnecessary expenses|节省不必要的开支|Try to save unnecessary expenses this month.|这个月尽量省掉不必要的开支。|We should save unnecessary expenses.|我们应该节省不必要的开销。
+622|14,06|heard of|听说过|I've heard of that movie.|我听说过那部电影。|Have you heard of this band?|你听说过这个乐队吗？
+623|13|continued his story|继续讲他的故事|He drank some water and continued his story.|他喝了口水，继续讲他的故事。|After a pause, he continued his story about the trip.|停顿了一下，他继续讲旅行的事。
+624|02|as you know|如你所知|As you know, the meeting is moved to Friday.|如你所知，会议改到周五了。|As you know, we're short of time.|如你所知，我们时间不够。
+625|12|dare not tell|不敢告诉|He dare not tell his parents the truth.|他不敢把真相告诉父母。|She dare not tell anyone about it.|她不敢把这事告诉任何人。
+626|07|express myself in|用……表达自己|I find it easy to express myself in English.|我发现用英语表达自己很容易。|I can express myself in good English.|我可以用流利的英语表达自己的想法。
+627|15|furnish my house|布置我的房子|We plan to furnish my house with new furniture.|我们打算给房子置办新家具。|It costs a lot to furnish my house.|把房子布置好要花不少钱。
+628|14|no way out|没有出路|He felt there was no way out.|他觉得没有出路了。|With no way out, they had to accept the offer.|走投无路之下，他们只好接受条件。
+629|11|the hottest day|最热的一天|Yesterday was the hottest day of the year.|昨天是今年最热的一天。|This is the hottest day this summer.|这是今年夏天最热的一天。
+630|07,06|in charge of|负责|Who is in charge of the project?|这个项目谁负责？|She is in charge of the whole team.|她负责整个团队。
+631|07|taught English|教英语|She taught English in Japan for two years.|她在日本教过两年英语。|He has taught English for ten years.|他教英语教了十年。
+632|05|afraid of difficulties|害怕困难|Don't be afraid of difficulties, just start.|别害怕困难，开始做就行。|She is never afraid of difficulties.|她从不害怕困难。
+633|14|in the east of Beijing|在北京东部|The hotel is in the east of Beijing.|这家酒店在北京东部。|They live in the east of Beijing.|他们住在北京东部。
+634|16|wishes her clock had rung|希望闹钟响过|She wishes her clock had rung this morning.|她真希望今早闹钟响了。|She told me she wishes her clock had rung.|她告诉我，她真希望闹钟响过。
+635|07|teaches foreign students|教外国学生|She teaches foreign students at the university.|她在大学教外国学生。|He teaches foreign students Chinese online.|他在网上教外国学生汉语。
+636|15|will be settled|会得到解决|The dispute will be settled in court.|这场纠纷将在法庭上解决。|Everything will be settled by Friday.|所有事情周五前都会解决。
+637|09|too much for my height|对我身高来说太重|The doctor said the weight is too much for my height.|医生说我这个身高，体重超标了。|I think the weight is too much for my height.|我觉得按我的身高，这体重太重了。
+638|10|mice in Mrs. Lee's kitchen|李太太厨房里的老鼠|We found mice in Mrs. Lee's kitchen.|我们在李太太的厨房里发现了老鼠。|Mice in Mrs. Lee's kitchen scared the kids.|李太太厨房里的老鼠吓坏了孩子们。
+639|14|no one but|没有谁不|There is no one but wants to be happy.|没有人不想幸福。|There is no one but loves his hometown.|没有人不热爱自己的家乡。
+640|10|sport reviews on TV|电视上的体育评论|There'll be some sport reviews on TV tonight.|今晚电视上会有体育评论节目。|I like watching sport reviews on TV.|我喜欢看电视上的体育评论。
+641|07|our regular customer|我们的老客户|The cafe is our regular customer.|这家咖啡馆是我们的老客户。|She has been our regular customer for years.|她做我们的老客户好多年了。
+642|14|a good example of|……的好例子|Let me show you a good example of his poetry.|我给你看他诗作的一个好例子。|The teacher gave us a good example of the word.|老师给我们举了这个词的一个好例子。
+643|18|influences our thinking|影响我们的思想|The media influences our thinking more than we know.|媒体对我们思想的影响比我们以为的大。|What we watch influences our thinking.|我们看的东西会影响我们的思想。
+644|05|words can't express|言语无法表达|Words can't express how grateful I am.|言语无法表达我有多感激。|Sometimes words can't express our feelings.|有时候言语无法表达我们的感受。
+645|12|an ear for|对……有乐感/天赋|She has an ear for languages.|她有学语言的天赋。|He has an ear for jazz.|他对爵士乐很有感觉。
+646|19|a bad workman quarrels with his tools|人笨怪刀钝|He blames the computer, but a bad workman quarrels with his tools.|他怪电脑，可人笨不能怪刀钝。|A bad workman quarrels with his tools, so stop making excuses.|人笨怪刀钝，别找借口了。
+647|07|adapt yourself to|适应|It takes time to adapt yourself to a new city.|适应一座新城市需要时间。|You'll adapt yourself to the new job soon.|你很快就会适应新工作。
+648|06|make a mistake|犯错|Everyone can make a mistake.|谁都会犯错。|Try not to make a mistake on the form.|填表时尽量别出错。
+649|04|uneasy about|对……不安|She was uneasy about the test results.|她对考试结果感到不安。|Don't be uneasy about what he said.|别为他说的话感到不安。
+650|14|even a child can|连小孩都能|Even a child can answer this question.|这个问题连小孩都能回答。|Even a child can see that he's lying.|连小孩都看得出他在说谎。
+651|12|strange ideas|奇怪的想法|She comes up with strange ideas.|她总能想出些稀奇古怪的点子。|He always has strange ideas.|他脑子里总有奇思怪想。
+652|14|commonly supposed to be|普遍被认为是|The place is commonly supposed to be haunted.|这地方普遍被传闹鬼。|He is commonly supposed to be the best player.|大家普遍认为他是最好的球员。
+653|13|arms across the chest|双臂抱胸|He waited with his arms across the chest.|他双臂抱胸等着。|The boy sat there, arms across the chest.|那男孩双臂抱胸坐在那儿。
+654|13|set up a fine example|树立好榜样|She set up a fine example to all of us.|她为我们大家树立了好榜样。|The teacher set up a fine example for the kids.|老师给孩子们树立了好榜样。
+655|17|four times as big as|是……的四倍大|Their garden is four times as big as ours.|他们的花园是我们的四倍大。|This box is four times as big as that one.|这个箱子是那个的四倍大。
+656|16|whether it rains or not|不管下不下雨|We'll go whether it rains or not.|不管下不下雨我们都去。|Whether it rains or not, the game goes on.|不管下不下雨，比赛照常进行。
+657|17|a lot in common|很多共同点|They have a lot in common.|他们有很多共同点。|We found we had a lot in common.|我们发现彼此有很多共同之处。
+658|09|touched your tooth|碰你的牙|The dentist hasn't touched your tooth yet.|牙医还没碰你的牙呢。|Don't worry, I haven't even touched your tooth yet.|别怕，我还没碰你的牙呢。
+659|07|looking forward to a prompt reply|盼早日答复|We are looking forward to a prompt reply from you.|我们期待您的早日答复。|I'm looking forward to a prompt reply.|盼早日收到回复。
+660|14|in every way|在各个方面|The plan is good in every way.|这个计划各方面都很好。|She is a great teacher in every way.|她在各方面都是位好老师。
+661|09|the cat has eaten it|猫偷吃了|Look, the cat has eaten it.|看，猫把它偷吃了。|I think the cat has eaten it.|我想是猫把它吃了。
+662|19|part the couple|拆散这对|No one can part the couple.|谁也无法拆散这对恋人。|They say nothing but death can part the couple.|他们说除了死亡，什么也拆不散这对恋人。
+663|14|pale as if|脸色苍白好像|She looks pale as if she needs rest.|她脸色苍白，好像需要休息。|He went pale as if he had seen a ghost.|他脸色煞白，好像见了鬼。
+664|09|injured badly|受了重伤|Two people were injured badly in the crash.|两人在车祸中受了重伤。|He was injured badly but is getting better.|他伤得很重，但正在好转。
+665|13|spread among the crowd|在人群中传开|The news spread among the crowd quickly.|消息很快在人群中传开了。|The rumor was spread among the crowd.|谣言在人群中传播开来。

@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
-<meta name="description" content="拆解老外高频口语句的连读听感，慢速/常速跟读、录音纠音、听力测验。">
+<meta name="description" content="泡泡听说 BubbleTalk：拆解老外高频口语句的连读听感，慢速/常速跟读、录音纠音、听力测验。">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="连读教练">
+<meta name="apple-mobile-web-app-title" content="泡泡听说">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>连读教练 · 像老外一样听懂每一句</title>
+<title>泡泡听说 BubbleTalk · 像老外一样听懂每一句</title>
 <style>
 :root{
   --bg:#f4f6fb; --card:#fff; --ink:#1e293b; --sub:#64748b;
@@ -49,8 +49,21 @@ button{cursor:pointer}
 .search:focus{border-color:var(--brand)}
 .cats{display:flex;gap:7px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.cat{white-space:nowrap;padding:6px 13px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:12.5px}
+.cat{white-space:nowrap;padding:6px 13px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:12.5px;flex-shrink:0}
 .cat.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.cat.more{background:#f1f3ff;border-color:#c7cbf5;color:var(--brand);font-weight:600}
+.catpanel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(40,50,110,.08)}
+.cp{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;font-size:13px;text-align:left;line-height:1.3}
+.cp b{font-weight:600}
+.cp .n{font-size:11px;opacity:.65}
+.cp.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.cp .cd{display:inline-block;font-family:Consolas,monospace;font-size:10.5px;font-weight:700;color:var(--brand);background:#eef2ff;border-radius:6px;padding:1px 5px;margin-right:5px;vertical-align:1px}
+.cp.active .cd{background:rgba(255,255,255,.22);color:#fff}
+.cp-table{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;background:#eef2ff;border-color:#c7cbf5}
+.cp-table b{color:var(--brand)}
+.cpnote{grid-column:1/-1;font-size:11.5px;color:var(--sub);line-height:1.6;text-align:left;padding:0 2px}
+.searchinfo{font-size:11.5px;color:var(--sub);padding:6px 2px 0}
+mark{background:#fff3a3;color:inherit;border-radius:3px;padding:0 1px}
 
 /* ---------- 句子列表（同类内容，往下滑） ---------- */
 .list{padding:0 14px}
@@ -70,6 +83,11 @@ button{cursor:pointer}
 .dcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
 .d-en{font-size:25px;font-weight:750;letter-spacing:.2px;line-height:1.35}
 .d-zh{color:var(--sub);font-size:15px;margin-top:4px}
+.keybox{margin-top:11px;display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;background:#eef2ff;border:1px dashed #b9c0f0;border-radius:10px;padding:8px 11px;font-size:12.5px;color:var(--sub)}
+.keybox b{font-family:Consolas,"Segoe UI",monospace;font-size:14.5px;color:var(--brand);font-weight:700}
+.dcats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dcat{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--sub);background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:3px 9px 3px 4px;line-height:1.3}
+.dcat i{font-style:normal;font-family:Consolas,monospace;font-size:10.5px;font-weight:700;color:#fff;background:var(--brand);border-radius:10px;padding:1px 5px}
 .d-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .chipbtn{border:1px solid var(--line);background:#f8fafc;color:var(--sub);border-radius:10px;padding:8px 12px;font-size:13px}
 .chipbtn.on{border-color:var(--brand);color:var(--brand);background:#eef2ff;font-weight:600}
@@ -161,6 +179,26 @@ audio{height:36px;width:100%;margin-top:10px}
 .q-next.show{display:block}
 .quiz-end h2{font-size:30px;color:var(--brand);margin:12px 0}
 .quiz-end p{color:var(--sub);margin-bottom:18px}
+.qbar{height:5px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin:-6px 0 16px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,#4f46e5,#0ea5e9);transition:width .25s}
+.qs-label{font-size:12.5px;font-weight:700;color:var(--sub);text-align:left;margin:18px 0 9px}
+.qs-label:first-child{margin-top:0}
+.scopechips{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-start}
+.scope{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:18px;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:12.5px;line-height:1.2}
+.scope i{font-style:normal;font-size:10.5px;opacity:.65}
+.scope.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.scope.active i{opacity:.85}
+.numrow{display:flex;gap:7px;flex-wrap:wrap;align-items:center;justify-content:flex-start}
+.num{min-width:58px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:13.5px;font-weight:600}
+.num.active{background:#eef2ff;border-color:var(--brand);color:var(--brand)}
+.numcustom{width:80px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;outline:none;font-size:13.5px;text-align:center;background:#fff}
+.numcustom:focus{border-color:var(--brand)}
+.qs-meta{font-size:12px;color:var(--sub);margin:16px 0 12px;text-align:left;line-height:1.7}
+.qs-note{font-size:11.5px;color:#94a3b8;margin-top:12px;line-height:1.6;text-align:left}
+.qs-actions{display:flex;gap:9px;margin-top:14px}
+.qs-actions .q-play{flex:1;width:auto;padding:14px 10px;font-size:14.5px}
+.qs-ghost{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:14px;padding:14px 12px;font-size:14px;font-weight:600;flex:1}
+.quiz-head .scope-tag{color:var(--brand);font-weight:650}
 
 /* ---------- 我的页 ---------- */
 .me{padding:16px 14px}
@@ -203,6 +241,20 @@ audio{height:36px;width:100%;margin-top:10px}
 }
 
 .hide{display:none!important}
+/* 分类编码表弹层 / 表格 */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center}
+.modal-box{background:#fff;width:100%;max-width:660px;max-height:86vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:16px 14px calc(20px + env(safe-area-inset-bottom))}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.modal-head b{font-size:16px}
+.modal-head button{border:none;background:#f1f5f9;border-radius:9px;padding:6px 12px;color:var(--sub);font-size:13px}
+@media(min-width:720px){.modal{align-items:center;padding:20px}.modal-box{border-radius:18px}}
+table.codetable{width:100%;border-collapse:collapse;font-size:12.5px}
+table.codetable th{text-align:left;color:var(--sub);font-weight:600;padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.codetable td{padding:7px 5px;border-bottom:1px solid #f1f5f9;vertical-align:top;line-height:1.5}
+table.codetable td:nth-child(2),table.codetable th:nth-child(2){white-space:nowrap}
+table.codetable td.num{text-align:right;white-space:nowrap;color:var(--sub)}
+table.codetable .cd{font-family:Consolas,monospace;font-weight:700;color:var(--brand);background:#eef2ff;border-radius:6px;padding:2px 6px;font-size:11.5px}
+.cptip{font-size:11.5px;color:var(--sub);margin-top:10px;line-height:1.6}
 footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line-height:1.7}
 </style>
 </head>
@@ -211,8 +263,8 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
 <!-- ======== 页1：句库列表 ======== -->
 <section class="page active" id="page-library">
   <div class="hero">
-    <div class="brand"><span class="ic">🎧</span>连读教练</div>
-    <div class="tagline">不背单词，直接学老外嘴里的整句</div>
+    <div class="brand"><span class="ic">🫧</span>泡泡听说</div>
+    <div class="tagline">BubbleTalk · 不背单词，直接学老外嘴里的整句</div>
     <div class="mini">
       <span>已掌握 <b id="stMastered">0</b></span>
       <span>连续 <b id="stStreak">0</b> 天</span>
@@ -220,8 +272,10 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
     </div>
   </div>
   <div class="listhead">
-    <input class="search" id="search" placeholder="🔍 搜英文 / 中文 / 听感…">
+    <input class="search" id="search" placeholder="🔍 搜英文 / 中文 / 词块 / 例句 / 场景…（空格分隔多词）">
     <div class="cats" id="cats"></div>
+    <div class="catpanel hide" id="catPanel"></div>
+    <div class="searchinfo" id="searchInfo"></div>
   </div>
   <div class="list" id="phrases"></div>
   <footer>点一句进入详情 · 发音由系统语音引擎合成，进度只存本机</footer>
@@ -238,6 +292,8 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
     <div class="dcard">
       <div class="d-en" id="dEn"></div>
       <div class="d-zh" id="dZh"></div>
+      <div class="keybox hide" id="dKey"></div>
+      <div class="dcats" id="dCats"></div>
       <div class="d-tools">
         <button class="seclevel" id="btnLevel">○ 生疏</button>
         <span class="chipbtn" id="chainHint">点连读符号看说明</span>
@@ -253,7 +309,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       </div>
     </div>
 
-    <div class="dcard detail-only">
+    <div class="dcard detail-only expert-only">
       <div class="sec-title">连读拆解</div>
       <div class="chain" id="chain"></div>
       <div class="links" id="links"></div>
@@ -264,7 +320,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
     </div>
 
     <div class="dcard detail-only">
-      <div class="sec-title">造句 · 点整行进例句页</div>
+      <div class="sec-title" id="exTitle">造句 · 点整行进例句页</div>
       <div class="exlist" id="exlist"></div>
     </div>
 
@@ -290,7 +346,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       </div>
     </div>
 
-    <div class="tipbox detail-only"><b>记忆提示：</b><span id="dTip"></span></div>
+    <div class="tipbox detail-only"><b id="tipLabel">记忆提示：</b><span id="dTip"></span></div>
   </div>
 </section>
 
@@ -319,7 +375,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
 <section class="page" id="page-quiz">
   <div class="hero">
     <div class="brand"><span class="ic">🎯</span>听力测验</div>
-    <div class="tagline">听声音猜意思，一次 10 题</div>
+    <div class="tagline">听声音猜意思 · 按场景出题 · 可反复刷</div>
   </div>
   <div class="quiz"><div class="qcard" id="quizBox"></div></div>
 </section>
@@ -337,6 +393,10 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       <div class="statcard"><b id="meStreak">0</b><span>连续天数</span></div>
       <div class="statcard"><b id="meBest">-</b><span>听力最佳</span></div>
     </div>
+    <div class="mesec" style="margin-bottom:14px">
+      <div class="sec-title">分类编码表 · 编号查表</div>
+      <div id="meCatTable"></div>
+    </div>
     <div class="mesec">
       <div class="sec-title">我的收藏</div>
       <div class="melist" id="favList"></div>
@@ -352,20 +412,30 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
   <button data-page="me"><span class="ti">👤</span>我的</button>
 </nav>
 
+<div class="modal hide" id="catModal">
+  <div class="modal-box">
+    <div class="modal-head"><b>分类编码表</b><button id="catModalClose">关闭</button></div>
+    <div id="catTableBody"></div>
+  </div>
+</div>
+
 <script src="data.js"></script>
 <script src="extra.js"></script>
 <script>
 /* ================= 合并精讲句库 + 扩展句库 ================= */
-/* 精讲 30 条有完整连读拆解；扩展 997 条只有英文/中文/场景，simple=true，详情页走简化版 */
+/* 分类用编号编码：window.CATEGORIES = [{code,name,desc}] 是编码表；每句的 cats 是编号数组（可多个，第 1 个为主分类）。
+   精讲 30 条有完整连读拆解；扩展 990 条带重点词块、语境例句与用法提示，simple=true。 */
+const CAT_TABLE=(window.CATEGORIES||[]).slice();
+const CAT_BY_CODE={};CAT_TABLE.forEach(c=>CAT_BY_CODE[c.code]=c);
+const catName=code=>(CAT_BY_CODE[code]||{}).name||code;
+const catLabel=code=>code+' '+catName(code);
 (function(){
   let id=Math.max.apply(null,PHRASES.map(p=>p.id))+1;
-  const addCat=[];
   (window.EXTRA_PHRASES||[]).forEach(e=>{
-    PHRASES.push({id:id++,en:e.en,zh:e.zh,cat:e.cat,simple:true,
-      ipa:'',sound:'',words:[],links:'',examples:[],tip:''});
-    if(!CATEGORIES.includes(e.cat)&&!addCat.includes(e.cat))addCat.push(e.cat);
+    PHRASES.push({id:id++,en:e.en,zh:e.zh,cats:e.cats||[],simple:true,
+      key:e.key||'',keyZh:e.keyZh||'',
+      ipa:'',sound:'',words:[],links:'',examples:e.examples||[],tip:e.tip||''});
   });
-  CATEGORIES.push.apply(CATEGORIES,addCat);
 })();
 
 /* ================= 状态 ================= */
@@ -377,9 +447,10 @@ const store = {
 let mastery = store.get('mastery',{});
 let favs    = store.get('favs',[]);
 let best    = store.get('best',null);
+if(best!==null&&best<=10)best=best*10;   // 旧版存的是「对几题」，统一迁移成百分制
 let cur     = null;          // 当前短句
 let curEx   = null;          // 当前例句 {phrase,idx}
-let filterCat = '全部', keyword = '';
+let filterCat = 'all', keyword = '';
 let currentPage = 'library';
 
 /* 打卡 */
@@ -395,7 +466,7 @@ let currentPage = 'library';
 
 function updateStats(){
   const m=Object.values(mastery).filter(v=>v===2).length;
-  const s=store.get('streak',0), b=best===null?'-':best+'/10';
+  const s=store.get('streak',0), b=best===null?'-':best+'%';
   [['stMastered',m],['stStreak',s],['stBest',b],['meTotal',PHRASES.length],['meMastered',m],['meStreak',s],['meBest',b]]
     .forEach(([id,v])=>{ const el=$(id); if(el) el.textContent=v; });
 }
@@ -414,7 +485,7 @@ function showPage(page){
   if(!wide)window.scrollTo(0,0);
   synth && synth.cancel();
   if(page!=='detail') stopRec();
-  if(page==='quiz' && !quizState) startQuiz();
+  if(page==='quiz' && !quizState) renderQuizSetup();
   if(page==='me') renderMe();
 }
 function navigate(page){ history.pushState({page},'', '#'+page); showPage(page); }
@@ -461,25 +532,78 @@ function speak(text,rate,btn,onend){
 }
 
 /* ================= 句库列表 ================= */
-function renderCats(){
-  $('cats').innerHTML=CATEGORIES.map(c=>
-    `<button class="cat ${c===filterCat?'active':''}" data-c="${c}">${c}</button>`).join('');
-  $('cats').querySelectorAll('.cat').forEach(b=>b.onclick=()=>{filterCat=b.dataset.c;renderCats();renderList();});
+let catOpen=false;
+const QUICK_CATS=['all','01','02','03','05','06'];
+const catLabelOf=code=>code==='all'?'全部':catLabel(code);
+function catCount(code){return code==='all'?PHRASES.length:PHRASES.filter(p=>(p.cats||[]).includes(code)).length;}
+function catTableHTML(){
+  const rows=CAT_TABLE.map(c=>`<tr><td><span class="cd">${c.code}</span></td><td><b>${esc(c.name)}</b></td><td>${esc(c.desc)}</td><td class="num">${catCount(c.code)}</td></tr>`).join('');
+  return `<table class="codetable"><thead><tr><th>编号</th><th>分类</th><th>说明</th><th>句数</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="cptip">每句的 cats 存的是编号数组，可关联多个编号（如 03 请求帮助 + 06 日常询问）；按分类筛选时只要包含该编号就会列出，所以各类句数相加大于句库总句数。共 ${CAT_TABLE.length} 个编号。</div>`;
 }
-function match(p){
-  if(filterCat!=='全部'&&p.cat!==filterCat)return false;
-  if(!keyword)return true;
-  return (p.en+' '+p.zh+' '+p.sound+' '+p.links).toLowerCase().includes(keyword.toLowerCase());
+function showCatTable(){
+  $('catTableBody').innerHTML=catTableHTML();
+  $('catModal').classList.remove('hide');
+}
+$('catModalClose').onclick=()=>$('catModal').classList.add('hide');
+$('catModal').onclick=e=>{if(e.target===$('catModal'))$('catModal').classList.add('hide');};
+function renderCats(){
+  const shown=QUICK_CATS.slice();
+  if(filterCat!=='all'&&!shown.includes(filterCat))shown[shown.length-1]=filterCat;
+  $('cats').innerHTML=shown.map(c=>
+    `<button class="cat ${c===filterCat?'active':''}" data-c="${c}">${c==='all'?'全部':catName(c)}</button>`).join('')
+    +`<button class="cat more" id="catMore">更多 ${catOpen?'▴':'▾'}</button>`;
+  $('cats').querySelectorAll('.cat[data-c]').forEach(b=>b.onclick=()=>{
+    filterCat=b.dataset.c;catOpen=false;renderCats();renderList();});
+  $('catMore').onclick=()=>{catOpen=!catOpen;renderCats();};
+  const panel=$('catPanel');
+  panel.classList.toggle('hide',!catOpen);
+  if(catOpen){
+    panel.innerHTML=`<button class="cp ${filterCat==='all'?'active':''}" data-c="all"><b>全部</b><span class="n">${PHRASES.length} 句</span></button>`
+      +CAT_TABLE.map(c=>
+      `<button class="cp ${filterCat===c.code?'active':''}" data-c="${c.code}"><b><span class="cd">${c.code}</span>${esc(c.name)}</b><span class="n">${catCount(c.code)} 句</span></button>`).join('')
+      +`<div class="cpnote">按编号查表：编号 → 分类名 → 说明 → 句数。一句话可关联多个编号，按分类筛时包含该编号即命中。</div>
+        <button class="cp cp-table" id="catTableBtn"><b>📋 分类编码表</b><span class="n">点开查全部编号</span></button>`;
+    panel.querySelectorAll('.cp[data-c]').forEach(b=>b.onclick=()=>{
+      filterCat=b.dataset.c;catOpen=false;renderCats();renderList();});
+    $('catTableBtn').onclick=()=>{catOpen=false;renderCats();showCatTable();};
+  }
+}
+const ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'};
+function esc(s){return (s||'').replace(/[&<>"]/g,m=>ESC[m]);}
+function kwList(){return keyword.toLowerCase().split(/\s+/).filter(Boolean);}
+function hay(p){
+  return [p.en,p.zh,p.key,p.keyZh,p.sound,p.links,p.tip,
+    (p.cats||[]).map(c=>c+' '+catName(c)).join(' '),
+    ...(p.examples||[]).reduce((a,e)=>a.concat([e.en,e.zh]),[])].filter(Boolean).join(' ').toLowerCase();
+}
+function match(p,orMode){
+  if(filterCat!=='all'&&!(p.cats||[]).includes(filterCat))return false;
+  const ks=kwList();if(!ks.length)return true;
+  const h=hay(p);
+  return orMode?ks.some(k=>h.includes(k)):ks.every(k=>h.includes(k));
+}
+function hl(t){
+  const s=esc(t||''),ks=kwList();
+  if(!ks.length)return s;
+  const r=new RegExp('('+ks.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','ig');
+  return s.replace(r,'<mark>$1</mark>');
 }
 function renderList(){
-  const list=PHRASES.filter(match);
+  const ks=kwList();
+  let orMode=false;
+  let list=PHRASES.filter(p=>match(p,false));
+  if(!list.length&&ks.length>1){orMode=true;list=PHRASES.filter(p=>match(p,true));}
   $('phrases').innerHTML=list.length?list.map(p=>`
     <div class="ph" data-id="${p.id}">
       <span class="dot m${mastery[p.id]||0}"></span>
-      <div class="ph-main"><div class="ph-en">${p.en}</div><div class="ph-zh">${p.zh}</div></div>
+      <div class="ph-main"><div class="ph-en">${hl(p.en)}</div><div class="ph-zh">${hl(p.zh)}</div></div>
       ${favs.includes(p.id)?'<span class="fav">★</span>':''}<span class="arrow">›</span>
-    </div>`).join(''):'<div class="empty">没找到，换个关键词试试</div>';
+    </div>`).join(''):'<div class="empty">没找到，换个关键词或切到「全部」分类试试</div>';
   $('phrases').querySelectorAll('.ph').forEach(el=>el.onclick=()=>{selectPhrase(+el.dataset.id);navigate('detail');});
+  $('searchInfo').textContent=(keyword||filterCat!=='all')
+    ? `找到 ${list.length} 句${keyword?' · 关键词「'+keyword+'」':''}${filterCat!=='all'?' · 分类「'+catLabelOf(filterCat)+'」':''}${orMode?' · 无同时匹配，已按任一关键词显示':''}`
+    : `共 ${PHRASES.length} 句 · 点「更多」按编号/场景浏览`;
 }
 $('search').oninput=e=>{keyword=e.target.value.trim();renderList();};
 
@@ -488,14 +612,21 @@ const JOIN_SYM={link:'⌒',assim:'≈',stop:'×',elision:'↝'};
 function selectPhrase(id){
   cur=PHRASES.find(p=>p.id===id);
   synth&&synth.cancel();stopRec();
-  /* 扩展句（simple）没有逐词拆解/例句/跟读数据，隐藏精讲专属卡片 */
-  document.querySelectorAll('.detail-only').forEach(el=>el.classList.toggle('hide',!!cur.simple));
+  /* 扩展句只隐藏「连读拆解」（无逐词数据）；例句、跟读评分、用法提示照常显示 */
+  document.querySelectorAll('.expert-only').forEach(el=>el.classList.toggle('hide',!!cur.simple));
   $('btnWord').classList.toggle('hide',!!cur.simple);
   $('chainHint').classList.toggle('hide',!!cur.simple);
-  document.querySelector('#page-detail .topbar .ttl').textContent=cur.simple?'常用句':'句子详情';
+  $('exTitle').textContent=cur.simple?'语境例句 · 重点词块不变，只换场景':'造句 · 点整行进例句页';
+  const dKey=$('dKey');
+  if(cur.key){dKey.innerHTML='重点词块 <b>'+esc(cur.key)+'</b><span>'+esc(cur.keyZh)+'</span>';dKey.classList.remove('hide');}
+  else{dKey.classList.add('hide');}
+  document.querySelector('#page-detail .topbar .ttl').textContent=cur.simple?('常用句 · '+catName((cur.cats||[])[0])):'句子详情';
+  $('dCats').innerHTML=(cur.cats||[]).map(c=>
+    `<span class="dcat" title="${esc((CAT_BY_CODE[c]||{}).desc||'')}"><i>${c}</i>${esc(catName(c))}</span>`).join('');
   $('dEn').textContent=cur.en;$('dZh').textContent=cur.zh;
   $('dIpa').textContent=cur.ipa;$('dSound').textContent=cur.sound;
   $('links').textContent=cur.links;$('dTip').textContent=cur.tip;
+  $('tipLabel').textContent=cur.simple?'用法提示：':'记忆提示：';
   $('chain').innerHTML=cur.words.map(w=>{
     const j=w.join?`<span class="join ${w.join}">${JOIN_SYM[w.join]||'⌒'}</span>`:'';
     return j+`<div class="wchip ${w.tag}"><div class="w-t">${w.t}</div><div class="w-p">${w.p}</div></div>`;
@@ -702,34 +833,111 @@ $('btnRecognize').onclick=()=>{
 };
 
 /* ================= 听力测验 ================= */
-let quizState=null;
 function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+const QUIZ_DEFAULT={scope:'all',count:10};
+let quizCfg=(function(){
+  const raw=store.get('quizCfg',{})||{};
+  let sc=raw.scope||'all';
+  if(sc==='全部')sc='all';
+  else if(!CAT_BY_CODE[sc]){const hit=CAT_TABLE.find(c=>c.name===sc);sc=hit?hit.code:'all';}
+  const n=parseInt(raw.count,10)||10;
+  return {scope:sc,count:n};
+})();
+let quizState=null,lastRoundIds=[];   // lastRoundIds：上一组抽过的题，优先避开，让「再来一组」真正换题
+function quizPool(scope){return scope==='all'?PHRASES:PHRASES.filter(p=>(p.cats||[]).includes(scope));}
+const scopeLabel=sc=>sc==='all'?'混合全部':catLabel(sc);
+function clampCount(n,pool){
+  n=parseInt(n,10);
+  if(!n||n<1)n=QUIZ_DEFAULT.count;
+  return Math.max(1,Math.min(n,pool.length));
+}
+function renderQuizSetup(){
+  quizState=null;
+  const pool=quizPool(quizCfg.scope), total=pool.length;
+  const count=clampCount(quizCfg.count,pool);
+  $('quizBox').innerHTML=`
+    <div class="qs-label">出题范围（指定一个分类编号，或混合全部场景）</div>
+    <div class="scopechips" id="qScopes">
+      <button class="scope ${quizCfg.scope==='all'?'active':''}" data-scope="all">混合全部 <i>${PHRASES.length}</i></button>
+      ${CAT_TABLE.map(c=>`<button class="scope ${quizCfg.scope===c.code?'active':''}" data-scope="${c.code}"><b>${c.code}</b> ${esc(c.name)} <i>${catCount(c.code)}</i></button>`).join('')}
+    </div>
+    <div class="qs-label">题目数量（默认 10 题，可自定义）</div>
+    <div class="numrow" id="qNums">
+      ${[5,10,15,20].map(n=>`<button class="num ${count===n?'active':''}" data-n="${n}">${n} 题</button>`).join('')}
+      <input class="numcustom" id="qCount" type="number" min="1" max="${total}" step="1" value="${count}" aria-label="自定义题数">
+      <span style="font-size:12px;color:var(--sub)">自定义（最多 ${total}）</span>
+    </div>
+    <div class="qs-meta">当前范围：<b>${scopeLabel(quizCfg.scope)}</b> · 可用 ${total} 句<br>每次开始都会重新随机抽题、打乱选项；再来一组会尽量避开上一组出过的句子。分类按编号命中（含交叉分类的句子）。</div>
+    <button class="q-play" id="qStart">开始测验（${count} 题）</button>
+    <div class="qs-note">播放一句英文，从 4 个中文意思里选出正确的一项，答完自动显示原句。混合模式会跨场景抽题。</div>`;
+  $('qScopes').querySelectorAll('.scope').forEach(b=>b.onclick=()=>{
+    quizCfg.scope=b.dataset.scope;
+    quizCfg.count=clampCount(quizCfg.count,quizPool(quizCfg.scope));
+    store.set('quizCfg',quizCfg);renderQuizSetup();
+  });
+  $('qNums').querySelectorAll('.num').forEach(b=>b.onclick=()=>{
+    quizCfg.count=clampCount(+b.dataset.n,pool);
+    store.set('quizCfg',quizCfg);renderQuizSetup();
+  });
+  const inp=$('qCount');
+  inp.onchange=()=>{quizCfg.count=clampCount(inp.value,pool);store.set('quizCfg',quizCfg);renderQuizSetup();};
+  inp.onkeydown=e=>{if(e.key==='Enter')inp.blur();};
+  $('qStart').onclick=()=>startQuiz();
+}
 function startQuiz(){
-  quizState={qs:shuffle(PHRASES).slice(0,10),i:0,score:0,answered:false};
+  const scope=quizCfg.scope||'all';
+  const pool=quizPool(scope);
+  const n=clampCount(quizCfg.count,pool);
+  const cfg={scope,count:n,label:scopeLabel(scope)};
+  quizCfg=cfg;store.set('quizCfg',quizCfg);
+  let cand=pool.filter(p=>!lastRoundIds.includes(p.id));
+  if(cand.length<n)cand=pool;
+  const qs=shuffle(cand).slice(0,n);
+  lastRoundIds=qs.map(q=>q.id);
+  quizState={qs,cfg,i:0,score:0,answered:false};
   synth&&synth.cancel();renderQuiz();
+}
+function quizOptions(q){
+  /* 干扰项优先取同场景的其它句子，不够再从全库补，保证 4 个选项互不相同 */
+  const shares=p=>p.id!==q.id&&(p.cats||[]).some(c=>(q.cats||[]).includes(c))&&p.zh!==q.zh;
+  const pick=shuffle(PHRASES.filter(shares)).map(p=>p.zh)
+    .concat(shuffle(PHRASES.filter(p=>p.id!==q.id&&!shares(p)&&p.zh!==q.zh)).map(p=>p.zh));
+  const wrongs=[],seen=new Set([q.zh]);
+  for(const z of pick){if(wrongs.length>=3)break;if(!seen.has(z)){seen.add(z);wrongs.push(z);}}
+  return shuffle([q.zh,...wrongs]);
 }
 function renderQuiz(){
   const s=quizState;
+  if(!s){renderQuizSetup();return;}
   if(s.i>=s.qs.length){
-    if(best===null||s.score>best){best=s.score;store.set('best',best);}
+    const pct=Math.round(s.score/s.qs.length*100);
+    if(best===null||pct>best){best=pct;store.set('best',best);}
     updateStats();
-    $('quizBox').innerHTML=`<div class="quiz-end"><h2>🎉 ${s.score} / 10</h2>
-      <p>${s.score>=9?'听力相当扎实！':s.score>=6?'不错，继续练连读！':'多听几遍慢速，重点看连读拆解。'}</p>
-      <button class="q-next show" id="qAgain">再来一组</button></div>`;
-    $('qAgain').onclick=startQuiz;
+    const msg=pct>=90?'听力相当扎实！':pct>=60?'不错，继续练连读！':'多听几遍慢速，重点看连读拆解。';
+    $('quizBox').innerHTML=`<div class="quiz-end">
+      <div style="font-size:13px;color:var(--sub)">${s.cfg.label} · ${s.qs.length} 题</div>
+      <h2>🎉 ${s.score} / ${s.qs.length}</h2>
+      <p>正确率 ${pct}% · ${msg}</p>
+      <div class="qs-actions">
+        <button class="q-play" id="qAgain">再来一组（换题）</button>
+        <button class="qs-ghost" id="qSetup">换个范围 / 题数</button>
+      </div></div>`;
+    $('qAgain').onclick=()=>startQuiz();
+    $('qSetup').onclick=()=>renderQuizSetup();
     return;
   }
   const q=s.qs[s.i];
-  const wrongs=shuffle(PHRASES.filter(p=>p.id!==q.id)).slice(0,3).map(p=>p.zh);
-  const opts=shuffle([q.zh,...wrongs]);
+  s.answered=false;
+  const opts=quizOptions(q);
   $('quizBox').innerHTML=`
-    <div class="quiz-head"><span>第 ${s.i+1} / ${s.qs.length} 题</span><span>得分 ${s.score}</span></div>
+    <div class="quiz-head"><span>第 ${s.i+1} / ${s.qs.length} 题 · <span class="scope-tag">${s.cfg.label}</span></span><span>得分 ${s.score}</span></div>
+    <div class="qbar"><i style="width:${Math.round(s.i/s.qs.length*100)}%"></i></div>
     <button class="q-play" id="qPlay">🔊 播放这一句</button>
     <div class="q-toggle"><label><input type="checkbox" id="qShowText"> 显示英文原文（新手辅助）</label></div>
     <div class="q-reveal" id="qReveal"></div>
     <div class="opts">${opts.map((o,i)=>`<button class="opt" data-o="${o.replace(/"/g,'&quot;')}">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
     <div class="q-fb" id="qFb"></div>
-    <button class="q-next" id="qNext">下一题 →</button>`;
+    <button class="q-next" id="qNext">${s.i+1===s.qs.length?'查看结果 →':'下一题 →'}</button>`;
   $('qPlay').onclick=e=>speak(q.en,.9,e.currentTarget);
   $('qShowText').onchange=e=>{const r=$('qReveal');r.textContent=e.target.checked?q.en:'';r.classList.toggle('show',e.target.checked);};
   $('quizBox').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
@@ -743,13 +951,14 @@ function renderQuiz(){
     const r=$('qReveal');r.textContent=q.en;r.classList.add('show');
     $('qNext').classList.add('show');
   });
-  $('qNext').onclick=()=>speak(q.en,1,null,()=>{s.i++;s.answered=false;renderQuiz();});
+  $('qNext').onclick=()=>speak(q.en,1,null,()=>{s.i++;renderQuiz();});
   setTimeout(()=>speak(q.en,.9,$('qPlay')),350);
 }
 
 /* ================= 我的 ================= */
 function renderMe(){
   updateStats();
+  $('meCatTable').innerHTML=catTableHTML();
   $('favList').innerHTML=favs.length?PHRASES.filter(p=>favs.includes(p.id)).map(p=>`
     <div class="ph" data-id="${p.id}">
       <span class="dot m${mastery[p.id]||0}"></span>

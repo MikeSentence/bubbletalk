@@ -1,0 +1,75 @@
+741|05|how peaceful and beautiful|多么宁静美丽|Look at the lake — how peaceful and beautiful!|看那湖面——多么宁静美丽！|How peaceful and beautiful this village is!|这个村子多么宁静美丽啊！
+742|01|I am told that|我听说|I am told that the food here is great.|我听说这里的菜很棒。|I am told that she is leaving.|我听说她要走了。
+743|13|several conversations with him|和他谈过几次|I have had several conversations with him about the job.|这份工作的事我和他谈过几次。|She has had several conversations with him.|她已经和他谈过几次了。
+744|17,06|the best film|最好的电影|This is the best film of the year.|这是今年最好的电影。|What's the best film you've ever seen?|你看过的最好的电影是哪部？
+745|14|in honor of|为庆祝/纪念|They held a dinner in honor of the old teacher.|他们为这位老教师办了答谢晚宴。|A party was held in honor of her birthday.|为她生日举办了一场聚会。
+746|14,06|like building a house|就像盖房子|My teacher says learning English is like building a house.|老师说学英语就像盖房子。|Why is learning English like building a house?|为什么说学英语像盖房子？
+747|04|with your heart|用心|Listen with your heart, not just your ears.|用心去听，而不只是用耳朵。|Try listening with your heart.|试着用心去倾听。
+748|09|died of hunger|死于饥饿|Many people died of hunger in the war.|战争中很多人死于饥饿。|He said his grandfather died of hunger.|他说他爷爷是饿死的。
+749|05|staying alone|独自待着|The child is afraid of staying alone at home.|这孩子害怕一个人待在家里。|She doesn't like staying alone at night.|她不喜欢夜里独自待着。
+750|13|guided the tourists|带游客参观|The guide guided the tourists through the old town.|导游带着游客穿过老城。|He guided the tourists to the bus.|他带着游客走到大巴那儿。
+751|18|in order to lose weight|为了减肥|He eats less in order to lose weight.|为了减肥他少吃。|I walk to work in order to lose weight.|为了减肥我走路上班。
+752|13|sang perfectly|唱得很好|She sang perfectly at the contest.|她在比赛上唱得非常完美。|He sang perfectly, everyone clapped.|他唱得太好了，大家都鼓掌。
+753|12|complaining to others|向别人抱怨|Stop complaining to others about your job.|别总向别人抱怨你的工作。|He likes complaining to others.|他喜欢向别人抱怨。
+754|14|bad day|倒霉的一天|Everyone can have a bad day.|谁都有不顺的时候。|I had a bad day at work.|我今天上班特别不顺。
+755|02|regard the matter as|认为这事|They regard the matter as a joke.|他们把这事当笑话。|I regard the matter as settled.|我认为这事已经定了。
+756|11|sometime in August|八月某个时候|The meeting will be held sometime in August.|会议将在八月的某个时候举行。|I'll visit you sometime in August.|八月哪天我去看你。
+757|03,06|direct me to the station|指我去车站|Excuse me, could you direct me to the station?|打扰一下，能告诉我去车站怎么走吗？|Please direct me to the station, I'm lost.|请指给我去车站的路，我迷路了。
+758|08,06|your luggage with customs|行李清关|Have you cleared your luggage with customs?|你的行李清关了吗？|It took an hour to clear your luggage with customs.|你的行李清关花了一个小时。
+759|05|a great many questions|一大堆问题|He bothered me with a great many questions.|他一大堆问题烦死我了。|The kids asked a great many questions.|孩子们问了一大堆问题。
+760|09|every day in the morning|每天早上|I jog every day in the morning.|我每天早上慢跑。|She reads every day in the morning.|她每天早上看书。
+761|05|calm down|冷静下来|Take a deep breath and calm down.|深呼吸，冷静下来。|I can't calm down after that news.|听到那消息我没法冷静。
+762|05|pop music|流行音乐|She likes pop music and dance music.|她喜欢流行音乐和舞曲。|Pop music is popular with young people.|流行音乐受年轻人欢迎。
+763|08,06|cash a traveler's check|兑换旅行支票|Can I cash a traveler's check here?|我能在这里兑换旅行支票吗？|Where can I cash a traveler's check?|我在哪儿能兑换旅行支票？
+764|15|pick seashells|捡贝壳|The kids love to pick seashells on the beach.|孩子们喜欢在海滩上捡贝壳。|We went to pick seashells at low tide.|退潮时我们去捡了贝壳。
+765|02,06|reply to our letter|回我们的信|They didn't reply to our letter or our email.|他们既没回信也没回邮件。|Why didn't they reply to our letter?|他们为什么没回我们的信？
+766|12|gets together with his friends|和他的朋友聚会|John gets together with his friends once a month.|约翰每月和朋友们聚一次。|He seldom gets together with his friends now.|他现在很少和朋友聚会。
+767|07|out of work|失业|He has been out of work for a year.|他已经失业一年了。|The factory closed, and many are out of work.|工厂倒闭，很多人失业。
+768|01|give my best regards to|代我向……问好|Give my best regards to your parents.|代我向你父母问好。|I'll give my best regards to your family.|我会代你向你们全家问好。
+769|14|compared books to friends|把书比作朋友|He compared books to friends in his speech.|他在演讲中把书比作朋友。|Poets often compared books to friends.|诗人们常把书比作朋友。
+770|13|together with the balls|连同球一起|The racket together with the balls was stolen.|球拍连同球一起被偷了。|He lost the bat together with the balls.|他把球拍连同球一起弄丢了。
+771|14|suits her very well|很适合她|That blue dress suits her very well.|那条蓝裙子很适合她。|The new hairstyle suits her very well.|新发型很适合她。
+772|11|get longer|变长|In spring, the days get longer.|春天白天变长了。|The days get longer and the nights get shorter in summer.|夏天白天变长，夜晚变短。
+773|08|doesn't fit her|不合她的身|This jacket doesn't fit her at all.|这件夹克她穿着一点都不合身。|The skirt doesn't fit her anymore.|这条裙子她穿不下了。
+774|07|put a lot of stress on him|给他很大压力|The interview put a lot of stress on him.|面试给了他很大压力。|The new job put a lot of stress on him.|新工作让他压力很大。
+775|10|sat the child at|安排孩子坐在|She sat the child at the table for dinner.|她安排孩子坐到桌边吃晚饭。|He sat the child at the desk to draw.|他让孩子坐到书桌前画画。
+776|17,06|some difference between|有点差别|There is some difference between the two plans.|两个计划有点差别。|Is there some difference between them?|它们之间有什么不同吗？
+777|02|insisted on staying|坚持留下|She insisted on staying at home.|她坚持待在家里。|He insisted on staying until the end.|他坚持留到最后。
+778|04|worth playing|值得一玩|The game is worth playing again.|这个游戏值得再玩一次。|This song is worth playing twice.|这首歌值得放两遍。
+779|12|gave up hope|放弃希望|He never gave up hope of finding a job.|他从未放弃找到工作的希望。|Even in hard times, she never gave up hope.|即使在艰难时期，她也从未放弃希望。
+780|02|well done|干得好|Well done, team! Great effort.|干得好，各位！大家很拼。|Well done on passing the test.|考试通过了，干得漂亮。
+781|15,06|a tour to Italy|去意大利旅游|They booked a tour to Italy for June.|他们订了六月去意大利的旅行团。|Have you ever joined a tour to Italy?|你参加过去意大利的旅行团吗？
+782|06|letters for me|我的信|Are there any letters for me today?|今天有我的信吗？|The postman brought some letters for me.|邮递员给我送来了几封信。
+783|10|catching the mice|抓老鼠|The cat is busy catching the mice.|猫正忙着抓老鼠。|Mrs. Lee's cat is good at catching the mice.|李太太的猫很会抓老鼠。
+784|14|little by little|一点一点地|Little by little, his health got better.|他的身体一点点好了起来。|She saved money little by little.|她一点一点地攒钱。
+785|03,06|where I can wash my hands|洗手间在哪|Do you know where I can wash my hands?|你知道洗手间在哪吗？|Please tell me where I can wash my hands.|请告诉我哪儿能洗手。
+786|06|plans for the long weekend|长周末安排|What are your plans for the long weekend?|长周末你有什么安排？|We have no plans for the long weekend.|长周末我们没什么安排。
+787|07|bring a suit against|起诉|She threatened to bring a suit against the company.|她威胁要起诉这家公司。|He plans to bring a suit against the shop.|他打算起诉那家商店。
+788|12|devoted his life to|把毕生献给|He devoted his life to teaching.|他把毕生献给了教育事业。|He devoted his life to the study of science.|他把毕生献给了科学研究。
+789|14|choose between|在……之间选择|She had to choose between two jobs.|她不得不在两份工作之间做选择。|You must choose between the two.|你必须在这两个里选一个。
+790|14|previous attempts|以前的尝试|All his previous attempts failed.|他之前的尝试都失败了。|She learned from her previous attempts.|她从以前的尝试中吸取了教训。
+791|15,04|determined that|决定|She determined that she would go alone.|她决定一个人去。|He determined that the plan should stay.|他决定这个计划保持不变。
+792|02|lead to a good result|带来好结果|Hard work will lead to a good result.|努力会带来好结果。|This change may lead to a good result.|这个改变可能带来好结果。
+793|08,06|to check out|要借出|I'd like these books to check out.|我想借这几本书。|How many books do you have to check out?|你有几本书要借？
+794|13,06|filled in everything|填好所有内容|Have you filled in everything on the form?|表上的内容你都填好了吗？|She filled in everything except her address.|除了地址，她什么都填好了。
+795|10,06|whether I have locked the door|是否锁了门|I can't remember whether I have locked the door.|我记不清到底锁没锁门了。|Can you check whether I have locked the door?|你能看看我锁门了没有吗？
+796|13|took him a little time|花了他一点时间|It took him a little time to get used to the job.|他花了一点时间才适应这份工作。|It took him a little time to fix that watch.|他花了一点时间修好了那块表。
+797|10|looking for the ticket|找票|She is looking for the ticket in her bag.|她正在包里找票。|He is looking for the ticket everywhere.|他到处在找票。
+798|07|a work permit|工作许可证|He finally got a work permit last week.|他上周终于拿到了工作许可证。|Not until last week did I get a work permit.|直到上周我才拿到工作许可证。
+799|15|her profession|她的职业|Teaching is her profession and her passion.|教书是她的职业，也是她的热爱。|She intends to make teaching her profession.|她想以教书为职业。
+800|14|stands for|代表|In this map, red stands for danger.|在这张地图上，红色代表危险。|The star stands for hope.|这颗星代表希望。
+801|05|scared him stiff|把他吓僵了|The loud scream scared him stiff.|那声尖叫把他吓僵了。|The horror movie scared him stiff.|那部恐怖片把他吓得不轻。
+802|14|lots of huge buildings|很多高楼|The city has lots of huge buildings.|这座城市有很多高楼大厦。|We saw lots of huge buildings on the trip.|旅途中我们看到了很多高楼。
+803|10|an interesting film|一部有趣的电影|I watched an interesting film last night.|昨晚我看了一部有趣的电影。|She recommended an interesting film to me.|她给我推荐了一部有趣的电影。
+804|15|immigrate to Finland|移居芬兰|He wants to immigrate to Finland for work.|他想为了工作移居芬兰。|Many people immigrate to Finland every year.|每年有很多人移居芬兰。
+805|05|driving along|沿着……开车|We spent the afternoon driving along the coast.|我们一下午都沿着海岸开车。|She loves driving along the country roads.|她喜欢沿着乡间公路开车。
+806|04|cooperate perfectly|密切配合|The team must cooperate perfectly to win.|队伍必须密切配合才能赢。|Only if we cooperate perfectly can we win.|只有密切配合我们才能赢。
+807|02|more than listening|不只是听|This job needs more than listening skills.|这份工作需要的不仅是倾听技巧。|We need more than listening — we need real help.|我们需要的不仅仅是倾听——是真正的帮助。
+808|04|if I were you|如果我是你|If I were you, I'd take the job.|如果我是你，我就接下这份工作。|I wouldn't say that if I were you.|如果我是你，我不会那么说。
+809|02|is satisfying|令人满意|The result is satisfying for everyone.|这个结果让每个人都很满意。|The meal is satisfying and cheap.|这顿饭令人满意，还不贵。
+810|13,06|talking on the telephone|在通电话|They are talking on the telephone for an hour.|他们通话已经一个小时了。|Who is talking on the telephone?|谁在打电话？
+811|07|ensure the success|确保成功|Hard work will ensure the success of the project.|努力能确保项目成功。|Good planning helps ensure the success of the event.|好的策划有助于确保活动成功。
+812|19|the sweets and bitters of life|人生的酸甜苦辣|Older people know the sweets and bitters of life.|上了年纪的人懂得人生的酸甜苦辣。|She has seen the sweets and bitters of life.|她尝遍了人生的酸甜苦辣。
+813|12|educated in the United States|在美国受教育|She was educated in the United States and France.|她在美国和法国接受教育。|Many famous people were educated in the United States.|许多名人在美国受过教育。
+814|06|English literature|英国文学|She teaches English literature at college.|她在大学教英国文学。|I'm reading an English literature book.|我在读一本英国文学的书。
+815|01|visit next week|下周来访|We are excited about your visit next week.|我们很期待您下周来访。|Your visit next week will be a great honor.|您下周来访将是我们的荣幸。

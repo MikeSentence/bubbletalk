@@ -1,0 +1,75 @@
+441|14|itself is very easy|本身很容易|This work itself is very easy, it's the waiting that's hard.|这工作本身很容易，难的是等。|The job itself is very easy once you learn it.|这活儿一旦学会，本身很容易。
+442|19|truth is the daughter of time|时间见真理|Be patient — truth is the daughter of time.|耐心点——时间会证明真相。|He believes truth is the daughter of time.|他相信时间见真理。
+443|01|look forward to your visit|期待你的来访|We look forward to your visit next month.|我们期待您下个月来访。|We all look forward to your visit to our school.|我们都期待您来我们学校参观。
+444|06|think of this one|觉得这个怎样|What do you think of this one, the blue or the red?|您觉得这个怎么样，蓝的还是红的？|I like it. What do you think of this one?|我挺喜欢。你觉得这个怎么样？
+445|11,06|weather like today|今天的天气|What's the weather like today, sunny or rainy?|今天天气怎么样，晴还是雨？|I wonder what's the weather like today.|我想知道今天天气怎么样。
+446|08,06|will match that suit|配那套西装|A red tie will match that suit perfectly.|一条红领带会非常配那套西装。|Do you think a red tie will match that suit?|你觉得红领带配那套西装吗？
+447|14|usually slippery|通常很滑|A wet road is usually slippery, so drive slowly.|湿路通常很滑，开慢点。|Be careful, the floor is usually slippery after rain.|小心，雨后地板总是很滑。
+448|19|example is better than precept|身教胜于言传|Parents know example is better than precept.|父母都知道身教胜于言传。|Example is better than precept — show them, don't tell them.|身教胜于言传——做给他们看，别光说。
+449|03|back to the beginning|回到开头|Go right back to the beginning and read again.|直接翻回开头再读一遍。|The song took us back to the beginning.|这首歌又把我们带回了开头。
+450|12|without aim|漫无目标|He does everything without aim, so nothing gets done.|他做事漫无目标，所以什么都做不成。|She felt she was living without aim.|她觉得自己活得漫无目标。
+451|12|respectful to his elders|尊敬长辈|He is respectful to his elders and kind to children.|他尊敬长辈，爱护孩子。|Everyone says he is respectful to his elders.|大家都说他很敬重长辈。
+452|17|better than I|比我好|He knows English better than I do.|他英语比我懂得多。|She sings better than I.|她唱得比我好。
+453|09|give up smoking|戒烟|He resolved to give up smoking for his health.|为了健康，他下定决心戒烟。|My uncle decided to give up smoking.|我叔叔决定戒烟了。
+454|07|covered many subjects|涉及很多主题|His talk covered many subjects in only an hour.|他的报告一小时就涉及了很多主题。|The lecture covered many subjects.|那场讲座涉及了很多课题。
+455|09|drinks too much|喝太多酒|I fear that he drinks too much at parties.|我担心他在聚会上喝太多酒。|His wife worries that he drinks too much.|他妻子担心他酒喝得太多。
+456|10|have my hair cut|理发|I need to have my hair cut before the wedding.|婚礼前我得去理个发。|I usually have my hair cut at that shop.|我通常在那家店理发。
+457|07|a part-time job|兼职|I want to have a part-time job after class.|我想课后做份兼职。|She found a part-time job at a cafe.|她在咖啡馆找了份兼职。
+458|01|bothered you|打扰你|I'm sorry to have bothered you so late.|这么晚打扰你，真对不起。|I hope I haven't bothered you.|希望没打扰到你。
+459|17|not so easy as you think|没你想的那么容易|It is not so easy as you think, trust me.|这没你想的那么容易，相信我。|Fixing a car is not so easy as you think.|修车可没你想的那么简单。
+460|04|temper under control|控制脾气|Keep your temper under control during the meeting.|开会时控制住你的脾气。|He struggles to keep his temper under control.|他努力压住自己的火气。
+461|14|are immoral|是不道德的|Lying and stealing are immoral in any culture.|在任何文化里，说谎和偷窃都是不道德的。|Both lying and stealing are immoral.|说谎和偷窃都是不道德的。
+462|14|resulted in nothing|毫无结果|My efforts resulted in nothing, sadly.|遗憾的是，我的努力毫无结果。|All our planning resulted in nothing.|我们所有的计划都白费了。
+463|10|false teeth|假牙|My false teeth are stuck to the candy.|我的假牙粘在糖上了。|Grandpa's false teeth are stuck to it again.|爷爷的假牙又粘在上边了。
+464|12|a composer for the harp|竖琴作曲家|She is a composer for the harp, not a player.|她是写竖琴曲的作曲家，不是演奏者。|I didn't know she is a composer for the harp.|我不知道她是写竖琴曲的作曲家。
+465|03,06|take me to the airport|送我去机场|Driver, take me to the airport, please.|师傅，请送我去机场。|Can you take me to the airport tomorrow morning?|明天早上你能送我去机场吗？
+466|05|talking with you|和你聊天|Talking with you is a pleasure, as always.|和你聊天总是很愉快。|I really enjoy talking with you.|我很喜欢和你聊天。
+467|08|sold by the dozen|按打卖|The eggs are sold by the dozen here.|这里的鸡蛋按打卖。|These cakes are sold by the dozen.|这些蛋糕按打出售。
+468|08|covers the cost|够本|The price just covers the cost, so there's no profit.|这价格只够本，没有利润。|We need a price that covers the cost.|我们需要一个能保本的价格。
+469|08|of good quality|质量好|The sweater is of good quality and not expensive.|这件毛衣质量好，还不贵。|These boots are of good quality.|这双靴子质量很好。
+470|05|got a little angry|有点生气|The teacher got a little angry when we were late.|我们迟到时老师有点生气了。|She got a little angry at the noise.|她对这噪音有点生气。
+471|04|think carefully before you act|三思而后行|Think carefully before you act on that offer.|接受那个提议前要三思。|My father always says think carefully before you act.|我父亲总说做事要三思而后行。
+472|13,06|invented the steam engine|发明蒸汽机|Watt invented the steam engine in the 18th century.|瓦特在 18 世纪发明了蒸汽机。|Do you know who invented the steam engine?|你知道是谁发明了蒸汽机吗？
+473|14|divided in our opinions|意见分歧|We are divided in our opinions, so let's vote.|我们意见有分歧，那就投票吧。|We are divided in our opinions about the plan.|我们对这个计划意见不一。
+474|12|he'd disagree|他总是反对|Whatever I said, he'd disagree.|不管我说什么，他都不同意。|Be careful, he'd disagree just to argue.|小心，他就是为了抬杠才反对。
+475|01|will be welcomed|会受到欢迎|Whoever comes will be welcomed at our house.|不管谁来，我们家都欢迎。|All guests will be welcomed warmly.|所有客人都会受到热情欢迎。
+476|14,06|as if you didn't care|好像不在乎|You look as if you didn't care about the result.|你看上去好像不在乎结果。|Why do you look as if you didn't care?|你为什么一副满不在乎的样子？
+477|04|look at it yourself|亲自看看|You should look at it yourself before you decide.|决定之前你应该亲自看看。|Come and look at it yourself.|你亲自过来看看吧。
+478|03|draw your chair up|把椅子拉过来|Draw your chair up to the table and join us.|把椅子拉到桌边，一起坐吧。|Please draw your chair up closer.|请把椅子再拉近一点。
+479|10|covered himself with|给自己盖上|Before sleeping, he covered himself with a warm quilt.|睡前他给自己盖上了暖和的被子。|He covered himself with a quilt and fell asleep.|他给自己盖了条被子睡着了。
+480|07|found my lecture interesting|觉得我的课有趣|He found my lecture interesting and asked questions.|他觉得我的课有意思，还提了问题。|Many students found my lecture interesting.|很多学生觉得我的课很有趣。
+481|12|a good many friends|很多朋友|He had a good many friends here in college.|他大学时在这儿有很多朋友。|She has a good many friends in the city.|她在这个城市有很多朋友。
+482|12|five feet high|五英尺高|He is only about five feet high, but very strong.|他大概只有五英尺高，但很结实。|The wall is five feet high.|这堵墙有五英尺高。
+483|12|music lovers|音乐爱好者|Her family are all music lovers, they play piano.|她全家人都是音乐爱好者，会弹钢琴。|The store is a paradise for music lovers.|这家店是音乐爱好者的天堂。
+484|01,06|how is your business|生意怎么样|Long time no see. How is your business?|好久不见，你生意怎么样？|How is your business going this year?|今年你生意做得怎么样？
+485|02|think much of|评价高|I don't think much of the movie, honestly.|说实话，我觉得这部电影不怎么样。|She doesn't think much of the plan.|她对那个计划评价不高。
+486|09|feel like eating|想吃|I feel like eating an ice-cream right now.|我现在想吃个冰淇淋。|After the walk, I feel like eating something cold.|走了一圈，我想吃点凉的。
+487|13|found him seated|发现他坐着|I found him seated on the bench in the park.|我发现他坐在公园的长椅上。|She found him seated by the window.|她发现他坐在窗边。
+488|13|gave much time to|花很多时间在|I gave much time to the old car, but it still broke down.|我在那辆旧车上花了不少时间，可它还是坏了。|She gave much time to the old car too.|她也在这辆旧车上花了不少时间。
+489|10,06|lost the door key|丢了门钥匙|I lost the door key about here, can you help me look?|我在这附近丢了门钥匙，能帮我找找吗？|I think I lost the door key.|我想我把门钥匙弄丢了。
+490|02|I really know|我真的知道|I'm not guessing — I really know the answer.|我不是在猜——我真的知道答案。|Trust me, I really know what happened.|相信我，我真的知道发生了什么。
+491|04|tell her the truth|告诉她真相|It's time to tell her the truth about the plan.|是时候告诉她计划的真相了。|He finally decided to tell her the truth.|他最终决定告诉她真相。
+492|10,04|with a candle on|点着蜡烛|Let's watch TV with a candle on during the power cut.|停电了，我们点上蜡烛看电视吧。|They watched TV with a candle on.|他们点着蜡烛看电视。
+493|08|cost about that much|差不多这个价|Most games cost about that much on sale.|大部分游戏打折时差不多都这个价。|The new phones cost about that much.|新手机差不多也这个价。
+494|15|go abroad|出国|My parents want me to go abroad for further study.|父母想让我出国深造。|She plans to go abroad next year.|她打算明年出国。
+495|10|collecting stamps|集邮|She has been collecting stamps since high school.|她从高中起就开始集邮。|My brother is collecting stamps for fun.|我弟弟集邮纯属好玩。
+496|11|in the sky|在天空|There are many stars in the sky tonight.|今晚天上有好多星星。|Look at the stars in the sky.|看天上的星星。
+497|DROP
+498|04,06|having a pizza|吃披萨|What about having a pizza first before the movie?|看电影前先吃个披萨怎么样？|We're thinking about having a pizza for dinner.|我们正考虑晚饭吃披萨。
+499|19,04|look before you leap|三思而后行|Take your time — you'd better look before you leap.|别急——你最好三思而后行。|My mom always tells me to look before you leap.|我妈总叫我三思而后行。
+500|02|know what I'm talking about|知道我在说什么|Don't play dumb — you know what I'm talking about.|别装傻——你知道我在说什么。|I think you know what I'm talking about.|我想你知道我在说什么。
+501|09|sick for three weeks|病了三周|He has been sick for three weeks and still can't work.|他已经病了三周，还不能上班。|She's been sick for three weeks with the flu.|她得流感已经病了三周。
+502|13|inspected the car|检查车子|He inspected the car for defects before buying.|买车前他仔细检查了车子有无毛病。|The mechanic inspected the car carefully.|修理工仔细检查了那辆车。
+503|01|count you as|把你当作|I count you as one of my best friends.|我把你当作我最好的朋友之一。|We count you as part of the family.|我们把你当作家里的一员。
+504|08|by bike|骑自行车|She goes to work by bike.|她骑自行车上班。|Let's go by bike, it's faster.|我们骑车去吧，快一点。
+505|10|a large collection of|收藏很多|I have a large collection of CDs at home.|我家里收藏了很多唱片。|He has a large collection of old stamps.|他收藏了很多老邮票。
+506|15,06|be able to see him|能见到他|I won't be able to see him today, I'm busy.|我今天很忙，见不了他。|Will you be able to see him tomorrow?|你明天能见到他吗？
+507|16|in case of need|以防需要|Keep some cash in case of need.|留点现金以备不时之需。|Save the number in case of need.|把号码存下来，以备需要。
+508|06|sugar in the bottle|瓶里的糖|Is there any sugar in the bottle for the cake?|瓶子里还有糖可以做蛋糕吗？|Check if there is any sugar in the bottle.|看看瓶子里还有没有糖。
+509|14|between you and me|你知我知|Keep it quiet — it's a secret between you and me.|别声张——这是你我之间的秘密。|This stays between you and me.|这事只有你知我知。
+510|01|kind of you|你真好|It's very kind of you to help me move.|你帮我搬家，真是太好了。|That's so kind of you.|你人真好。
+511|09,04|divide the cake into|把蛋糕分成|Let's divide the cake into three, one for each.|我们把蛋糕分成三份，一人一份。|Let's divide the cake into three equal pieces.|我们把蛋糕平均分成三份吧。
+512|19|patience is a mark of confidence|耐心是自信的表现|My coach says patience is a mark of confidence.|教练说耐心是自信的一种表现。|Patience is a mark of confidence, so don't rush.|耐心是自信的表现，别急躁。
+513|07|finish college|读完大学|Susan is going to finish college next year.|苏珊明年就大学毕业了。|He wants to finish college before working.|他想先读完大学再工作。
+514|02|my idea about|我的看法|I'd like to share my idea about friendship.|我想谈谈我对友谊的看法。|That's my idea about how to fix it.|这就是我对怎么解决这件事的看法。
+515|08|is sold out|卖完了|Sorry, that book is sold out.|抱歉，那本书卖完了。|Sorry, the show is sold out.|抱歉，演出票卖光了。

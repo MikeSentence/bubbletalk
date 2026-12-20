@@ -1,0 +1,64 @@
+1|02|I see|我明白了|Oh, I see what you mean.|哦，我明白你的意思了。|I see, so you're moving to Beijing.|我明白了，所以你要搬去北京了。
+2|05|I quit|我不干了|I quit! I've had enough of this job.|我不干了！这工作我受够了。|I quit smoking last month.|我上个月戒烟了。
+3|03|let go|放手|Let go of my arm, you're hurting me.|放开我的胳膊，你弄疼我了。|Just let go and enjoy the ride.|放松点，享受这个过程吧。
+4|02|me too|我也是|I'm starving. — Me too, let's grab lunch.|我饿坏了。——我也是，吃午饭去吧。|Me too, I've never been to Japan.|我也是，我从没去过日本。
+5|05|my god|天哪|My god, look at the traffic!|天哪，你看看这堵车！|Oh my god, I forgot my keys!|天哪，我忘带钥匙了！
+6|02,06|no way|不可能/不行|No way am I paying that much for a coffee.|一杯咖啡卖那么贵，我才不付呢。|You got the job? No way!|你得到那份工作了？不会吧！
+7|03|come on|快点/来吧|Come on, we're going to be late.|快点，我们要迟到了。|Come on, you can tell me.|来嘛，你就告诉我吧。
+8|03|hold on|等一下|Hold on, I'll check my calendar.|等一下，我看看日程。|Hold on a second, someone's at the door.|稍等一下，有人敲门。
+9|02|I agree|我同意|I agree with you on this point.|这一点我同意你的看法。|I agree, the plan needs more time.|我同意，这个计划需要更多时间。
+10|02,06|not bad|还不错|How's the new apartment? — Not bad.|新公寓怎么样？——还不错。|Not bad for a first try.|第一次尝试，算不错了。
+11|02,06|not yet|还没|Have you finished the report? — Not yet.|报告写完了吗？——还没。|Not yet, but I'm almost done.|还没，但快好了。
+12|01|see you|再见|See you tomorrow at the meeting.|明天会上见。|I've got to run. See you!|我得走了，再见！
+13|03|shut up|闭嘴|Shut up, I'm trying to concentrate.|别吵了，我在专心呢。|Shut up, you're making me laugh.|别闹了，你逗得我直想笑。
+14|01|so long|再见|So long, take care of yourself.|再见了，照顾好自己。|I'll say so long for now.|那就先到这儿，再见。
+15|02,06,04|why not|好呀/为什么不|Let's grab a coffee. — Why not?|我们去喝杯咖啡吧。——好啊。|Why not ask Tom for help?|为什么不找汤姆帮忙呢？
+16|03|allow me|让我来|Allow me to open the door for you.|让我来帮你开门。|Allow me, this bag looks heavy.|让我来，这包看着挺沉的。
+17|03|be quiet|安静|Please be quiet, the baby is sleeping.|请安静，宝宝在睡觉。|Be quiet, I can't hear the announcement.|安静点，我听不清广播。
+18|05|cheer up|振作|Cheer up, things will get better.|振作点，事情会好起来的。|Cheer up! You did your best.|别灰心！你已经尽力了。
+19|02,06|good job|干得好|Good job on the presentation today.|今天的演讲讲得很好。|You fixed it? Good job!|你修好了？干得漂亮！
+20|01|have fun|玩得开心|Have fun at the party tonight.|今晚聚会玩得开心。|Have fun, and stay out of trouble.|玩得开心，别惹麻烦。
+21|06,05|how much|多少钱|How much is that bag?|那个包多少钱？|How much do I owe you?|我该给你多少钱？
+22|09|I'm full|我饱了|No more rice for me, I'm full.|我不要米饭了，我饱了。|Thanks, but I'm full.|谢谢，可我吃饱了。
+23|10|I'm home|我回来了|Honey, I'm home!|亲爱的，我回来了！|I'm home early today.|我今天回来得早。
+24|08,06|I'm lost|我迷路了|Excuse me, I'm lost. Where's the subway?|打扰一下，我迷路了，地铁在哪？|I'm lost — can you show me on the map?|我迷路了，你能在地图上指给我看吗？
+25|01|my treat|我请客|Ice cream is on me — my treat.|冰淇淋我请——我买单。|Come on, my treat today.|走吧，今天我请客。
+26|02|so do I|我也一样|I love spicy food. — So do I.|我爱吃辣。——我也是。|So do I, I hate getting up early.|我也一样，我讨厌早起。
+27|01|this way|这边|This way, please. Your table is ready.|这边请，您的桌子准备好了。|Step this way and I'll show you the room.|请这边走，我带您看看房间。
+28|01|after you|您先|The elevator is here — after you.|电梯来了，您先请。|After you, I insist.|您先请，别客气。
+29|01|bless you|打喷嚏后的祝福|Bless you! Here's a tissue.|（打喷嚏后）愿你健康！给你张纸巾。|"Achoo!" — "Bless you!"|“阿嚏！”——“愿你健康！”
+30|03|follow me|跟我来|Follow me, I know a shortcut.|跟我来，我知道一条近路。|Follow me to the meeting room, please.|请跟我去会议室。
+31|02|forget it|算了/休想|Sorry about the coffee. — Forget it.|咖啡的事抱歉啦。——没事，算了。|Forget it, I'll do it myself.|算了，我自己来。
+32|01|good luck|祝好运|Good luck with your interview tomorrow.|祝你明天面试好运。|Good luck! Let me know how it goes.|祝你好运！结束了告诉我情况。
+33|02|I decline|我拒绝|I decline to answer that question.|我拒绝回答那个问题。|Thanks for the offer, but I decline.|谢谢你的邀请，但我还是不了。
+34|02|I promise|我保证|I promise I'll call you tonight.|我保证今晚给你打电话。|I promise not to be late again.|我保证不再迟到。
+35|02,06|of course|当然|Can you help me with this? — Of course!|你能帮我一下吗？——当然！|Of course you can bring a friend.|你当然可以带朋友来。
+36|03|slow down|慢点|Slow down, I can't follow you.|慢点说，我跟不上。|Slow down, the road is wet.|开慢点，路面是湿的。
+37|01,06|take care|保重|Take care on your way home.|回家路上小心。|Take care of yourself, okay?|好好照顾自己，好吗？
+38|09|they hurt|疼|Don't touch my feet, they hurt.|别碰我的脚，疼。|I can't wear these shoes — they hurt.|这鞋我没法穿，太磨脚了。
+39|04|try again|再试试|Don't give up, try again.|别放弃，再试一次。|Try again later when the server is free.|等服务器空闲了再试一次。
+40|03|watch out|当心|Watch out! There's a car coming.|当心！有车来了。|Watch out for the step.|小心台阶。
+41|DROP
+42|03|be careful|小心|Be careful, the soup is hot.|小心，汤很烫。|Be careful with your words.|说话注意点。
+43|01|bottoms up|干杯|Bottoms up, everyone!|大家干杯！|Come on, bottoms up!|来，一口干了！
+44|03|don't move|别动|Don't move, there's a bee on your shoulder.|别动，你肩膀上有只蜜蜂。|Don't move, the doctor is coming.|别动，医生马上来。
+45|06|guess what|猜猜看|Guess what? I passed the exam!|猜猜怎么着？我考试过了！|Guess what, we're getting a bonus.|你猜怎么着，我们要发奖金了。
+46|02,06|I doubt it|我怀疑|Will it snow tonight? — I doubt it.|今晚会下雪吗？——我看不会。|I doubt it, he never answers his phone.|我不信，他从来不接电话。
+47|02,06|I think so|我也这么想|Is he coming? — I think so.|他会来吗？——我想会吧。|I think so, but I'm not sure.|我也这么觉得，但不肯定。
+48|12|I'm single|单身|I'm single right now, focusing on work.|我现在单身，专注工作。|She asked if I'm single.|她问我是不是单身。
+49|04|keep it up|坚持下去|Keep it up, you're doing great.|坚持下去，你做得很棒。|Keep it up and you'll pass the test.|坚持下去你就会通过考试。
+50|03|let me see|让我想想/看看|Let me see if I can fit you in.|让我看看能不能把你安排进去。|Let me see... I think it's in the drawer.|让我想想……应该是在抽屉里。
+51|02|never mind|没关系|Sorry I'm late. — Never mind.|抱歉我迟到了。——没事。|Never mind, I'll fix it myself.|没关系，我自己修吧。
+52|02|no problem|没问题|Thanks for the ride. — No problem!|谢谢你送我。——没问题！|No problem, I can finish it today.|没问题，我今天能做完。
+53|02,06|that's all|就这样/就这些|Anything else? — No, that's all.|还要别的吗？——不，就这些。|That's all for today's meeting.|今天的会就到这儿。
+54|11|time is up|时间到|Time is up, put your pens down.|时间到，放下笔。|Time is up, we have to hand in the test.|时间到了，我们得交卷了。
+55|01,06|what's new|有什么新鲜事|Hey, what's new with you?|嘿，你最近有什么新鲜事？|What's new at work these days?|最近工作上有什么新动静？
+56|02,06|count me in|算上我|Dinner tonight? Count me in.|今晚聚餐？算我一个。|If you're going hiking, count me in.|你们去徒步的话，算我一个。
+57|05|don't worry|别担心|Don't worry, I'll be there on time.|别担心，我会准时到。|Don't worry about the bill.|别担心账单的事。
+58|05,06|feel better|好点了吗|You took your medicine. Feel better?|你吃过药了。好点了吗？|Feel better after a nap?|睡了一觉好点了吗？
+59|05|I love you|我爱你|I love you, Mom. Happy Mother's Day.|我爱你，妈妈。母亲节快乐。|I love you more than words can say.|我爱你，无法用语言表达。
+60|12|his fan|他的粉丝|I'm his fan, I've read all his books.|我是他的粉丝，他的书我全读过。|Don't ask me, I'm his fan.|别问我，我可是他的粉丝。
+61|06|is it yours|是你的吗|I found a wallet. Is it yours?|我捡到一个钱包。是你的吗？|Is it yours or your brother's?|这是你的还是你哥哥的？
+62|02,06|that's neat|很好|You made this cake? That's neat.|这蛋糕你做的？真不错。|That's neat, I never thought of that.|真妙，我都没想到。
+63|06|are you sure|你确定吗|Are you sure you locked the door?|你确定锁门了吗？|Are you sure about the time?|你确定时间吗？
+64|06|do I have to|非得吗|Do I have to go to the meeting?|我非得去开会吗？|Do I have to pay now?|我得现在付钱吗？

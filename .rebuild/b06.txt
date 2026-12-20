@@ -1,0 +1,75 @@
+366|04|let her alone|别打扰她|You'd better let her alone for now.|你最好现在先别打扰她。|Just let her alone, she needs space.|就让她一个人待会儿，她需要空间。
+367|19|a lost chance never returns|错过的机会不再来|A lost chance never returns, so act now.|错过的机会不会再来，现在就行动。|He knows a lost chance never returns.|他明白错过的机会不会再来。
+368|04|get you down|让你沮丧|Don't let the setback get you down.|别让这次挫折让你灰心。|Failures shouldn't get you down.|失败不该让你一蹶不振。
+369|13|shot the lion|开枪打狮子|The hunter shot the lion with a gun.|猎人用枪打死了那头狮子。|He shot the lion before it attacked.|狮子扑上来之前他开了枪。
+370|02|don't think you are right|认为你不对|I don't think you are right about him.|关于他，我认为你说得不对。|Sorry, I don't think you are right this time.|抱歉，这次我认为你不对。
+371|14,06|never seen the movie|从没看过那部电影|I have never seen the movie, is it good?|我从没看过那部电影，好看吗？|She has never seen the movie before.|她以前从没看过那部电影。
+372|01,06|seen you for ages|好久不见|I haven't seen you for ages — how are you?|好久没见你了——你还好吗？|Haven't seen you for ages, where have you been?|好久不见，你上哪儿去了？
+373|05|alone, but not lonely|独而不孤|I was alone, but not lonely that night.|那晚我独自一人，却不觉得孤单。|She lives alone, but not lonely.|她独自生活，但并不寂寞。
+374|11|three days ago|三天前|I went there three days ago with my brother.|我三天前和我哥哥去过那儿。|She called me three days ago.|她三天前给我打过电话。
+375|14|a friendly competition|友谊赛|Don't worry, it's a friendly competition.|别担心，这只是场友谊赛。|They played a friendly competition on Sunday.|他们周日打了一场友谊赛。
+376|02,06|thoughtful of you|想得周到|It's very thoughtful of you to remember my birthday.|你还记得我的生日，真是太贴心了。|Bringing me soup? That's thoughtful of you.|还给我带汤？你真周到。
+377|03,06|speak to Lora|和劳拉通话|Hello, may I speak to Lora, please?|你好，请问劳拉在吗？|I'd like to speak to Lora about the order.|我想找劳拉谈订单的事。
+378|13|fixing his bike|修自行车|Mr. Wang is fixing his bike in the yard.|王先生正在院子里修自行车。|He is fixing his bike after work.|他下班后在修自行车。
+379|07|seeking a job|找工作|My brother is seeking a job in Beijing.|我弟弟正在北京找工作。|She is seeking a job as a teacher.|她正在找一份教师的工作。
+380|07|retire next year|明年退休|Nancy will retire next year after 30 years.|工作三十年后，南希明年就要退休了。|My dad will retire next year.|我爸爸明年退休。
+381|14|neither you nor he|你和他都不|Neither you nor he is wrong, so stop arguing.|你没错，他也没错，别吵了。|Neither you nor he is to blame.|你和他都不该受责备。
+382|19|opportunity knocks but once|机不可失|Apply now — opportunity knocks but once.|现在申请——机不可失，时不再来。|Opportunity knocks but once, so don't hesitate.|机不可失，别再犹豫了。
+383|13|dressed herself hastily|匆忙穿衣|She dressed herself hastily and ran out.|她匆忙穿好衣服跑了出去。|She dressed herself hastily to catch the bus.|为了赶公交，她匆匆忙忙穿好衣服。
+384|08|hired a car|租车|She hired a car by the hour for the day.|她按小时租了一天车。|We hired a car to visit the coast.|我们租了辆车去海边玩。
+385|10|ringing the bell|按门铃|Someone is ringing the bell — go and open the door.|有人在按门铃——去开门。|Someone is ringing the bell downstairs.|楼下有人在按门铃。
+386|10|the Smiths|史密斯一家|The Smiths are my neighbors next door.|史密斯一家是我的隔壁邻居。|I invited the Smiths to dinner.|我请了史密斯一家来吃晚饭。
+387|08,06|don't fit right|不合脚|These shoes don't fit right, they're too tight.|这双鞋不合脚，太紧了。|The shoes don't fit right, can I try a bigger size?|这鞋不合脚，能试试大一号吗？
+388|14|the first half|上半场|This is only the first half, don't give up.|这才上半场，别放弃。|We scored twice in the first half.|上半场我们进了两球。
+389|14,06|doesn't write well|不好写|This pen doesn't write well, do you have another?|这支笔不好写，你还有别的吗？|The ink is dry and the pen doesn't write well.|墨水干了，笔不好写。
+390|03,06|a cup of tea|来杯茶|Would you like a cup of tea after dinner?|晚饭后你想来杯茶吗？|Let me make you a cup of tea.|我给你泡杯茶吧。
+391|01,06|look sharp|真精神/真帅|You look sharp today, going somewhere?|你今天真精神，要出门吗？|You look sharp in that new dress.|你穿那条新裙子真漂亮。
+392|10|cat came to my house|猫来我家|Another cat came to my house last night.|昨晚又有一只猫跑到我家来了。|A little cat came to my house and stayed.|一只小猫跑到我家，就赖着不走了。
+393|07|check your answers|核对答案|Check your answers with mine before class ends.|下课前把你的答案和我的对一下。|Please check your answers carefully.|请仔细检查你的答案。
+394|03|keep the truth from me|瞒着我|Please don't keep the truth from me.|请别瞒着我真相。|You can't keep the truth from me forever.|你不可能永远瞒着我。
+395|19|has its beginning|都有开端|Everything has its beginning, be patient.|凡事都有开端，耐心点。|Every success has its beginning in small steps.|每个成功都始于小小的步伐。
+396|13|came to the point|说到点子上|He came to the point at once in the meeting.|会上他一下子就切入了正题。|She came to the point quickly and saved time.|她开门见山，省了时间。
+397|07|fell behind with|在……上落后|He fell behind with his work after the holiday.|假期过后，他的工作落下了。|She fell behind with her work and stayed late.|她工作拖了进度，只好加班。
+398|05|the happiest man alive|最快乐的人|He says he is the happiest man alive.|他说自己是世上最快乐的人。|With his new baby, he is the happiest man alive.|有了小宝宝，他成了世上最幸福的人。
+399|09|neither smokes nor drinks|不抽烟不喝酒|He neither smokes nor drinks, very healthy.|他既不抽烟也不喝酒，很健康。|My grandpa neither smokes nor drinks.|我爷爷不抽烟也不喝酒。
+400|13|ran his horse|策马|He ran his horse up the hill at sunset.|日落时他策马跑上山坡。|He ran his horse along the river after breakfast.|早饭后他骑马沿着河边跑。
+401|14|reminds me of|让我想起|He reminds me of his brother, they look alike.|他让我想起他弟弟，两人长得真像。|This song reminds me of my school days.|这首歌让我想起学生时代。
+402|07|efficient in|效率高|He was efficient in his work and left at five.|他工作效率高，五点就走了。|She is efficient in everything she does.|她做什么都很高效。
+403|12|anything but work|除了干活什么都干|He will do anything but work around the house.|家里有什么活他都躲，除了干活什么都干。|He'll do anything but work on weekends.|周末只要不干活，他什么都愿意干。
+404|07|runs a restaurant|开餐馆|His father runs a restaurant near the station.|他父亲在车站附近开了家餐馆。|My uncle runs a restaurant in town.|我叔叔在城里经营一家餐馆。
+405|01|something to tell you|有事告诉你|Come here, I have something to tell you.|过来，我有事要告诉你。|I have something to tell you about the trip.|关于这次旅行，我有事要告诉你。
+406|09|a smell of cooking|饭菜味|I smelled a smell of cooking from the kitchen.|我闻到厨房飘来的饭菜味。|There was a smell of cooking in the hallway.|楼道里有一股做饭的香味。
+407|15,06|see the film again|再看一遍电影|It was so good I want to see the film again.|太好看了，我想再看一遍。|Do you want to see the film again?|你想再看一遍那部电影吗？
+408|07|too much work to do|工作太多|I've got too much work to do tonight.|我今晚有太多工作要做。|Sorry, I have too much work to do.|抱歉，我工作太多了。
+409|04,06|go for a walk|去散步|Let's go for a walk after dinner, shall we?|晚饭后我们去散步，好吗？|We often go for a walk in the park.|我们常在公园散步。
+410|03,06|check the bill|核对账单|Please let me check the bill first.|请让我先核对一下账单。|Can I check the bill, please?|我可以核对一下账单吗？
+411|09|plenty of sleep|充足的睡眠|Plenty of sleep is healthful for everyone.|充足的睡眠对每个人都有益。|Try to get plenty of sleep before the exam.|考试前尽量多睡点觉。
+412|11|comes up in the east|从东方升起|The sun comes up in the east every morning.|太阳每天早晨从东方升起。|You can see the sun comes up in the east.|你能看到太阳从东边升起。
+413|18|this is because|这是因为|I was late. This is because the bus broke down.|我迟到了，这是因为公交车坏了。|We eat more in winter — this is because our bodies need energy.|冬天我们吃得更多——这是因为身体需要能量。
+414|06|desire me to do|想要我做什么|What do you desire me to do about it?|这件事你想要我怎么做？|Tell me what you desire me to do.|告诉我你想让我做什么。
+415|02|what you said|你说的话|What you said was quite true, I agree.|你说的话很对，我同意。|What you said about him is true.|你关于他的说法是真的。
+416|14|either stay or leave|要么留要么走|You can either stay or leave, it's up to you.|你想留就留，想走就走，随你。|You either stay or leave — make up your mind.|要么留要么走——痛快点。
+417|14|your own affair|你自己的事|Don't let others decide — your life is your own affair.|别让别人替你做主——你的生活是你自己的事。|How you spend your money is your own affair.|钱怎么花是你自己的事。
+418|19|all that glitters is not gold|闪光的不都是金子|Remember, all that glitters is not gold.|记住，闪光的不一定都是金子。|The job looks perfect, but all that glitters is not gold.|这份工作看着完美，但闪光的不一定都是金子。
+419|06|have a party|办聚会|Are you going to have a party for your birthday?|你生日要办聚会吗？|We're going to have a party on Friday.|我们周五要办个聚会。
+420|06|concerned about it|担心吗|Aren't you concerned about it at all?|你一点也不担心吗？|You look calm — aren't you concerned about it?|你看着挺镇定——难道不担心吗？
+421|04|keep in touch|保持联系|Don't forget to keep in touch after you move.|搬走以后别忘了保持联系。|Keep in touch, don't forget to call.|保持联系，别忘了打电话。
+422|13|broke his word|违背诺言|He broke his word again, so don't trust him.|他又食言了，别信他。|He broke his word to his friends.|他对朋友违背了诺言。
+423|12|everyday clothes|便装|He is in his everyday clothes, nothing fancy.|他穿着平常的衣服，没什么讲究。|You can wear everyday clothes to the party.|聚会穿便装就行。
+424|17|taller than|比……高|He is taller than his father now.|他现在比他爸爸还高。|She is a head taller than her sister.|她比她姐姐高出一头。
+425|13|led them down|带他们下山|He led them down the mountain before dark.|天黑前他带他们下了山。|The guide led them down the hill safely.|向导安全地带他们下了山。
+426|14|trained to be|被培养成|She was trained to be a pilot.|她受训成为一名飞行员。|They are trained to be team players.|他们被培养成有团队精神的人。
+427|01|have to go|得走了|I am afraid that I have to go now.|恐怕我现在得走了。|It's late, I have to go.|时间不早了，我得走了。
+428|08,06|cash with me|身上带现金|I don't have any cash with me, can I pay by card?|我身上没带现金，能刷卡吗？|Sorry, I have no cash with me.|抱歉，我身上没带现金。
+429|09|putting on weight|发胖|I have been putting on weight recently.|我最近一直在发胖。|She worries about putting on weight.|她担心自己发胖。
+430|13,06|finished the book|读完书|I have just finished the book you lent me.|我刚读完你借我的那本书。|Have you finished the book yet?|那本书你看完了吗？
+431|07|late for work|上班迟到|I was late for work yesterday because of the rain.|昨天因为下雨我上班迟到了。|Don't be late for work again.|别再上班迟到了。
+432|14|appears to be|似乎是|The house appears to be empty.|这房子似乎没人住。|He appears to be very tired.|他看上去很累。
+433|09|start working out|开始健身|I've got to start working out before summer.|夏天前我必须开始健身了。|I want to start working out this week.|我想这周开始锻炼。
+434|14|to the east of|在……东边|The park is to the east of the river.|公园在河的东边。|The hotel is to the east of the station.|酒店在车站东边。
+435|13|asked Grace to marry him|向格雷斯求婚|John asked Grace to marry him at the beach.|约翰在海边向格雷斯求了婚。|Everyone says John asked Grace to marry him.|大家都说约翰向格雷斯求婚了。
+436|17|faster than yours|比你的快|My watch is faster than yours by five minutes.|我的表比你的快五分钟。|Her car is faster than yours.|她的车比你的快。
+437|14|was founded in 1949|成立于 1949 年|The university was founded in 1949.|这所大学成立于 1949 年。|The club was founded in 1949 by a group of students.|这个俱乐部是 1949 年由一群学生创办的。
+438|01|the compliment|夸奖|Thanks for the compliment, that's very kind.|谢谢夸奖，你太客气了。|He smiled and said thanks for the compliment.|他笑了笑，对夸奖表示感谢。
+439|13,04|blamed the fault on him|归咎于他|They blamed the fault on him even though he was absent.|尽管他不在场，他们还是把过错归咎于他。|Nobody should have blamed the fault on him.|谁都不该把过错推到他身上。
+440|08|in good condition|状况良好|This car is in good condition for its age.|就车龄而言，这辆车状况不错。|The bike is still in good condition.|这辆自行车状况还很好。

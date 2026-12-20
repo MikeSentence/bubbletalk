@@ -1,0 +1,75 @@
+291|06|goal in life|人生目标|What's your goal in life, honestly?|说真的，你的人生目标是什么？|My goal in life is to travel the world.|我的人生目标是环游世界。
+292|06|the house was built|房子何时建的|Do you know when the house was built?|你知道这房子是什么时候建的吗？|I wonder when the house was built.|我想知道这房子是什么时候建的。
+293|06|stay at home|待在家|Why did you stay at home all day?|你为什么一整天都待在家里？|I had to stay at home with a cold.|我感冒了，只好待在家。
+294|03,06|some help|需要帮忙吗|Would you like some help with those bags?|需要我帮你拿那些包吗？|Do you need some help?|你需要帮忙吗？
+295|04|aim too high|目标太高|You mustn't aim too high at first.|一开始你可不能好高骛远。|Don't aim too high for your first job.|第一份工作别要求太高。
+296|05|killing me|笑死我了|Stop, you're really killing me!|别说了，真是笑死我了！|That story is killing me — I can't stop laughing.|那个故事笑死我了，我停不下来。
+297|02|got a point|说得有道理|You've got a point there, let's think about it.|你说得有道理，我们想想。|She's got a point about the cost.|关于成本，她说得有道理。
+298|05|being criticized|被批评|Being criticized in public is awful.|当众被批评真是太难受了。|Being criticized is awful, but it helps you learn.|被批评很难受，但能让你进步。
+299|06|enter the contest|参加比赛|Did you enter the contest this year?|你今年参加比赛了吗？|I'm going to enter the contest next week.|我下周要参加那个比赛。
+300|08,06|accept credit cards|收信用卡|Do you accept credit cards here?|你们这里收信用卡吗？|Sorry, we don't accept credit cards.|抱歉，我们不收信用卡。
+301|19|cry over spilt milk|为过去的事懊悔|It's done — don't cry over spilt milk.|事已至此，别懊悔了。|Don't cry over spilt milk, just learn from it.|别为打翻的牛奶哭泣，吸取教训就好。
+302|04|let chances pass by|让机会溜走|Grab the offer, don't let chances pass by.|抓住这个机会，别让它溜走。|Don't let chances pass by — apply now.|别让机会溜走——现在就申请。
+303|02|admitted defeat|承认失败|He admitted defeat after the long argument.|争论了很久之后，他承认自己输了。|The team finally admitted defeat.|这支队伍最终认输了。
+304|05|a little nervous|有点紧张|He seems a little nervous about the interview.|他对面试似乎有点紧张。|She was a little nervous on stage.|她在台上有点紧张。
+305|13|strolls about|四处闲逛|He strolls about the town every evening.|他每天傍晚在镇上四处溜达。|The old man strolls about the park.|那位老人常在公园里闲逛。
+306|09|ached all night|疼了一整夜|Her tooth ached all night, so she couldn't sleep.|她牙疼了一整夜，睡不着觉。|My back ached all night.|我的背疼了一整夜。
+307|09,06,05|a drink tonight|今晚喝一杯|How about a drink tonight after work?|今晚下班后喝一杯怎么样？|Let's have a drink tonight.|今晚我们喝一杯吧。
+308|14|nothing but that|只能做那个|I can do nothing but that, so don't ask me to change.|我只会做那个，别叫我改。|He says he can do nothing but that.|他说他只会干那个。
+309|01|got hold of you|联系上你|I've got hold of you at last — I've been calling all day.|终于联系上你了——我打了一整天电话。|Thank goodness, I finally got hold of you.|谢天谢地，终于联系上你了。
+310|05|a surprise for you|给你的惊喜|I have a surprise for you — close your eyes.|我有个惊喜给你——闭上眼睛。|There's a surprise for you on the table.|桌上有份惊喜等着你。
+311|09|all kinds of fruit|各种水果|I like all kinds of fruit, especially mangoes.|我喜欢各种水果，尤其是芒果。|She eats all kinds of fruit every day.|她每天吃各种水果。
+312|02|with my own eyes|亲眼|I saw him do it with my own eyes.|我亲眼看到了整件事。|I saw the accident with my own eyes.|我亲眼看到了那起事故。
+313|15|arrange everything|安排一切|Don't worry, I will arrange everything.|别担心，我会安排好一切。|She will arrange everything for the trip.|她会把旅行的一切安排好。
+314|16|I wish I knew|真希望我知道/认识|I wish I knew my neighbor better.|真希望我和邻居能更熟一些。|I wish I knew how to swim.|真希望我会游泳。
+315|08|check out|退房结账|Excuse me, I would like to check out.|打扰一下，我想退房结账。|We'll check out at noon.|我们中午退房。
+316|11|much cooler|凉爽多了|It has become much cooler since last week.|从上周开始天气凉爽多了。|The evenings are much cooler now.|现在晚上凉快多了。
+317|10|went to bed|睡觉|It's time you went to bed, kids.|孩子们，你们该睡觉了。|Come on, it's time you went to bed.|快点，你该上床睡觉了。
+318|03|no spitting|禁止吐痰|No spitting on the street, please.|请不要在大街上吐痰。|Read the sign: no spitting in public.|看牌子：禁止在公共场所吐痰。
+319|14|totally exhausted|累垮了|After the long flight, she was totally exhausted.|长途飞行后，她累垮了。|He was totally exhausted after the marathon.|跑完马拉松后他筋疲力尽。
+320|08,06|show your tickets|出示车票|Please show your tickets at the gate.|请在闸口出示车票。|Can you show your tickets, please?|请出示一下你们的票好吗？
+321|01|your advice|你的建议|Thank you for your advice on the job offer.|谢谢你关于那份工作机会的建议。|I'll take your advice.|我会听你的建议。
+322|08|the latest fashion|最新款|This jacket is the latest fashion.|这件夹克是最新款。|She always wears the latest fashion.|她总是穿最新款。
+323|08|arrived on time|准时到达|The train arrived on time at nine.|火车九点准时到达。|Thankfully, the train arrived on time.|幸好火车准时到了。
+324|13|the house lights|剧场灯光|There go the house lights — the show is starting.|剧场灯光灭了——演出要开始了。|The house lights dimmed slowly.|场灯慢慢暗了下来。
+325|07|paid by the hour|按小时计酬|They are paid by the hour, not by the job.|他们按小时拿钱，不是按活儿。|The workers are paid by the hour.|工人们按小时计酬。
+326|14|getting better|好转|Don't worry, things are getting better.|别担心，情况正在好转。|Her health is getting better.|她的身体在好转。
+327|03,06|wake me up|叫醒我|Can you wake me up at five thirty?|你能五点半叫醒我吗？|I need you to wake me up early tomorrow.|明天我需要你早点叫醒我。
+328|07|busy with work|忙于工作|We are all busy with work this week.|这周我们都忙于工作。|Everyone is busy with work lately.|最近大家都忙工作。
+329|06|where do you want to meet|在哪见面|So where do you want to meet tonight?|那今晚你想在哪儿见面？|Where do you want to meet for lunch?|午饭你想在哪儿碰头？
+330|04|what you want|得到想要的|Just ask and you can get what you want.|只要开口，你就能得到想要的。|Work for it and you can get what you want.|努力争取，你就能得到想要的。
+331|19|a barking dog doesn't bite|吠犬不咬人|Don't be scared, a barking dog doesn't bite.|别怕，爱叫的狗不咬人。|A barking dog doesn't bite — he's just noisy.|吠犬不咬人——它只是吵。
+332|06|free this Saturday|周六有空吗|Are you free this Saturday night?|你这周六晚上有空吗？|Let me know if you're free this Saturday.|这周六有空的话告诉我。
+333|04|not to fall ill|别生病|Be careful not to fall ill in this cold weather.|天这么冷，注意别生病。|Wear a coat, careful not to fall ill.|穿上外套，小心别病了。
+334|14|is not easy|不容易|Speaking in public is not easy for me.|当众讲话对我来说不容易。|Learning a new language is not easy.|学一门新语言不容易。
+335|19|brevity is the soul of wit|言简意赅|His speech was short — brevity is the soul of wit.|他的发言很短——言简意赅。|Brevity is the soul of wit, so keep your email short.|言简意赅，邮件写短点。
+336|09|a deadly disease|致命疾病|Cancer is a deadly disease, but early treatment helps.|癌症是致命疾病，但早治疗有帮助。|Rabies is a deadly disease.|狂犬病是一种致命疾病。
+337|06|fight with others|和别人打架|I don't want to fight with others.|我不想和别人打架。|Why did you fight with others?|你为什么和别人打架？
+338|04|dream away your time|虚度光阴|Don't dream away your time in front of the TV.|别在电视机前虚度光阴。|Don't dream away your time — you have an exam next week.|别虚度光阴——你下周还要考试。
+339|03,04|keep me waiting|让我等|Don't keep me waiting outside in the cold.|别让我在冷风里等。|The doctor shouldn't keep me waiting long.|医生不该让我等太久。
+340|12|a remarkable memory|惊人的记忆力|He has a remarkable memory for names.|他对名字有惊人的记忆力。|My grandma has a remarkable memory.|我奶奶的记忆力惊人。
+341|07|completed the task|完成任务|He has completed the task ahead of time.|他提前完成了任务。|Once he has completed the task, he'll call you.|他完成任务后会给你打电话。
+342|12|quite a few friends|不少朋友|He has quite a few friends in the city.|他在这个城市有不少朋友。|She made quite a few friends at camp.|她在夏令营交了不少朋友。
+343|12|capable of any crime|什么坏事都干得出|Don't trust him — he is capable of any crime.|别信他——他什么坏事都干得出来。|He is capable of any crime when desperate.|他被逼急了什么坏事都干得出来。
+344|13|with a quick pace|快步|He walks with a quick pace every morning.|他每天早上快步走。|She came in with a quick pace.|她快步走了进来。
+345|14|not a little tired|非常累|After the trip, he was not a little tired.|旅行回来后，他累得不行。|She was not a little tired after the exam.|考试过后她累坏了。
+346|12|looks are always funny|样子滑稽|His looks are always funny in that hat.|他戴那顶帽子样子总是很滑稽。|His looks are always funny when he wakes up.|他刚睡醒的样子总是很搞笑。
+347|04,06,05|going to a movie|去看电影|How about going to a movie tonight?|今晚去看场电影怎么样？|We're going to a movie after dinner.|晚饭后我们去看电影。
+348|09|caught a cold|感冒|I think I've caught a cold from Tom.|我想我是被汤姆传染感冒了。|I caught a cold on the plane.|我在飞机上感冒了。
+349|13|taking care of|照顾|I was taking care of Sally while her mom was out.|萨莉妈妈出去时我在照顾她。|She's taking care of her sick dog.|她在照顾她生病的狗。
+350|16|I wish I lived|真希望住在|I wish I lived in New York with you.|真希望能和你一起住在纽约。|I wish I lived closer to work.|真希望我住得离公司近点。
+351|02|glad to hear that|很高兴听到|I'm very glad to hear that you're feeling better.|听说你好多了，我很高兴。|We're glad to hear that you got the job.|听说你得到那份工作，我们很高兴。
+352|01|lucky fellow|幸运的家伙|If you need a partner, I'm your lucky fellow then.|需要搭档的话，那我就是你的幸运搭档喽。|He's a lucky fellow to have such friends.|有这些朋友，他真是个幸运的家伙。
+353|02|none of your business|不关你的事|It's none of your business who I'm dating.|我和谁约会不关你的事。|What I do after work is none of your business.|下班后我干什么不关你的事。
+354|03|no littering|禁止乱丢垃圾|No littering on the campus, please.|请不要在校园内乱丢垃圾。|The sign says no littering.|牌子上写着禁止乱丢垃圾。
+355|12|a good-looking girl|漂亮女孩|She is a good-looking girl with a bright smile.|她是个笑容明朗的漂亮女孩。|He walked in with a good-looking girl.|他带着一位漂亮女孩走了进来。
+356|13|mended the broken doll|修补洋娃娃|She mended the broken doll with glue.|她用胶水修好了破了的洋娃娃。|Grandma mended the broken doll for her.|奶奶替她修好了坏掉的洋娃娃。
+357|13|take what I want|拿我想要的|Since no one minds, I just take what I want.|既然没人介意，我就拿我想要的。|I just take what I want from the buffet.|自助餐我就拿自己想吃的。
+358|11|a pretty season|美丽的季节|Spring is a pretty season with all the flowers.|春天百花盛开，是个美丽的季节。|Autumn is a pretty season too.|秋天也是个美丽的季节。
+359|14|seems all right|看起来没问题|The figure seems all right to me.|这个数字我看没问题。|Check again — the figure seems all right.|再核对一遍——数字看起来没错。
+360|14|too far away|太远|The stars are too far away to reach.|星星太遥远了，够不着。|The station is too far away to walk.|车站太远了，走不到。
+361|14|the whole world knows|全世界都知道|The whole world knows he's the best.|全世界都知道他是最棒的。|Don't worry about it — the whole world knows.|别担心，大家都知道。
+362|11|will be a holiday|放假|Tomorrow will be a holiday for the whole company.|明天全公司放假。|Friday will be a holiday this week.|这周五放假。
+363|13|walk on the garden path|走花园小径|We walk on the garden path after dinner.|晚饭后我们走在花园小径上。|Don't walk on the garden path at night.|晚上别走花园那条小路。
+364|14|what you need is|你需要的是|What you need is just rest.|你需要的就是休息。|What you need is a good night's sleep.|你需要的是好好睡一觉。
+365|DROP

@@ -1,0 +1,75 @@
+516|05|too nervous to speak|紧张得说不出话|He was too nervous to speak during the interview.|面试时他紧张得说不出话来。|She was too nervous to speak a word.|她紧张得一个字也说不出来。
+517|14|at any moment|随时|The play may begin at any moment, take your seats.|演出随时可能开始，请就座。|The rain could start at any moment.|随时可能下雨。
+518|09|heal slight burns|治轻度烧伤|The salve will heal slight burns in a few days.|这种药膏几天就能治好轻度烧伤。|This cream can heal slight burns.|这种药膏能治疗轻度烧伤。
+519|14|sparkled in the sunlight|在阳光下闪耀|The sea sparkled in the sunlight that morning.|那天早晨，大海在阳光下波光粼粼。|The lake sparkled in the sunlight.|湖面在阳光下闪闪发光。
+520|07|tested us in English|用英语考我们|The teacher tested us in English on Friday.|老师周五用英语考了我们。|She tested us in English and math.|她用英语和数学考我们。
+521|14|a bridge over the river|河上的桥|There is a bridge over the river near the village.|村子附近河上有一座桥。|We saw a bridge over the river.|我们看到河上有一座桥。
+522|13|their respective bikes|各自的自行车|They rode their respective bikes to school.|他们各自骑着自行车去上学。|After lunch they rode their respective bikes home.|午饭后他们各自骑车回了家。
+523|11|in half an hour|半小时后|They will arrive in half an hour, get ready.|他们半小时后到，准备一下。|The train will leave in half an hour.|火车半小时后开。
+524|19|more valuable than money|比金钱宝贵|Time is more valuable than money, so don't waste it.|时间比金钱更宝贵，别浪费。|He finally learned that time is more valuable than money.|他终于明白时间比金钱更宝贵。
+525|02,06|in favor of|支持|Are you in favor of the new rules?|你支持新规定吗？|Most people are in favor of the change.|大多数人支持这项改变。
+526|08|reached London|到达伦敦|We reached London this afternoon after a long flight.|长途飞行后，我们今天下午到了伦敦。|They reached London before dark.|他们天黑前到了伦敦。
+527|09|finished a bottle of wine|喝完一瓶酒|We two finished a bottle of wine at dinner.|我俩晚饭时喝完了一瓶酒。|They finished a bottle of wine in no time.|他们一会儿就把一瓶酒喝光了。
+528|12,05|lovely little girl|可爱的小女孩|What a lovely little girl you have!|你女儿真是个小可爱！|She was such a lovely little girl.|她是个多么可爱的小女孩。
+529|03,06|pick me up|接我|Will you pick me up at my place at seven?|你七点能来我住处接我吗？|Can you pick me up after work?|下班后你能来接我吗？
+530|02|whatever you like|随便你挑|You may choose whatever you like from the menu.|菜单上的你随便挑。|Pick whatever you like, it's on me.|挑你喜欢的，我请客。
+531|09,06|suffering from an allergy|过敏|You're suffering from an allergy to peanuts?|你对花生过敏吗？|She is suffering from an allergy and can't eat shrimp.|她过敏，不能吃虾。
+532|02|beyond all questions|毫无疑问|Beyond all questions you are right about this.|毫无疑问，这件事你是对的。|Beyond all questions, he is the best man for the job.|毫无疑问，他是这份工作的最佳人选。
+533|15|weed the yard|给院子除草|I plan to weed the yard before lunch.|我打算午饭前给院子除草。|She wants to weed the yard this weekend.|她想这周末给院子除草。
+534|06|do all the house work|做所有家务|But who will do all the house work while Mom is away?|可妈妈不在时，这些家务谁来做呢？|Nobody wants to do all the house work alone.|没人想一个人包揽所有家务。
+535|03|close the door after you|随手关门|Please close the door after you when you leave.|离开时请随手关门。|Close the door after you, thanks.|随手把门带上，谢谢。
+536|01|come to see me|来看我|Feel free to come to see me anytime.|随时欢迎来看我。|You can come to see me after five.|你五点以后可以来见我。
+537|04|pull the chairs about|拖椅子|Don't pull the chairs about like that.|别那样把椅子拖来拖去。|The kids always pull the chairs about.|孩子们总爱把椅子拖来拖去。
+538|17|more carefully than you|比你小心|He drives more carefully than you, no offense.|他开车比你小心，别介意。|She works more carefully than you.|她干活比你仔细。
+539|13|invited me to dinner|请我吃晚饭|He invited me to dinner yesterday at his place.|昨天他请我去他家吃了晚饭。|They invited me to dinner on Friday.|他们周五请我吃了晚饭。
+540|13|struck his attacker|打袭击者|He struck his attacker and called the police.|他打了袭击者，然后报了警。|He struck his attacker on the ear and ran.|他打了袭击者一耳光就跑了。
+541|13|appeared in the party|出现在聚会上|He suddenly appeared in the party around nine.|大概九点，他突然出现在聚会上。|A famous singer appeared in the party.|一位著名歌手出现在了聚会上。
+542|08|goes with her clothes|配她的衣服|That red handbag goes with her clothes.|那个红包和她的衣服很搭。|Her handbag goes with her clothes perfectly.|她的手袋和衣服搭配得非常好。
+543|08|here we are|到了|Here we are at the hotel at last.|我们终于到酒店了。|Here we are, the last stop.|到了，终点站。
+544|05|get angry with him|生他的气|His boss might get angry with him for being late.|他迟到，老板可能会生他的气。|She might get angry with him for forgetting.|他忘了这事，她可能会生他的气。
+545|15,06|be there this evening|今晚到那儿|I expect to be there this evening by six.|我打算今晚六点前到那儿。|Will you be there this evening?|你今晚会到那儿吗？
+546|09|lose some weight|减肥|I really need to lose some weight before summer.|夏天前我真的得减减肥了。|She wants to lose some weight by spring.|她想在春天前减点体重。
+547|02|the wrong number|打错号码|I think you have the wrong number, sorry.|抱歉，我想你打错号码了。|Sorry, you've got the wrong number.|对不起，你打错了。
+548|15|would rather stay at home|宁愿待在家|I would rather stay at home alone than go to the party.|我宁愿一个人待在家也不想去聚会。|She would rather stay at home on rainy days.|下雨天她宁愿待在家里。
+549|08,06|look at some sweaters|看看毛衣|I'd like to look at some sweaters for my mom.|我想给我妈看看毛衣。|Can I look at some sweaters in the window?|我能看看橱窗里的毛衣吗？
+550|14|still a mystery|仍是个谜|Why he left is still a mystery.|他为什么离开仍是个谜。|The painting's origin is still a mystery.|这幅画的来历至今仍是个谜。
+551|19|no more than our servant|不过是我们的仆人|Money is no more than our servant, don't worship it.|金钱不过是我们的仆人，别崇拜它。|He believes money is no more than our servant.|他认为金钱不过是我们的仆人。
+552|16|once you begin|一旦开始|Once you begin the course, you can't quit.|课程一旦开始，就不能退出。|Once you begin, don't give up halfway.|一旦开始，就别半途而废。
+553|12|poor but quite respectable|穷但值得尊敬|She is poor but quite respectable in the neighborhood.|她虽穷，但在街坊里很受人敬重。|He is poor but quite respectable, everyone trusts him.|他虽穷却人品端正，大家都信他。
+554|13|spent a lot of money on|花很多钱在|She spent a lot of money on books last month.|她上个月花了很多钱买书。|He spent a lot of money on that watch.|他花大价钱买了那块表。
+555|12,06|the girl in red|穿红衣服的女孩|Do you know the girl in red?|你认识那个穿红衣服的女孩吗？|The girl in red is my sister.|穿红衣服的女孩是我妹妹。
+556|10|below the window|窗户下面|Put the chair below the window.|把椅子放到窗户下面。|The cat is sleeping below the window.|猫正在窗户下面睡觉。
+557|07|employed him as a consultant|聘他为顾问|They employed him as a consultant last year.|他们去年聘他为顾问。|They employed him as a consultant for the project.|他们聘他担任这个项目的顾问。
+558|02|to be honest with you|老实说|To be honest with you, I don't like the plan.|老实说，我不喜欢这个计划。|To be honest with you, I'm a bit nervous.|老实说，我有点紧张。
+559|13|call him by his nickname|叫他绰号|We often call him by his nickname, Big Joe.|我们常叫他的绰号“大乔”。|His friends call him by his nickname.|朋友们都叫他绰号。
+560|06,03|free tomorrow evening|明晚有空|Will you be free tomorrow evening for dinner?|你明晚有空一起吃晚饭吗？|Let me know if you're free tomorrow evening.|明晚有空的话告诉我。
+561|03,06,10|leave a message|留言|Would you like to leave a message for him?|您要给他留个言吗？|He's not in — would you like to leave a message?|他不在——您要留言吗？
+562|19|turn the clock back|时光倒流|You can never turn the clock back, so live today.|时光不能倒流，所以活在当下吧。|I wish I could turn the clock back.|真希望我能让时光倒流。
+563|04|may as well|倒不如|We may as well walk, it's not far.|我们不如走过去，又不远。|You may as well stay for dinner.|你不如留下来吃晚饭。
+564|06|still living|还在世|My grandparents are still living in the countryside.|我的祖父母还住在乡下。|Is your grandmother still living?|你奶奶还健在吗？
+565|06|recognize that woman|认出那个女人|Can you recognize that woman standing by the door?|你能认出站在门边的那个女人吗？|I didn't recognize that woman at first.|我一开始没认出那个女人。
+566|03,06|any suggestions for me|有什么建议|Do you have any suggestions for me about the job?|关于这份工作你有什么建议吗？|I'm all ears — any suggestions for me?|我洗耳恭听——有什么建议吗？
+567|17|even tougher|更强硬/更难|The exam was hard, but the next one is even tougher.|这次考试很难，下次更难。|She is strong, but her sister is even tougher.|她很强，但她姐姐更强硬。
+568|13|made his way through|穿过|He made his way through the forest to the village.|他穿过森林到了村子。|He made his way through the crowd slowly.|他慢慢穿过人群。
+569|04|leave here at once|立刻离开这儿|She suggests we leave here at once.|她建议我们立刻离开这儿。|You'd better leave here at once.|你最好马上离开这里。
+570|12|married to a friend of mine|和我一个朋友结了婚|He was married to a friend of mine in college.|他和我的一个大学朋友结了婚。|He is now married to a friend of mine.|他现在和我一个朋友结了婚。
+571|05|blame you for|责怪你|The boss will blame you for the delay.|老板会因延误责怪你。|She will blame you for not calling.|她会因你没打电话而怪你。
+572|02|a number of excuses|一堆借口|I can give you a number of excuses, but none are good.|我能给你找一堆借口，但没一个站得住脚。|He always has a number of excuses.|他总有一堆借口。
+573|02|don't doubt that|不怀疑|I don't doubt that she can do it.|我不怀疑她能做成。|We don't doubt that you tried your best.|我们不怀疑你已经尽力了。
+574|01|enjoy your stay|住得愉快|Enjoy your stay in Beijing!|祝你在北京过得愉快！|We hope you enjoy your stay at our hotel.|希望您在我们酒店住得愉快。
+575|01|repair our differences|消除分歧|I'd like to repair our differences before we work together.|合作之前我想先消除我们之间的分歧。|Let's talk and repair our differences.|我们谈谈，把分歧化解掉。
+576|02|nothing to be surprised about|不值得大惊小怪|It's nothing to be surprised about, really.|这真的没什么好大惊小怪的。|His reaction was nothing to be surprised about.|他的反应一点也不奇怪。
+577|04|stare at other people|盯着别人看|Don't stare at other people, it's impolite.|别盯着别人看，不礼貌。|You shouldn't stare at other people like that.|你不该那样盯着别人看。
+578|05|a crush on|暗恋|He has a crush on his classmate.|他暗恋他的同学。|I think she has a crush on you.|我觉得她暗恋你。
+579|04|a short break|休息一下|We took a short break after two hours.|两小时后我们休息了一会儿。|Let's take a short break and get some coffee.|我们歇一会儿，去喝杯咖啡。
+580|12|as if she were|好像她是|He acts as if she were the boss.|他表现得好像她是老板似的。|She orders us around as if she were a boss.|她指使我们，好像自己是老板一样。
+581|17|more and more beautiful|越来越漂亮|She became more and more beautiful as she grew up.|她长大后变得越来越漂亮。|The city is getting more and more beautiful.|这座城市越来越美了。
+582|16,06|suppose it rains|万一下雨|Suppose it rains, is there a backup plan?|万一下雨，有备选方案吗？|We can stay inside — suppose it rains.|万一下雨，我们可以待在室内。
+583|14|protected by copyright|受版权保护|The book is protected by copyright, don't copy it.|这本书受版权保护，别翻印。|All the songs are protected by copyright.|所有歌曲都受版权保护。
+584|14,06|skate on|在……上滑冰|Is the ice safe to skate on?|这冰面滑冰安全吗？|The pond has frozen — we can skate on it.|池塘结冰了——我们可以在上面滑冰。
+585|08|includes postage|包含邮资|The price includes postage, so no extra fee.|价格含邮资，没有额外费用。|The price includes postage for all orders.|所有订单的价格都含邮资。
+586|01|a little something for you|一点心意|This is a little something for you, hope you like it.|这是我的一点心意，希望你喜欢。|I brought a little something for you.|我给你带了点小礼物。
+587|12|he likes best|最喜欢的|What he likes best about the job is the team.|这份工作他最喜欢的是团队。|What he likes best is making jokes.|他最喜欢的就是开玩笑。
+588|06|who but Jack|除了杰克还有谁|Who but Jack would wear that hat?|除了杰克，谁会戴那顶帽子？|Who but Jack would forget his own birthday?|除了杰克，谁会忘了自己的生日？
+589|04|mind of your own|有主见|Don't just agree — have a mind of your own.|别一味附和——要有自己的主见。|It's time you had a mind of your own.|你该有自己的主见了。
+590|14|get used to the work|习惯工作|You will soon get used to the work here.|你很快会习惯这里的工作。|Don't worry, you'll get used to the work.|别担心，你会习惯这份工作的。

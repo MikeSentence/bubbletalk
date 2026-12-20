@@ -1,0 +1,75 @@
+666|17,06|look very much alike|长得很像|The twins look very much alike.|这对双胞胎长得非常像。|Do they look very much alike?|他们长得像吗？
+667|12|listening to others|听别人说话|She is good at listening to others.|她善于倾听别人说话。|He prefers listening to others to talking.|比起说话，他更喜欢听别人说。
+668|08,06|a notice in the supermarket|超市里的布告|There was a notice in the supermarket about the sale.|超市里有一张关于打折的布告。|Did you see a notice in the supermarket?|你看到超市里的布告了吗？
+669|17|cannot compare with|比不上|Our old car cannot compare with the new one.|我们的旧车没法跟新车比。|The food here cannot compare with my mom's.|这里的饭菜比不上我妈妈做的。
+670|19|to know everything is to know nothing|样样通样样松|My grandpa used to say, to know everything is to know nothing.|我爷爷过去常说，样样通，样样松。|To know everything is to know nothing, so focus on one skill.|样样通样样松，专注学好一门技能吧。
+671|02|to tell the truth|说实话|To tell the truth, I forgot your birthday.|说实话，我忘了你的生日。|To tell the truth, I'm a little scared.|说实话，我有点害怕。
+672|14|opposite meanings|相反的意思|The two words have opposite meanings.|这两个词意思相反。|Hot and cold have opposite meanings.|热和冷意思相反。
+673|06|what's the point of|有什么用|What's the point of arguing about it?|为这事争吵有什么用？|What's the point of buying a car you can't drive?|买了车又不会开，有什么意义？
+674|08|make the insurance claim|申请理赔|I need to make the insurance claim this week.|我这周得申请保险理赔。|You can make the insurance claim online.|你可以在网上申请理赔。
+675|03|pick you up at your house|到你家接你|I can pick you up at your house at eight.|我八点可以到你家接你。|Let me pick you up at your house.|让我到你家接你吧。
+676|04,09|attend an aerobic class|上有氧健身课|You should attend an aerobic class if you want to get fit.|想健身的话可以上有氧健身课。|I plan to attend an aerobic class this week.|我打算这周去上有氧健身课。
+677|19|kill two birds with one stone|一举两得|Bike to work and you can kill two birds with one stone.|骑车上班，既锻炼又省钱，一举两得。|If you study there, you can kill two birds with one stone.|去那儿学习，你能一举两得。
+678|16|no matter who you are|不管你是谁|No matter who you are, you must queue.|不管你是谁，都得排队。|No matter who you are, you need a ticket.|不管你是谁，都得有票。
+679|07|learn these words by heart|把这些词背熟|Try to learn these words by heart before class.|课前尽量把这些词背熟。|It helps to learn these words by heart.|把这些词背熟很有帮助。
+680|08,06|those two tickets|那两张票|I'd like to buy those two tickets.|我想买那两张票。|Are those two tickets still available?|那两张票还能买到吗？
+681|10|take care of his sick mother|照顾他生病的母亲|He stays home to take care of his sick mother.|他留在家里照顾生病的母亲。|He will take care of his sick mother this weekend.|这周末他会照顾生病的母亲。
+682|13|hired a workman|雇了个工人|They hired a workman to fix the roof.|他们雇了个工人修屋顶。|She hired a workman to paint the house.|她雇了个工人粉刷房子。
+683|14|run properly|正常运转|The old printer doesn't run properly.|那台旧打印机不太好使。|We need to make the system run properly.|我们得让系统正常运转起来。
+684|05|have the patience|有耐心|You need to have the patience to teach kids.|教孩子得有耐心。|I don't have the patience for this game.|这游戏我没那个耐心。
+685|02|what you are saying|你说的话|I understand what you are saying.|我明白你的意思。|Nobody likes what you are saying.|没人喜欢你这么说。
+686|05|at first sight|一见钟情/第一眼|They fell in love at first sight.|他们一见钟情。|It was love at first sight.|那是一见钟情。
+687|01|heard from my sister|收到我姐姐的消息|I just heard from my sister in Canada.|我刚收到在加拿大的姐姐的消息。|I have just heard from my sister, Mary.|我刚收到我姐姐玛丽的来信。
+688|16|if you would only try|只要你肯试|If you would only try, you'd see it's easy.|只要你肯试，就会发现并不难。|You can pass — if you would only try.|你能及格——只要你肯尝试。
+689|19|learning without thinking|学而不思|Learning without thinking is a waste of time.|学而不思是浪费时间。|It is no use learning without thinking, you'll forget it.|学而不思没用，转头就忘。
+690|11|a lazy, breezy autumn afternoon|慵懒微风的秋日下午|We spent a lazy, breezy autumn afternoon by the lake.|我们在湖边度过了一个慵懒微风的秋日下午。|I love a lazy, breezy autumn afternoon.|我喜欢慵懒又有微风的秋日下午。
+691|17,06|the strongest boy|最强壮的男孩|He is the strongest boy on the team.|他是队里最强壮的男孩。|Who is the strongest boy in your class?|你们班最强壮的男孩是谁？
+692|03,06|fetch a chair|拿把椅子|Could you fetch a chair for me?|你能帮我拿把椅子吗？|He went to fetch a chair from the kitchen.|他去厨房拿了把椅子。
+693|09|operate on|给……做手术|They will operate on his knee tomorrow.|他们明天给他的膝盖做手术。|The doctors will operate on him at once.|医生们会立刻给他做手术。
+694|09|taking my blood pressure|量我的血压|The nurse is taking my blood pressure now.|护士正在给我量血压。|They are taking my blood pressure.|他们正在给我量血压。
+695|14|operate properly|正常运转|The old machines don't operate properly.|这些旧机器不能正常运转。|Check why the machine doesn't operate properly.|查一下这台机器为什么不能正常运转。
+696|07|declared against cheating|表示反对作弊|The whole class declared against cheating in exams.|全班都表示反对考试作弊。|Teachers declared against cheating.|老师们表示反对作弊。
+697|16|so long as|只要|We'll make it so long as we keep trying.|只要坚持努力，我们就能成功。|So long as you're happy, I'm happy.|只要你开心，我就开心。
+698|16|as if he were|好像他是|He talks as if he were my boss.|他说话的口气好像是我老板。|The boy talks as if he were a grown-up.|这男孩说话像个大人似的。
+699|17|three times bigger than|比……大三倍|Their house is three times bigger than ours.|他们的房子比我们的大三倍。|This box is three times bigger than that one.|这个箱子比那个大三倍。
+700|07|look forward to your early reply|盼早日答复|We look forward to your early reply.|我们期待您的早日答复。|I look forward to your early reply about the order.|期待您就订单早日回复。
+701|05|nothing but that|只能说|I could say nothing but that I was sorry.|我除了说抱歉，什么也说不出来。|I could say nothing but that I loved her.|我只能说我爱她。
+702|05|express my gratitude|表达我的感激|I want to express my gratitude to your family.|我想向你们全家表达我的感激。|Please accept this gift to express my gratitude.|请收下这份礼物，聊表谢意。
+703|08|catch a plane|赶飞机|He left early to catch a plane.|他早早出发去赶飞机。|She needs to catch a plane at noon.|她得赶中午的飞机。
+704|14,06|heard from her|她的消息|Have you heard from her since she left?|她走以后你有她的消息吗？|I heard from her last week.|我上周收到了她的消息。
+705|03|wash the clothes|洗衣服|I would like to wash the clothes for you.|我愿意帮你洗这些衣服。|She is going to wash the clothes this afternoon.|她今天下午要洗衣服。
+706|03,06|your driver's license|你的驾照|Can I see your driver's license?|能看一下你的驾照吗？|Please show me your driver's license.|请出示您的驾照。
+707|07|goes to work every day|每天上班|He goes to work every day by bus.|他每天坐公交上班。|My mom goes to work every day.|我妈妈每天都去上班。
+708|01|take a seat|请坐|Please take a seat, the doctor will be right here.|请坐，医生马上就来。|Come in and take a seat.|进来坐吧。
+709|18|caused by external forces|由外力造成|The accident was caused by external forces.|这起事故是外力造成的。|Scientists say the damage was caused by external forces.|科学家说损坏是由外力造成的。
+710|09|advised me to give up smoking|建议我戒烟|My doctor advised me to give up smoking years ago.|几年前医生就建议我戒烟了。|The doctor advised me to give up smoking for my health.|为了健康，医生建议我戒烟。
+711|10|make the room more beautiful|让房间更漂亮|Fresh paint will make the room more beautiful.|新刷的漆会让房间更漂亮。|These curtains make the room more beautiful.|这些窗帘让房间更好看了。
+712|09|a good restaurant|不错的餐馆|I know a good restaurant near here.|我知道附近有家不错的餐馆。|Let's find a good restaurant for lunch.|我们找家好餐馆吃午饭吧。
+713|13|in a single night|一夜之间|The army crossed the river in a single night.|部队一夜之间渡过了河。|He finished the book in a single night.|他一晚上就读完了那本书。
+714|04|look on the bright side|往好处想|Come on, look on the bright side.|来吧，往好处想。|You should look on the bright side of things.|你应该多往好的方面看。
+715|06|plan for the summer vacation|暑假计划|Do you have a plan for the summer vacation?|你暑假有计划了吗？|We made a plan for the summer vacation.|我们制定了暑假计划。
+716|04|whichever one you like best|你最喜欢的那个|Choose whichever one you like best.|挑你最喜欢的那个吧。|Take whichever one you like best from the box.|从箱子里拿你最喜欢的那个。
+717|01|stay with us next time|下次再来住|You're welcome to stay with us next time you visit.|下次来玩欢迎还住我们这儿。|We hope you'll stay with us next time.|希望您下次再来我们这儿住。
+718|13|a murder in London|伦敦的谋杀案|There was a murder in London yesterday.|昨天伦敦发生了一起谋杀案。|Police are investigating a murder in London.|警方正在调查伦敦的一起谋杀案。
+719|13|stared at|盯着看|They stared at the huge tiger with awe.|他们敬畏地盯着那只巨虎。|She stared at the painting for a long time.|她盯着那幅画看了很久。
+720|12|misses a chance to|不错过机会|She never misses a chance to travel.|她从不错过旅行的机会。|He never misses a chance to try new food.|他从不错过尝鲜的机会。
+721|05,06|put up with|忍受|I can't put up with this noise anymore.|这噪音我再也受不了了。|How do you put up with his temper?|你是怎么忍受他的脾气的？
+722|15|by the end of next month|下月底前|The project will be done by the end of next month.|项目将在下月底前完成。|We'll move by the end of next month.|我们下月底前搬家。
+723|12|good at freestyle|擅长自由泳|She is good at freestyle and backstroke.|她擅长自由泳和仰泳。|He is good at freestyle, but not butterfly.|他擅长自由泳，但不会蝶泳。
+724|10|your turn to|轮到你|It's your turn to pay.|轮到你付钱了。|It was your turn to cook last night.|昨晚轮到你做饭。
+725|04,06|go out to have a dinner|出去吃晚饭|We could go out to have a dinner tonight.|今晚我们可以出去吃顿晚饭。|Do you want to go out to have a dinner?|你想出去吃晚饭吗？
+726|03,04|push the ladder against the wall|把梯子靠在墙上|Let's push the ladder against the wall.|我们把梯子靠在墙上吧。|You should push the ladder against the wall first.|你应该先把梯子靠在墙上。
+727|08|in the front of|在……前部|The driver sits in the front of the bus.|司机坐在公交车前部。|Let's sit in the front of the car.|我们坐车的前排吧。
+728|09|watch what I eat|注意饮食|The doctor asked me to watch what I eat.|医生要我注意饮食。|I have to watch what I eat these days.|这些天我得注意饮食。
+729|11|early in the morning|一大早|I go running early in the morning.|我一大早去跑步。|The streets are quiet early in the morning.|一大早街上很安静。
+730|07|began our holiday|开始假期|After finals, we began our holiday.|期末考完后，我们开始了假期。|Once the test finished, we began our holiday.|考试一结束，我们就开始放假了。
+731|14|too complicated for me|对我来说太复杂|The instructions are too complicated for me.|这些说明对我来说太复杂了。|That plan is too complicated for me.|那个计划对我来说太复杂。
+732|12|speaks English|说英语|She speaks English at work.|她上班时说英语。|He speaks English very well.|他英语说得很好。
+733|19|worth doing|值得做|Whatever is worth doing is worth doing well.|凡是值得做的事，就值得做好。|If it is worth doing, it is worth doing well.|值得做的事，就值得做好。
+734|03,06|go to a party with me|和我一起去聚会|Do you want to go to a party with me tonight?|今晚想和我一起去参加聚会吗？|Come on, go to a party with me.|来吧，和我一起去聚会。
+735|13|all at once|突然|All at once, the lights went out.|突然间，灯全灭了。|All at once, everyone started clapping.|突然，大家鼓起掌来。
+736|14|characters in the book|书中人物|The characters in the book are all imaginary.|书中的人物都是虚构的。|I like the characters in the book.|我喜欢书里的人物。
+737|06|feel like going|想去|I feel like going for a walk.|我想去散散步。|Do you feel like going out tonight?|今晚想出去吗？
+738|14,06|how to swim|会游泳|Ducks know how to swim when they are born.|鸭子天生会游泳。|Do you know how to swim?|你会游泳吗？
+739|12|gathering money|攒钱|His uncle spent years gathering money.|他叔叔花了好多年攒钱。|He is only interested in gathering money.|他满脑子只想着攒钱。
+740|10|with his pet dog|和他的爱犬|He feels happy with his pet dog.|有他的爱犬陪着，他很开心。|He usually stays at home with his pet dog.|他通常和他的爱犬待在家里。

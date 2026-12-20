@@ -1,0 +1,75 @@
+216|08,06|divides here|在这里分岔|The road divides here, which way now?|这条路在这里分岔，现在走哪边？|The road divides here, so keep left.|路在这里分岔，靠左走。
+217|14|those are watermelons|那些是西瓜|Look at that stall — those are watermelons.|看那个摊位——那些是西瓜。|Those are watermelons, not pumpkins.|那些是西瓜，不是南瓜。
+218|11,05|what a nice day|天气真好|What a nice day for a picnic!|多好的天，适合野餐！|What a nice day — let's go to the beach.|天气真好，我们去海边吧。
+219|06|what's wrong with you|你怎么了|What's wrong with you? You look tired.|你怎么了？看起来很累。|What's wrong with you today?|你今天怎么了？
+220|12|a chicken|胆小鬼|Don't be a chicken, just ask her.|别当胆小鬼，去问她啊。|You are a chicken — you won't jump.|你就是个胆小鬼，你不敢跳。
+221|11,06|lovely day|好天气|A lovely day, isn't it? Perfect for a walk.|天气真好，不是吗？正适合散步。|It's a lovely day for a picnic.|今天天气好，适合野餐。
+222|13|collecting money|筹钱|He is collecting money for charity.|他正在为慈善筹款。|They are collecting money for the school.|他们正在为学校筹钱。
+223|12,06|born in New York|出生在纽约|He was born in New York, but grew up in Texas.|他出生在纽约，但在得州长大。|Was he born in New York?|他是在纽约出生的吗？
+224|14|not a bit tired|一点也不累|He walked for hours but was not a bit tired.|他走了几个小时，却一点也不累。|She was not a bit tired after the trip.|旅行之后她一点也不累。
+225|15|be more careful|小心点|I will be more careful next time.|下次我会更小心。|Please be more careful with the glass.|请小心拿这个玻璃杯。
+226|05|never forget it|永远不忘|Thank you, I will never forget it.|谢谢你，我会永远记着。|I will never forget it — that day changed my life.|我永远不会忘记——那一天改变了我的人生。
+227|14|just what I need|正是我需要的|A cup of hot tea — it is just what I need.|一杯热茶——正是我需要的。|This quiet afternoon is just what I need.|这个安静的下午正是我需要的。
+228|05|rather surprised me|颇让我惊讶|His answer rather surprised me.|他的回答让我颇为惊讶。|The news rather surprised me.|这消息让我颇感意外。
+229|08|around the corner|就在附近|The subway is just around the corner.|地铁就在拐角处。|There's a good cafe around the corner.|拐角处有家不错的咖啡馆。
+230|14|for entertainment|为了消遣|I watch it just for entertainment.|我看它只是为了消遣。|He sings for entertainment, not for money.|他唱歌是为了消遣，不是为了钱。
+231|19|let bygones be bygones|过去的事就让它过去|Let bygones be bygones and let's be friends.|过去的事就让它过去，我们还是朋友。|Don't bring up the past — let bygones be bygones.|别提过去了——过去的就让它过去吧。
+232|12|doesn't make up|不化妆|Mother doesn't make up, not even for parties.|妈妈不化妆，连聚会也不化。|She says she doesn't make up because it takes time.|她说她不化妆，因为太费时间。
+233|05,06|kidding me|别开玩笑了|Oh, you are kidding me! You won the lottery?|哦，你是在开玩笑吧！你中了彩票？|Are you kidding me? The store is closed.|你逗我呢？商店关门了。
+234|13|gone to school|上学去了|She has gone to school already.|她已经上学去了。|She has gone to school by bus.|她坐公交上学去了。
+235|14,04|skating is interesting|滑冰很有趣|Skating is interesting, you should try it.|滑冰很有趣，你应该试试。|I didn't know skating is interesting.|我以前不知道滑冰这么有意思。
+236|09|supper is ready|晚饭好了|Supper is ready at six, don't be late.|晚饭六点就好，别迟到。|Supper is ready, come to the table.|晚饭好了，来桌边坐。
+237|02,06|terrific idea|好主意|A beach trip? That's a terrific idea!|去海边？真是个好主意！|That's a terrific idea, let's do it.|真是个好主意，我们去做吧。
+238|11|horrible weather|鬼天气|What horrible weather! We can't go out.|这鬼天气！我们出不了门。|I can't stand this horrible weather.|这鬼天气我受不了。
+239|06|which would you prefer|你更喜欢哪个|Tea or coffee, which would you prefer?|茶还是咖啡，你更喜欢哪个？|Which would you prefer, window or aisle?|你想要哪个，靠窗还是靠过道？
+240|09,06|ice-cream|冰淇淋|Does she like ice-cream at all?|她到底喜不喜欢吃冰淇淋？|There's ice-cream for dessert.|甜点是冰淇淋。
+241|19|first come, first served|先到先得|The seats are limited — first come, first served.|座位有限——先到先得。|Tickets are first come, first served.|票是先到先得。
+242|19|great minds think alike|英雄所见略同|You picked the same movie! Great minds think alike.|你选的也是这部电影！英雄所见略同。|Great minds think alike — I was about to say that.|英雄所见略同——我正想说呢。
+243|12|a sense of humor|幽默感|He has a sense of humor and loves telling jokes.|他有幽默感，爱讲笑话。|I like people with a sense of humor.|我喜欢有幽默感的人。
+244|13|acting an old man|扮演老人|He is acting an old man in the school play.|他在校园剧里扮演一位老人。|In the movie, he is acting an old man.|在这部电影里，他演一位老人。
+245|07|looking for a job|找工作|He is looking for a job in Shanghai.|他正在上海找工作。|She is looking for a job after graduation.|她毕业后正在找工作。
+246|05|care about me|在乎我|He doesn't care about me or my feelings.|他不在乎我，也不在乎我的感受。|I feel he doesn't care about me at all.|我觉得他一点都不在乎我。
+247|13,06|develop films|冲洗胶卷|I develop films myself in the darkroom.|我自己在暗房里冲洗胶卷。|Do you develop films yourself?|你自己冲洗胶卷吗？
+248|05|felt no regret|不后悔|I felt no regret after leaving that job.|辞掉那份工作后我一点也不后悔。|She felt no regret about the decision.|她对那个决定毫不后悔。
+249|11,06|get up at six|六点起床|I get up at six on weekdays.|工作日我六点起床。|Do you get up at six too?|你也六点起床吗？
+250|07,06|the boss himself|老板本人|Can you believe I met the boss himself?|你敢信我见到了老板本人？|She talked to the boss himself.|她和老板本人谈过了。
+251|08|owe you for|欠你……的钱|I still owe you for my dinner.|我还欠你晚餐的钱。|Let me owe you for the coffee next time.|下次咖啡我欠着，回头还你。
+252|05|enjoyed myself|玩得开心|I really enjoyed myself at the party.|我在聚会上玩得很开心。|Thanks, I enjoyed myself tonight.|谢谢，我今晚玩得很开心。
+253|05|fed up with|受够了|I'm fed up with all these meetings.|这些会我真是受够了。|She's fed up with the noise.|她受够这噪音了。
+254|04|no use complaining|抱怨没用|It's no use complaining about the weather.|抱怨天气没用。|It's no use complaining, let's fix it.|抱怨没用，我们想办法解决吧。
+255|09|under the weather|身体不舒服|She's under the weather today, so she stayed home.|她今天不舒服，所以待在家里。|I'm feeling a bit under the weather.|我感觉有点不舒服。
+256|05|sobbed sadly|伤心地抽泣|The child sobbed sadly after dropping his toy.|小孩摔了玩具，伤心地抽泣。|She sobbed sadly when she heard the news.|听到消息，她伤心地抽泣起来。
+257|14|no basis|没有根据|The rumor had no basis at all.|那谣言毫无根据。|His claim has no basis in fact.|他的说法没有事实根据。
+258|13|praised him highly|高度表扬他|They praised him highly for his courage.|他们高度赞扬了他的勇气。|The teacher praised him highly in front of the class.|老师在全班面前大大表扬了他。
+259|11|a cold season|寒冷的季节|Winter is a cold season in the north.|在北方，冬天是个寒冷的季节。|It's a cold season, so wear a coat.|现在是寒冷季节，穿件外套吧。
+260|03|call me any time|随时打给我|You can call me any time you need help.|需要帮忙随时打给我。|Don't hesitate — call me any time.|别客气——随时打给我。
+261|07|divided by|除以|Fifteen divided by three equals five.|15 除以 3 等于 5。|Ten divided by two equals five.|10 除以 2 等于 5。
+262|19|all for one, one for all|我为人人，人人为我|The team believes all for one, one for all.|这支队伍信奉我为人人、人人为我。|All for one, one for all — we stick together.|我为人人，人人为我——我们团结一心。
+263|19|home is best|还是家里最好|I've traveled a lot, but east, west, home is best.|我去过很多地方，但金窝银窝不如自己的家。|Home is best after a long trip.|长途旅行后还是家里最好。
+264|13|grasped both my hands|握住我双手|He grasped both my hands and thanked me.|他紧握住我的双手向我道谢。|She grasped both my hands warmly.|她热情地握住我的双手。
+265|12|physically mature|身体发育成熟|He is physically mature for his age.|就他的年龄来说，他身体发育得比较成熟。|Teenagers are not always physically mature.|青少年身体未必都已发育成熟。
+266|05|sorry about this|很抱歉|I am so sorry about this, I'll fix it.|这件事非常抱歉，我会补救。|We're sorry about this delay.|对这次延误我们很抱歉。
+267|08|can't afford|负担不起|I can't afford a new car this year.|今年我买不起新车。|We can't afford to waste time.|我们耽误不起时间。
+268|05|do want to|确实想|I do want to see him before he leaves.|我确实想在他走之前见见他。|I do want to help you.|我真的很想帮你。
+269|14|right to know|有权知道|I have the right to know the truth.|我有权知道真相。|You have the right to know what happened.|你有权知道发生了什么。
+270|13|heard someone laughing|听见有人笑|I heard someone laughing outside the window.|我听见窗外有人在笑。|She heard someone laughing behind her.|她听见身后有人笑。
+271|01,06|you dance a lot|常跳舞|I suppose you dance a lot at parties.|我想你在聚会上常跳舞吧。|You dance a lot, don't you?|你经常跳舞，对吧？
+272|13|walked across|走过|I walked across the park to the station.|我穿过公园走到车站。|She walked across the street carefully.|她小心地走过马路。
+273|15|play it by ear|随机应变|We don't have a plan, I'll just play it by ear.|我们没计划，到时候随机应变吧。|Let's play it by ear and see how it goes.|我们见机行事，看看情况再说。
+274|02|not sure I can|不确定能不能|I'm not sure I can do it alone.|我不确定自己一个人能不能行。|I'm not sure I can finish it tonight.|我不确定今晚能不能做完。
+275|09|used to drinking|习惯喝酒|I'm not used to drinking at dinner.|我不习惯吃饭时喝酒。|He's used to drinking tea in the morning.|他习惯早上喝茶。
+276|09,06|still painful|还在痛|Is your back still painful?|你的背还在痛吗？|The cut is still painful when I walk.|走路时伤口还是疼。
+277|05,06|too good to be true|好得难以置信|The price is too good to be true.|这价格低得让人不敢相信。|A free trip? That's too good to be true!|免费旅行？好得难以置信！
+278|12|a blue-eyed girl|蓝眼睛的女孩|Jean is a blue-eyed girl with curly hair.|珍是个蓝眼睛、卷发的女孩。|He married a blue-eyed girl from Canada.|他娶了个来自加拿大的蓝眼睛姑娘。
+279|04|waste our time|浪费我们的时间|Let's not waste our time arguing.|咱们别浪费时间吵架了。|Don't waste our time on small things.|别在小事上浪费我们的时间。
+280|03,06|ask some questions|问几个问题|May I ask some questions about the job?|我可以问几个关于这份工作的问题吗？|Can I ask some questions first?|我能先问几个问题吗？
+281|19|is not everything|不是一切|Money is not everything, health matters more.|金钱不是一切，健康更重要。|Remember, winning is not everything.|记住，赢并不是一切。
+282|14|neither of|两者都不|Neither of the men spoke during the meeting.|会上两个人都没发言。|Neither of us knew the answer.|我们俩都不知道答案。
+283|03,06|making such a noise|这么吵|Stop making such a noise, the baby is asleep.|别这么吵，宝宝睡着了。|Who is making such a noise outside?|谁在外面弄出这么大动静？
+284|02|makes no difference|没区别|Whether we go by bus or train makes no difference.|坐公交还是坐火车去都一样。|That makes no difference to our plan.|那对我们的计划没什么影响。
+285|08|price is reasonable|价格合理|The price is reasonable for this quality.|这个质量，价格算合理。|For a hotel this nice, the price is reasonable.|这么好的酒店，价格还算公道。
+286|13|crowned him king|拥立他为国王|They crowned him king after the old king died.|老国王去世后，他们拥立他为王。|The people crowned him king with great joy.|人们欢天喜地拥立他为王。
+287|12|in red and white|穿红白衣服|The team is in red and white today.|球队今天穿红白球衣。|They're in red and white for the festival.|他们为节日穿着红白相间的衣服。
+288|05|desire happiness|渴望幸福|We all desire happiness and peace.|我们都渴望幸福与安宁。|Everyone seems to desire happiness.|似乎人人都渴望幸福。
+289|08|caught the plane|赶上飞机|We just caught the plane with minutes to spare.|我们刚好赶上飞机，只剩几分钟。|They caught the plane at the last minute.|他们在最后一刻赶上了飞机。
+290|06|do tonight|今晚做什么|What shall we do tonight after dinner?|晚饭后我们今晚做什么？|What do you want to do tonight?|你今晚想做什么？
