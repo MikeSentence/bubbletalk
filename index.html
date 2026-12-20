@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="泡泡听说">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=6">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>泡泡听说 BubbleTalk · 像老外一样听懂每一句</title>
@@ -419,8 +419,8 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
   </div>
 </div>
 
-<script src="data.js"></script>
-<script src="extra.js"></script>
+<script src="data.js?v=6"></script>
+<script src="extra.js?v=6"></script>
 <script>
 /* ================= 合并精讲句库 + 扩展句库 ================= */
 /* 分类用编号编码：window.CATEGORIES = [{code,name,desc}] 是编码表；每句的 cats 是编号数组（可多个，第 1 个为主分类）。
@@ -974,7 +974,7 @@ renderCats();renderList();updateStats();selectPhrase(PHRASES[0].id);showPage('li
 if(history.state&&PAGES.includes(history.state.page))showPage(history.state.page);
 
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 }
 </script>
 </body>
