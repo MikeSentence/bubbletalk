@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="description" content="拆解老外高频口语句的连读听感，慢速/常速跟读、录音纠音、听力测验。">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="连读教练">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>连读教练 · 像老外一样听懂每一句</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#fff; --ink:#1e293b; --sub:#64748b;
+  --line:#e6e9f2; --brand:#4f46e5; --brand2:#0ea5e9;
+  --ok:#16a34a; --okbg:#dcfce7; --bad:#dc2626; --badbg:#fee2e2;
+  --warn:#d97706; --warnbg:#fef3c7; --shadow:0 4px 18px rgba(30,41,59,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit;font-size:inherit}
+button{cursor:pointer}
+
+/* ---------- 页面容器：一次只显示一个整页 ---------- */
+.page{display:none;min-height:100vh;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.page.active{display:block}
+@media(min-width:720px) and (max-width:899px){.page{max-width:620px;margin:0 auto}}
+
+/* ---------- 顶部 ---------- */
+.hero{background:linear-gradient(120deg,#4f46e5,#0ea5e9);color:#fff;padding:20px 18px 18px}
+.hero .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:750}
+.hero .brand .ic{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:19px}
+.hero .tagline{font-size:12.5px;opacity:.88;margin-top:6px}
+.hero .mini{display:flex;gap:14px;margin-top:12px;font-size:12px;flex-wrap:wrap}
+.hero .mini span{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:3px 10px}
+
+.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:52px}
+.topbar .back{border:none;background:none;color:var(--brand);font-size:16px;font-weight:650;padding:6px 4px;min-width:52px;text-align:left}
+.topbar .ttl{flex:1;font-size:15px;font-weight:700;text-align:center}
+.topbar .act{min-width:52px;text-align:right;font-size:13px;color:var(--sub);border:none;background:none}
+
+/* ---------- 搜索 + 分类 ---------- */
+.listhead{position:sticky;top:0;z-index:15;background:var(--bg);padding:12px 14px 8px}
+.search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:11px;outline:none;font-size:14px;background:#fff}
+.search:focus{border-color:var(--brand)}
+.cats{display:flex;gap:7px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{white-space:nowrap;padding:6px 13px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:12.5px}
+.cat.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+
+/* ---------- 句子列表（同类内容，往下滑） ---------- */
+.list{padding:0 14px}
+.ph{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow);transition:.15s}
+.ph:active{transform:scale(.985);background:#f8f9ff}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:#d8dce6}
+.dot.m1{background:#f59e0b}.dot.m2{background:var(--ok)}
+.ph-main{flex:1;min-width:0}
+.ph-en{font-weight:650;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-zh{font-size:12.5px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .arrow{color:#cbd5e1;font-size:18px;flex-shrink:0}
+.fav{color:#f59e0b;font-size:15px;flex-shrink:0}
+.empty{padding:40px 20px;text-align:center;color:var(--sub);font-size:13px}
+
+/* ---------- 详情页 ---------- */
+.detail{padding:16px 14px}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.d-en{font-size:25px;font-weight:750;letter-spacing:.2px;line-height:1.35}
+.d-zh{color:var(--sub);font-size:15px;margin-top:4px}
+.d-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.chipbtn{border:1px solid var(--line);background:#f8fafc;color:var(--sub);border-radius:10px;padding:8px 12px;font-size:13px}
+.chipbtn.on{border-color:var(--brand);color:var(--brand);background:#eef2ff;font-weight:600}
+.seclevel{display:inline-flex;gap:6px;align-items:center;padding:8px 12px;border-radius:10px;font-size:13px;border:1px solid var(--line);background:#fff}
+.playbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.play{border:none;border-radius:10px;padding:11px 15px;font-weight:600;color:#fff;transition:.15s;font-size:13.5px;flex:1;min-width:100px}
+.play.slow{background:var(--brand)}.play.norm{background:var(--brand2)}.play.word{background:#64748b}
+.play.speaking{outline:3px solid rgba(79,70,229,.25)}
+.voicerow{font-size:11.5px;color:var(--sub);margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.voicerow select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:11.5px;background:#fff;max-width:180px}
+#curVoice{background:#f1f5f9;padding:5px 9px;border-radius:8px}
+
+.sec-title{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.5px;margin:4px 0 10px;display:flex;align-items:center;gap:7px}
+.sec-title::before{content:"";width:3px;height:13px;background:var(--brand);border-radius:2px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:13px}
+.wchip{text-align:center;padding:7px 9px;border-radius:9px;background:#fff;border:1px solid #dbe1ee;min-width:54px;transition:.18s}
+.wchip.strong{border-color:#c7cbf5;background:#f7f7ff}
+.wchip.weak{border-style:dashed;border-color:#b9c0d0;background:#fafbfc}
+.wchip.elision{border-color:#fca5a5;background:#fff5f5}
+.wchip.playing{box-shadow:0 0 0 3px rgba(79,70,229,.3);transform:translateY(-3px)}
+.w-t{font-weight:650;font-size:15px}
+.w-p{font-size:10.5px;color:var(--sub);margin-top:2px;font-family:Consolas,monospace}
+.join{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;font-size:19px;font-weight:700;color:var(--brand);background:#eef2ff;border-radius:7px;flex-shrink:0}
+.join.assim{color:#9333ea;background:#f3e8ff}.join.stop{color:var(--warn);background:#fef3c7}.join.elision{color:var(--bad);background:#fee2e2}
+.links{background:#eef2ff;border-left:3px solid var(--brand);padding:10px 13px;border-radius:0 9px 9px 0;font-size:13px;color:#3730a3;margin-top:10px}
+.soundbox{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12.5px}
+.soundbox div{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:7px 10px;flex:1;min-width:130px}
+.soundbox b{color:var(--brand)}
+
+/* 例句列表：整行可点进例句页 */
+.exlist{display:flex;flex-direction:column;gap:9px}
+.ex{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:12px;transition:.15s}
+.ex:active{background:#eef2ff}
+.ex-main{flex:1;min-width:0}
+.ex-en{font-size:14.5px;font-weight:600}
+.ex-zh{font-size:12.5px;color:var(--sub);margin-top:2px}
+.ex-play{border:none;background:#eef2ff;color:var(--brand);border-radius:9px;width:34px;height:34px;font-size:14px;flex-shrink:0}
+
+/* 跟读区 */
+.shadow{background:linear-gradient(135deg,#f0f9ff,#eef2ff);border:1px solid #dbeafe;border-radius:14px;padding:15px}
+.shadow-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.rec{border:none;border-radius:10px;padding:11px 15px;font-weight:650;color:#fff;background:var(--bad);flex:1;min-width:120px}
+.rec.recing{background:#7f1d1d;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.65}}
+.btn2{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 13px;color:var(--sub);flex:1;min-width:120px}
+.btn2.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+audio{height:36px;width:100%;margin-top:10px}
+.result{margin-top:12px;display:none}.result.show{display:block}
+.score-line{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+.score-num{font-size:26px;font-weight:800;color:var(--ok)}
+.score-num.mid{color:var(--warn)}.score-num.low{color:var(--bad)}
+.score-bar{flex:1;height:9px;background:#e2e8f0;border-radius:6px;overflow:hidden}
+.score-bar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#4f46e5);border-radius:6px;transition:width .5s}
+.wordcmp{display:flex;flex-wrap:wrap;gap:5px;font-size:14px}
+.wordcmp .hit{background:var(--okbg);color:#15803d;padding:2px 8px;border-radius:6px}
+.wordcmp .miss{background:var(--badbg);color:#b91c1c;padding:2px 8px;border-radius:6px;text-decoration:line-through}
+.said{font-size:12.5px;color:var(--sub);margin-top:8px}
+.fallback{display:none;margin-top:12px;background:var(--warnbg);border:1px solid #fcd34d;border-radius:9px;padding:10px 12px;font-size:12.5px;color:#92400e}
+.fallback.show{display:block}
+.note{font-size:11.5px;color:var(--sub);margin-top:10px;line-height:1.6}
+.tipbox{font-size:13.5px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+
+/* ---------- 例句详情页 ---------- */
+.exbig{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 18px;box-shadow:var(--shadow);text-align:center;margin-bottom:14px}
+.exbig .en{font-size:23px;font-weight:750;line-height:1.4}
+.exbig .zh{font-size:15px;color:var(--sub);margin-top:8px}
+.exbig .playrow{display:flex;gap:9px;margin-top:18px}
+.exbig .playrow button{flex:1}
+.srcbox{background:#eef2ff;border-radius:12px;padding:12px 14px;font-size:13px;color:#3730a3}
+.srcbox a{color:var(--brand);font-weight:650;cursor:pointer;text-decoration:underline}
+
+/* ---------- 测验页 ---------- */
+.quiz{padding:16px 14px}
+.quiz .qcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 16px;box-shadow:var(--shadow);text-align:center}
+.quiz-head{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-bottom:18px}
+.q-play{border:none;background:linear-gradient(120deg,#4f46e5,#0ea5e9);color:#fff;border-radius:14px;padding:16px 32px;font-size:16px;font-weight:700;box-shadow:0 6px 18px rgba(79,70,229,.25);width:100%}
+.q-toggle{margin:14px 0;font-size:12.5px;color:var(--sub)}
+.q-toggle input{vertical-align:middle;width:16px;height:16px}
+.q-reveal{min-height:26px;font-size:19px;font-weight:700;color:var(--brand);margin:8px 0;opacity:0;transition:.2s}
+.q-reveal.show{opacity:1}
+.opts{display:flex;flex-direction:column;gap:9px;margin:16px 0}
+.opt{padding:14px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:14px;text-align:left;transition:.15s;width:100%}
+.opt:active{background:#f8f9ff}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:#15803d;font-weight:650}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);color:#b91c1c}
+.q-fb{min-height:24px;font-size:13.5px;margin-bottom:12px}
+.q-fb.good{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-next{border:none;background:var(--ink);color:#fff;border-radius:11px;padding:12px 24px;font-weight:650;width:100%;display:none}
+.q-next.show{display:block}
+.quiz-end h2{font-size:30px;color:var(--brand);margin:12px 0}
+.quiz-end p{color:var(--sub);margin-bottom:18px}
+
+/* ---------- 我的页 ---------- */
+.me{padding:16px 14px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.statcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;box-shadow:var(--shadow)}
+.statcard b{display:block;font-size:26px;color:var(--brand);line-height:1.2}
+.statcard span{font-size:12.5px;color:var(--sub)}
+.mesec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.melist .ph{margin-bottom:9px}
+
+/* ---------- 底部 Tab：只有三个模块，固定在底 ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(30,41,59,.05)}
+.tabbar button{flex:1;border:none;background:none;padding:11px 4px 9px;color:#94a3b8;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabbar button .ti{font-size:19px;line-height:1}
+.tabbar button.active{color:var(--brand);font-weight:700}
+@media(min-width:720px) and (max-width:899px){.tabbar{max-width:620px;left:50%;transform:translateX(-50%);border-radius:16px 16px 0 0}}
+
+/* ---------- 桌面宽屏：左侧句库 + 右侧详情 ---------- */
+@media(min-width:900px){
+  /* 左右两栏各自独立滚动，页面整体不滚 */
+  #page-library{position:fixed;left:0;top:0;bottom:0;width:360px;overflow-y:auto;border-right:1px solid var(--line);padding-bottom:84px}
+  #page-library .listhead{top:0}
+  #page-library .hero{padding:16px}
+  #page-library .hero .brand{font-size:18px}
+  #page-library .hero .mini{gap:8px}
+  #page-library .hero .mini span{font-size:11px;padding:2px 8px}
+  #page-detail,#page-example,#page-quiz,#page-me{position:fixed;left:360px;right:0;top:0;bottom:0;overflow-y:auto;padding-bottom:40px}
+  /* 桌面端详情/例句页的顶栏去掉返回按钮（用左侧列表直接点），保留标题与收藏 */
+  #page-detail .topbar .back,#page-example .topbar .back{visibility:hidden}
+  #page-detail .topbar .ttl,#page-example .topbar .ttl{font-size:14px}
+  /* 右侧内容限宽居中，长屏不散 */
+  #page-detail>.detail,#page-example>.detail,#page-quiz>.quiz,#page-me>.me{max-width:780px;margin:0 auto;padding:20px 26px}
+  #page-detail>.detail .dcard{padding:20px}
+  /* 底部 tab 固定在左栏底部，不横跨大屏 */
+  .tabbar{left:0;right:auto;top:auto;bottom:0;width:360px;max-width:none;transform:none;border-radius:0;border-top:1px solid var(--line);border-right:1px solid var(--line);padding-bottom:0}
+  .tabbar button{padding:13px 4px 11px}
+  /* 列表项 hover 提示可点 */
+  .ph:hover,.ex:hover{background:#f8f9ff;border-color:#c7cbf5}
+  footer{padding-bottom:20px}
+}
+
+.hide{display:none!important}
+footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<!-- ======== 页1：句库列表 ======== -->
+<section class="page active" id="page-library">
+  <div class="hero">
+    <div class="brand"><span class="ic">🎧</span>连读教练</div>
+    <div class="tagline">不背单词，直接学老外嘴里的整句</div>
+    <div class="mini">
+      <span>已掌握 <b id="stMastered">0</b></span>
+      <span>连续 <b id="stStreak">0</b> 天</span>
+      <span>听力最佳 <b id="stBest">-</b></span>
+    </div>
+  </div>
+  <div class="listhead">
+    <input class="search" id="search" placeholder="🔍 搜英文 / 中文 / 听感…">
+    <div class="cats" id="cats"></div>
+  </div>
+  <div class="list" id="phrases"></div>
+  <footer>点一句进入详情 · 发音由系统语音引擎合成，进度只存本机</footer>
+</section>
+
+<!-- ======== 页2：句子详情 ======== -->
+<section class="page" id="page-detail">
+  <div class="topbar">
+    <button class="back" data-back>‹ 返回</button>
+    <div class="ttl">句子详情</div>
+    <button class="act" id="btnFav">☆</button>
+  </div>
+  <div class="detail">
+    <div class="dcard">
+      <div class="d-en" id="dEn"></div>
+      <div class="d-zh" id="dZh"></div>
+      <div class="d-tools">
+        <button class="seclevel" id="btnLevel">○ 生疏</button>
+        <span class="chipbtn" id="chainHint">点连读符号看说明</span>
+      </div>
+      <div class="playbar">
+        <button class="play slow" id="btnSlow">🐢 慢速</button>
+        <button class="play norm" id="btnNorm">🔊 常速</button>
+        <button class="play word" id="btnWord">🔎 逐词</button>
+      </div>
+      <div class="voicerow">
+        <select id="voiceSel" title="切换发音音色"></select>
+        <span id="curVoice">音色检测中…</span>
+      </div>
+    </div>
+
+    <div class="dcard detail-only">
+      <div class="sec-title">连读拆解</div>
+      <div class="chain" id="chain"></div>
+      <div class="links" id="links"></div>
+      <div class="soundbox">
+        <div><b>音标</b> <span id="dIpa"></span></div>
+        <div><b>听感谐音</b> <span id="dSound"></span></div>
+      </div>
+    </div>
+
+    <div class="dcard detail-only">
+      <div class="sec-title">造句 · 点整行进例句页</div>
+      <div class="exlist" id="exlist"></div>
+    </div>
+
+    <div class="dcard detail-only">
+      <div class="sec-title">跟读纠音</div>
+      <div class="shadow">
+        <div class="shadow-row">
+          <button class="rec" id="btnRec">● 开始录音</button>
+          <button class="btn2 primary" id="btnRecognize">✓ 评分</button>
+        </div>
+        <div id="localHint" style="font-size:11.5px;color:var(--sub);margin-top:7px">录完点「评分」——不联网也能出分（本地节奏分析），有网时自动用更准的识别增强。</div>
+        <audio id="playback" controls class="hide"></audio>
+        <div class="result" id="result">
+          <div class="score-line">
+            <div class="score-num" id="scoreNum">0%</div>
+            <div class="score-bar"><i id="scoreBar" style="width:0"></i></div>
+          </div>
+          <div class="wordcmp" id="wordcmp"></div>
+          <div class="said">识别到：<b id="saidText"></b></div>
+        </div>
+        <div class="fallback" id="fallback"></div>
+        <div class="note">本地评分：分析你录音的发音段数和节奏，与目标句比对——不联网、手机可用，但是参考分。云端识别：能联网时把语音转成文字逐词比对，更准一些。两者都不是音素级评测，判断不了重音和腔调是否地道，请配合「常速」示范和录音回放一起练。</div>
+      </div>
+    </div>
+
+    <div class="tipbox detail-only"><b>记忆提示：</b><span id="dTip"></span></div>
+  </div>
+</section>
+
+<!-- ======== 页3：例句详情 ======== -->
+<section class="page" id="page-example">
+  <div class="topbar">
+    <button class="back" data-back>‹ 返回</button>
+    <div class="ttl">例句</div>
+    <button class="act"></button>
+  </div>
+  <div class="detail">
+    <div class="exbig">
+      <div class="en" id="exBigEn"></div>
+      <div class="zh" id="exBigZh"></div>
+      <div class="playrow">
+        <button class="play slow" id="exSlow">🐢 慢速</button>
+        <button class="play norm" id="exNorm">🔊 常速</button>
+      </div>
+    </div>
+    <div class="srcbox">出自短句：<a id="exSource"></a></div>
+    <footer>这一句是把上面那句短句放进真实场景的样子，点播放再听一遍。</footer>
+  </div>
+</section>
+
+<!-- ======== 页4：测验 ======== -->
+<section class="page" id="page-quiz">
+  <div class="hero">
+    <div class="brand"><span class="ic">🎯</span>听力测验</div>
+    <div class="tagline">听声音猜意思，一次 10 题</div>
+  </div>
+  <div class="quiz"><div class="qcard" id="quizBox"></div></div>
+</section>
+
+<!-- ======== 页5：我的 ======== -->
+<section class="page" id="page-me">
+  <div class="hero">
+    <div class="brand"><span class="ic">👤</span>我的</div>
+    <div class="tagline">学习进度只保存在这台设备</div>
+  </div>
+  <div class="me">
+    <div class="statgrid">
+      <div class="statcard"><b id="meTotal">0</b><span>句库总量</span></div>
+      <div class="statcard"><b id="meMastered">0</b><span>已掌握</span></div>
+      <div class="statcard"><b id="meStreak">0</b><span>连续天数</span></div>
+      <div class="statcard"><b id="meBest">-</b><span>听力最佳</span></div>
+    </div>
+    <div class="mesec">
+      <div class="sec-title">我的收藏</div>
+      <div class="melist" id="favList"></div>
+    </div>
+    <footer>数据存于本机浏览器，卸载或清缓存会清空</footer>
+  </div>
+</section>
+
+<!-- ======== 底部 Tab ======== -->
+<nav class="tabbar">
+  <button data-page="library" class="active"><span class="ti">📚</span>句库</button>
+  <button data-page="quiz"><span class="ti">🎯</span>测验</button>
+  <button data-page="me"><span class="ti">👤</span>我的</button>
+</nav>
+
+<script src="data.js"></script>
+<script src="extra.js"></script>
+<script>
+/* ================= 合并精讲句库 + 扩展句库 ================= */
+/* 精讲 30 条有完整连读拆解；扩展 997 条只有英文/中文/场景，simple=true，详情页走简化版 */
+(function(){
+  let id=Math.max.apply(null,PHRASES.map(p=>p.id))+1;
+  const addCat=[];
+  (window.EXTRA_PHRASES||[]).forEach(e=>{
+    PHRASES.push({id:id++,en:e.en,zh:e.zh,cat:e.cat,simple:true,
+      ipa:'',sound:'',words:[],links:'',examples:[],tip:''});
+    if(!CATEGORIES.includes(e.cat)&&!addCat.includes(e.cat))addCat.push(e.cat);
+  });
+  CATEGORIES.push.apply(CATEGORIES,addCat);
+})();
+
+/* ================= 状态 ================= */
+const $ = id => document.getElementById(id);
+const store = {
+  get(k,d){try{const v=localStorage.getItem('lk_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('lk_'+k,JSON.stringify(v))}catch(e){}}
+};
+let mastery = store.get('mastery',{});
+let favs    = store.get('favs',[]);
+let best    = store.get('best',null);
+let cur     = null;          // 当前短句
+let curEx   = null;          // 当前例句 {phrase,idx}
+let filterCat = '全部', keyword = '';
+let currentPage = 'library';
+
+/* 打卡 */
+(function(){
+  const today=new Date().toISOString().slice(0,10);
+  let last=store.get('lastDay',''), streak=store.get('streak',0);
+  if(last!==today){
+    const yest=new Date(Date.now()-86400000).toISOString().slice(0,10);
+    streak=(last===yest)?streak+1:1;
+    store.set('lastDay',today);store.set('streak',streak);
+  }
+})();
+
+function updateStats(){
+  const m=Object.values(mastery).filter(v=>v===2).length;
+  const s=store.get('streak',0), b=best===null?'-':best+'/10';
+  [['stMastered',m],['stStreak',s],['stBest',b],['meTotal',PHRASES.length],['meMastered',m],['meStreak',s],['meBest',b]]
+    .forEach(([id,v])=>{ const el=$(id); if(el) el.textContent=v; });
+}
+
+/* ================= 导航（支持安卓返回键） ================= */
+const PAGES=['library','detail','example','quiz','me'];
+const isWide=()=>window.matchMedia('(min-width:900px)').matches;
+function showPage(page){
+  currentPage=page;
+  /* 桌面宽屏：左侧句库常驻，右栏单独切换；窄屏：一次只显示一页 */
+  const wide=isWide();
+  const right=(wide&&page==='library')?'detail':page;
+  PAGES.forEach(p=>$('page-'+p).classList.toggle('active',(wide&&p==='library')||p===right));
+  const tab=(page==='detail'||page==='example')?'library':page;
+  document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.page===tab));
+  if(!wide)window.scrollTo(0,0);
+  synth && synth.cancel();
+  if(page!=='detail') stopRec();
+  if(page==='quiz' && !quizState) startQuiz();
+  if(page==='me') renderMe();
+}
+function navigate(page){ history.pushState({page},'', '#'+page); showPage(page); }
+function goBack(){ history.back(); }
+window.addEventListener('popstate', e=>showPage((e.state&&e.state.page)||'library'));
+document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.page!==currentPage) navigate(b.dataset.page);
+});
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=goBack);
+
+/* ================= 语音合成 ================= */
+const synth=window.speechSynthesis;
+let voices=[];
+function loadVoices(){
+  voices=(synth.getVoices()||[]).filter(v=>/^en/i.test(v.lang));
+  const sel=$('voiceSel'), old=sel.value;
+  sel.innerHTML='<option value="">默认音色</option>'+voices.map(v=>
+    `<option value="${v.name.replace(/"/g,'&quot;')}">${v.name}</option>`).join('');
+  if(voices.some(v=>v.name===old)) sel.value=old;
+  showCurVoice();
+}
+if(synth){ loadVoices(); synth.onvoiceschanged=loadVoices; }
+function pickVoice(){
+  const name=$('voiceSel').value;
+  return voices.find(v=>v.name===name)||voices.find(v=>/en-US/i.test(v.lang))||voices[0];
+}
+function showCurVoice(){
+  const el=$('curVoice'); if(!el)return;
+  el.textContent = voices.length ? ('当前音色：'+(pickVoice()?pickVoice().name:'系统默认')) : '未加载到英文音色';
+}
+$('voiceSel').onchange=showCurVoice;
+function speak(text,rate,btn,onend){
+  if(!synth){alert('当前浏览器不支持语音合成');return;}
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';u.rate=rate;u.pitch=1;
+  const v=pickVoice(); if(v)u.voice=v;
+  if(btn)btn.classList.add('speaking');
+  const done=()=>{if(btn)btn.classList.remove('speaking');onend&&onend();};
+  u.onend=u.onerror=done;
+  synth.speak(u);
+  let guard=setInterval(()=>{if(!synth.speaking)clearInterval(guard);else{synth.pause();synth.resume();}},8000);
+  u.onend=u.onerror=()=>{clearInterval(guard);done();};
+}
+
+/* ================= 句库列表 ================= */
+function renderCats(){
+  $('cats').innerHTML=CATEGORIES.map(c=>
+    `<button class="cat ${c===filterCat?'active':''}" data-c="${c}">${c}</button>`).join('');
+  $('cats').querySelectorAll('.cat').forEach(b=>b.onclick=()=>{filterCat=b.dataset.c;renderCats();renderList();});
+}
+function match(p){
+  if(filterCat!=='全部'&&p.cat!==filterCat)return false;
+  if(!keyword)return true;
+  return (p.en+' '+p.zh+' '+p.sound+' '+p.links).toLowerCase().includes(keyword.toLowerCase());
+}
+function renderList(){
+  const list=PHRASES.filter(match);
+  $('phrases').innerHTML=list.length?list.map(p=>`
+    <div class="ph" data-id="${p.id}">
+      <span class="dot m${mastery[p.id]||0}"></span>
+      <div class="ph-main"><div class="ph-en">${p.en}</div><div class="ph-zh">${p.zh}</div></div>
+      ${favs.includes(p.id)?'<span class="fav">★</span>':''}<span class="arrow">›</span>
+    </div>`).join(''):'<div class="empty">没找到，换个关键词试试</div>';
+  $('phrases').querySelectorAll('.ph').forEach(el=>el.onclick=()=>{selectPhrase(+el.dataset.id);navigate('detail');});
+}
+$('search').oninput=e=>{keyword=e.target.value.trim();renderList();};
+
+/* ================= 短句详情 ================= */
+const JOIN_SYM={link:'⌒',assim:'≈',stop:'×',elision:'↝'};
+function selectPhrase(id){
+  cur=PHRASES.find(p=>p.id===id);
+  synth&&synth.cancel();stopRec();
+  /* 扩展句（simple）没有逐词拆解/例句/跟读数据，隐藏精讲专属卡片 */
+  document.querySelectorAll('.detail-only').forEach(el=>el.classList.toggle('hide',!!cur.simple));
+  $('btnWord').classList.toggle('hide',!!cur.simple);
+  $('chainHint').classList.toggle('hide',!!cur.simple);
+  document.querySelector('#page-detail .topbar .ttl').textContent=cur.simple?'常用句':'句子详情';
+  $('dEn').textContent=cur.en;$('dZh').textContent=cur.zh;
+  $('dIpa').textContent=cur.ipa;$('dSound').textContent=cur.sound;
+  $('links').textContent=cur.links;$('dTip').textContent=cur.tip;
+  $('chain').innerHTML=cur.words.map(w=>{
+    const j=w.join?`<span class="join ${w.join}">${JOIN_SYM[w.join]||'⌒'}</span>`:'';
+    return j+`<div class="wchip ${w.tag}"><div class="w-t">${w.t}</div><div class="w-p">${w.p}</div></div>`;
+  }).join('');
+  $('exlist').innerHTML=cur.examples.map((e,i)=>`
+    <div class="ex" data-i="${i}">
+      <div class="ex-main"><div class="ex-en">${e.en}</div><div class="ex-zh">${e.zh}</div></div>
+      <button class="ex-play" data-en="${e.en.replace(/"/g,'&quot;')}">🔊</button>
+    </div>`).join('');
+  $('exlist').querySelectorAll('.ex').forEach(el=>el.onclick=ev=>{
+    if(ev.target.closest('.ex-play'))return;
+    openExample(+el.dataset.i);
+  });
+  $('exlist').querySelectorAll('.ex-play').forEach(b=>b.onclick=ev=>{ev.stopPropagation();speak(b.dataset.en,.95);});
+  $('btnFav').textContent=favs.includes(cur.id)?'★':'☆';
+  $('btnFav').style.color=favs.includes(cur.id)?'#f59e0b':'var(--sub)';
+  updateLevelBtn();
+  $('result').classList.remove('show');
+  $('fallback').classList.remove('show');
+  $('playback').classList.add('hide');
+  if($('playback').src)$('playback').removeAttribute('src');
+  renderList();
+}
+function updateLevelBtn(){
+  const lv=mastery[cur.id]||0;
+  $('btnLevel').textContent=['○ 生疏','◐ 熟悉','● 掌握'][lv];
+  $('btnLevel').style.color=lv===2?'var(--ok)':lv===1?'var(--warn)':'var(--sub)';
+}
+$('btnFav').onclick=()=>{
+  if(!cur)return;
+  const i=favs.indexOf(cur.id);
+  if(i>=0)favs.splice(i,1);else favs.push(cur.id);
+  store.set('favs',favs);selectPhrase(cur.id);
+};
+$('btnLevel').onclick=()=>{
+  if(!cur)return;
+  mastery[cur.id]=((mastery[cur.id]||0)+1)%3;
+  store.set('mastery',mastery);updateLevelBtn();renderList();updateStats();
+};
+$('btnSlow').onclick=e=>cur&&speak(cur.en,.7,e.currentTarget);
+$('btnNorm').onclick=e=>cur&&speak(cur.en,1,e.currentTarget);
+$('btnWord').onclick=e=>{
+  if(!cur)return;
+  const btn=e.currentTarget,chips=$('chain').querySelectorAll('.wchip');
+  btn.classList.add('speaking');chips.forEach(c=>c.classList.remove('playing'));
+  let i=0;
+  const next=()=>{
+    if(i>=cur.words.length){btn.classList.remove('speaking');chips.forEach(c=>c.classList.remove('playing'));return;}
+    chips.forEach(c=>c.classList.remove('playing'));
+    if(chips[i])chips[i].classList.add('playing');
+    speak(cur.words[i].t.replace(/[^a-zA-Z']/g,''),.8,null,()=>{i++;setTimeout(next,220);});
+  };
+  synth&&synth.cancel();next();
+};
+
+/* ================= 例句详情 ================= */
+function openExample(idx){
+  curEx={phrase:cur,idx};
+  const e=cur.examples[idx];
+  $('exBigEn').textContent=e.en;
+  $('exBigZh').textContent=e.zh;
+  $('exSource').textContent=cur.en;
+  $('exSource').onclick=goBack;
+  navigate('example');
+}
+$('exSlow').onclick=e=>curEx&&speak(curEx.phrase.examples[curEx.idx].en,.7,e.currentTarget);
+$('exNorm').onclick=e=>curEx&&speak(curEx.phrase.examples[curEx.idx].en,1,e.currentTarget);
+
+/* ================= 录音 + 评分（本地节奏分 + 云端识别双通道） =================
+   手机端：iPhone Safari 无 SpeechRecognition、安卓 Chrome 走谷歌云国内常连不上，
+   所以新增完全本地的音频分析评分——不联网也能出分。云端识别作为可选增强。 */
+let mediaRec=null,chunks=[],stream=null,recing=false,lastBlob=null;
+let audioCtx=null,analyser=null,sampleTimer=null,env=[];   // env: 录音期间的能量包络
+
+function startAnalysis(st){
+  env=[];
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    audioCtx=new AC();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const src=audioCtx.createMediaStreamSource(st);
+    analyser=audioCtx.createAnalyser();analyser.fftSize=1024;
+    src.connect(analyser);  // 不连 destination，避免回声
+    const buf=new Uint8Array(analyser.fftSize);
+    sampleTimer=setInterval(()=>{
+      analyser.getByteTimeDomainData(buf);
+      let s=0;for(let k=0;k<buf.length;k++){const v=(buf[k]-128)/128;s+=v*v;}
+      env.push(Math.sqrt(s/buf.length));
+    },30);
+  }catch(e){/* 分析不可用不影响录音本身 */}
+}
+function cleanupAnalysis(){
+  if(sampleTimer){clearInterval(sampleTimer);sampleTimer=null;}
+  if(audioCtx){try{audioCtx.close();}catch(e){}audioCtx=null;}
+  analyser=null;
+}
+async function startRec(){
+  if(!navigator.mediaDevices||!window.MediaRecorder){showFallback('此浏览器不支持录音，请用 Chrome 打开。');return;}
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[];
+    mediaRec=new MediaRecorder(stream);
+    mediaRec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+    mediaRec.onstop=()=>{
+      lastBlob=new Blob(chunks,{type:mediaRec.mimeType||'audio/webm'});
+      const pb=$('playback');pb.src=URL.createObjectURL(lastBlob);pb.classList.remove('hide');
+      if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+      cleanupAnalysis();
+      $('btnRec').textContent='● 开始录音';$('btnRec').classList.remove('recing');recing=false;
+      const hint=$('localHint');if(hint)hint.textContent='已录好，点「评分」即可（不用联网）';
+    };
+    mediaRec.start();recing=true;
+    startAnalysis(stream);
+    $('btnRec').textContent='■ 停止录音';$('btnRec').classList.add('recing');
+    $('fallback').classList.remove('show');
+  }catch(err){showFallback('无法使用麦克风：'+err.message+'。可检查权限。');}
+}
+function stopRec(){if(mediaRec&&recing){try{mediaRec.stop();}catch(e){}}}
+$('btnRec').onclick=()=>recing?stopRec():startRec();
+function showFallback(msg){const f=$('fallback');f.textContent=msg;f.classList.add('show');}
+function normalize(s){return(s||'').toLowerCase().replace(/[^a-z0-9'\s]/g,'').replace(/\s+/g,' ').trim();}
+
+/* ---- 本地评分：从能量包络估算发音段数 + 时长，与目标句节奏比对 ---- */
+function localScore(frames){
+  if(!frames||frames.length<6)return null;
+  const max=Math.max.apply(null,frames);
+  if(max<0.012)return {score:0,segs:0,dur:0,reason:'几乎没检测到声音，请靠近麦克风重录'};
+  const th=max*0.16;
+  let segs=0,inSeg=false,run=0;
+  const runs=[];
+  for(let i=0;i<frames.length;i++){
+    if(frames[i]>th){if(!inSeg){inSeg=true;run=1;}else run++;}
+    else if(inSeg){runs.push(run);inSeg=false;}
+  }
+  if(inSeg)runs.push(run);
+  const voiced=runs.filter(r=>r>=2).length;       // 滤掉极短的抖动
+  const dur=frames.length*0.03;
+  const target=normalize(cur.en).split(' ').filter(Boolean).length||1;
+  const ratio=voiced/target;                       // 发音段数 vs 目标词数
+  const complete=Math.max(0,1-Math.abs(ratio-1)*0.75)*100;
+  const expect=target*0.34+0.5;                    // 目标句预期时长(粗估)
+  const dr=dur/expect;
+  const rhythm=Math.max(0,1-Math.abs(Math.log(Math.max(dr,0.1)))*0.85)*100;
+  const score=Math.max(0,Math.min(100,Math.round(complete*0.7+rhythm*0.3)));
+  return {score,segs:voiced,dur:+dur.toFixed(1),target};
+}
+function showLocal(local){
+  const num=$('scoreNum');num.textContent=local.score+'%';
+  num.className='score-num'+(local.score<60?' low':local.score<85?' mid':'');
+  $('scoreBar').style.width=local.score+'%';
+  const words=normalize(cur.en).split(' ').filter(Boolean);
+  $('wordcmp').innerHTML=words.map(w=>`<span class="hit">${w}</span>`).join(' ');
+  $('saidText').textContent=`本地节奏评分 · 发音段 ${local.segs}/${local.target} · 用时 ${local.dur}s（参考分，非音素准确度）`;
+  $('result').classList.add('show');
+}
+
+/* ---- 云端词命中率评分（可用时增强，不是音素级评测） ---- */
+function lcsMatches(a,b){
+  const n=a.length,m=b.length;
+  const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)
+    dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+  const hit=new Set();let i=n,j=m;
+  while(i>0&&j>0){
+    if(a[i-1]===b[j-1]){hit.add(i-1);i--;j--;}
+    else if(dp[i-1][j]>=dp[i][j-1])i--;else j--;
+  }
+  return hit;
+}
+function compareCloud(said){
+  const target=normalize(cur.en).split(' ').filter(Boolean);
+  const got=normalize(said).split(' ').filter(Boolean);
+  const hit=lcsMatches(target,got);
+  const pct=target.length?Math.round(hit.size/target.length*100):0;
+  const num=$('scoreNum');num.textContent=pct+'%';
+  num.className='score-num'+(pct<60?' low':pct<85?' mid':'');
+  $('scoreBar').style.width=pct+'%';
+  $('wordcmp').innerHTML=target.map((w,i)=>`<span class="${hit.has(i)?'hit':'miss'}">${w}</span>`).join(' ');
+  $('saidText').innerHTML=`云端识别：<b>${said}</b> · 词命中率${pct}%（非音素级）`;
+  $('result').classList.add('show');
+}
+$('btnRecognize').onclick=()=>{
+  if(!cur)return;
+  if(!lastBlob&&(!env||env.length<6)){showFallback('请先点「开始录音」说一遍，再点评分。');return;}
+  const local=localScore(env);
+  const btn=$('btnRecognize');btn.textContent='⏳ 分析中…';
+  if(local)showLocal(local);                 // 先给本地分，手机也立刻有结果
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    btn.textContent='✓ 评分';
+    if(local&&!local.reason)showFallback('本机不支持云端识别，已用本地音频分析给出节奏参考分。想练发音，请对比「常速」示范和你的录音回放。');
+    return;
+  }
+  // 有识别接口就尝试云端增强（6 秒超时），成功则用更准的词命中率覆盖
+  const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=1;
+  let done=false;
+  const finish=()=>{if(done)return;done=true;clearTimeout(timer);btn.textContent='✓ 评分';try{r.stop();}catch(e){}};
+  const timer=setTimeout(finish,6000);
+  r.onresult=e=>{if(done)return;compareCloud(e.results[0][0].transcript);finish();};
+  r.onerror=e=>{finish();};                    // 云端失败不覆盖本地分
+  r.onend=()=>{finish();};
+  try{r.start();}catch(e){finish();}
+};
+
+/* ================= 听力测验 ================= */
+let quizState=null;
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function startQuiz(){
+  quizState={qs:shuffle(PHRASES).slice(0,10),i:0,score:0,answered:false};
+  synth&&synth.cancel();renderQuiz();
+}
+function renderQuiz(){
+  const s=quizState;
+  if(s.i>=s.qs.length){
+    if(best===null||s.score>best){best=s.score;store.set('best',best);}
+    updateStats();
+    $('quizBox').innerHTML=`<div class="quiz-end"><h2>🎉 ${s.score} / 10</h2>
+      <p>${s.score>=9?'听力相当扎实！':s.score>=6?'不错，继续练连读！':'多听几遍慢速，重点看连读拆解。'}</p>
+      <button class="q-next show" id="qAgain">再来一组</button></div>`;
+    $('qAgain').onclick=startQuiz;
+    return;
+  }
+  const q=s.qs[s.i];
+  const wrongs=shuffle(PHRASES.filter(p=>p.id!==q.id)).slice(0,3).map(p=>p.zh);
+  const opts=shuffle([q.zh,...wrongs]);
+  $('quizBox').innerHTML=`
+    <div class="quiz-head"><span>第 ${s.i+1} / ${s.qs.length} 题</span><span>得分 ${s.score}</span></div>
+    <button class="q-play" id="qPlay">🔊 播放这一句</button>
+    <div class="q-toggle"><label><input type="checkbox" id="qShowText"> 显示英文原文（新手辅助）</label></div>
+    <div class="q-reveal" id="qReveal"></div>
+    <div class="opts">${opts.map((o,i)=>`<button class="opt" data-o="${o.replace(/"/g,'&quot;')}">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+    <div class="q-fb" id="qFb"></div>
+    <button class="q-next" id="qNext">下一题 →</button>`;
+  $('qPlay').onclick=e=>speak(q.en,.9,e.currentTarget);
+  $('qShowText').onchange=e=>{const r=$('qReveal');r.textContent=e.target.checked?q.en:'';r.classList.toggle('show',e.target.checked);};
+  $('quizBox').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(s.answered)return;s.answered=true;
+    const ok=b.dataset.o===q.zh;
+    if(ok)s.score++;
+    $('quizBox').querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.o===q.zh)o.classList.add('right');});
+    if(!ok)b.classList.add('wrong');
+    const fb=$('qFb');fb.textContent=ok?'✓ 答对了':'✗ 正确答案：'+q.zh;
+    fb.className='q-fb '+(ok?'good':'bad');
+    const r=$('qReveal');r.textContent=q.en;r.classList.add('show');
+    $('qNext').classList.add('show');
+  });
+  $('qNext').onclick=()=>speak(q.en,1,null,()=>{s.i++;s.answered=false;renderQuiz();});
+  setTimeout(()=>speak(q.en,.9,$('qPlay')),350);
+}
+
+/* ================= 我的 ================= */
+function renderMe(){
+  updateStats();
+  $('favList').innerHTML=favs.length?PHRASES.filter(p=>favs.includes(p.id)).map(p=>`
+    <div class="ph" data-id="${p.id}">
+      <span class="dot m${mastery[p.id]||0}"></span>
+      <div class="ph-main"><div class="ph-en">${p.en}</div><div class="ph-zh">${p.zh}</div></div>
+      <span class="arrow">›</span>
+    </div>`).join(''):'<div class="empty">还没收藏，去句库点 ☆ 收藏喜欢的句子</div>';
+  $('favList').querySelectorAll('.ph').forEach(el=>el.onclick=()=>{selectPhrase(+el.dataset.id);navigate('detail');});
+}
+
+/* ================= 启动 ================= */
+history.replaceState({page:'library'},'',location.pathname+location.search);
+renderCats();renderList();updateStats();selectPhrase(PHRASES[0].id);showPage('library');
+if(history.state&&PAGES.includes(history.state.page))showPage(history.state.page);
+
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
