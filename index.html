@@ -47,11 +47,12 @@ button{cursor:pointer}
 .listhead{position:sticky;top:0;z-index:15;background:var(--bg);padding:12px 14px 8px}
 .search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:11px;outline:none;font-size:14px;background:#fff}
 .search:focus{border-color:var(--brand)}
-.cats{display:flex;gap:7px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.catbar{display:flex;align-items:center;gap:7px;padding:10px 0 2px}
+.cats{flex:1;min-width:0;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
 .cat{white-space:nowrap;padding:6px 13px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:12.5px;flex-shrink:0}
 .cat.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
-.cat.more{background:#f1f3ff;border-color:#c7cbf5;color:var(--brand);font-weight:600}
+.cat.more{flex-shrink:0;background:#f1f3ff;border-color:#c7cbf5;color:var(--brand);font-weight:600;box-shadow:-8px 0 10px 6px var(--bg)}
 .catpanel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(40,50,110,.08)}
 .cp{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;font-size:13px;text-align:left;line-height:1.3}
 .cp b{font-weight:600}
@@ -119,7 +120,7 @@ mark{background:#fff3a3;color:inherit;border-radius:3px;padding:0 1px}
 
 /* 例句列表：整行可点进例句页 */
 .exlist{display:flex;flex-direction:column;gap:9px}
-.ex{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:12px;transition:.15s}
+.ex{display:flex;align-items:flex-start;gap:10px;background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:12px;transition:.15s}
 .ex:active{background:#eef2ff}
 .ex-main{flex:1;min-width:0}
 .ex-en{font-size:14.5px;font-weight:600}
@@ -200,6 +201,52 @@ audio{height:36px;width:100%;margin-top:10px}
 .qs-ghost{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:14px;padding:14px 12px;font-size:14px;font-weight:600;flex:1}
 .quiz-head .scope-tag{color:var(--brand);font-weight:650}
 
+/* ---------- 造句页（输出侧：逼检索，不给中文整句） ---------- */
+.drill{padding:16px 14px}
+.dp-label{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.5px}
+.dp-key{font-family:Consolas,"Segoe UI",monospace;font-size:26px;font-weight:750;color:var(--brand);margin-top:10px;line-height:1.3}
+.dp-zh{font-size:15px;color:var(--sub);margin-top:6px}
+.dp-scene{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.dtimer{height:8px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin:16px 0 6px}
+.dtimer i{display:block;height:100%;background:linear-gradient(90deg,#4f46e5,#0ea5e9);transition:width .1s linear}
+.dtimer.low i{background:var(--bad)}
+.dnum{font-size:12px;color:var(--sub);text-align:right;font-variant-numeric:tabular-nums}
+.dhint{font-size:12px;color:var(--sub);margin-top:10px;line-height:1.6}
+.dans{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.da-label{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.5px}
+.da-en{font-size:21px;font-weight:750;margin-top:8px;line-height:1.35}
+.da-zh{font-size:14px;color:var(--sub);margin-top:4px}
+.da-ex{background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-top:10px;font-size:13.5px}
+.da-ex div+div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.da-metrics{font-size:12px;color:var(--sub);margin-top:12px;line-height:1.7}
+.da-self{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.da-self button{flex:1;min-width:120px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:13.5px;font-weight:600;color:var(--sub)}
+.da-self button.on-ok{border-color:var(--ok);background:var(--okbg);color:#15803d}
+.da-self button.on-bad{border-color:var(--bad);background:var(--badbg);color:#b91c1c}
+.dnote{width:100%;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;outline:none;background:#fff}
+.dnote:focus{border-color:var(--brand)}
+.drow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+/* ---------- 通用小播放按钮 + 例句音标拆解 ---------- */
+.mini-play{border:none;background:#eef2ff;color:var(--brand);border-radius:8px;width:30px;height:30px;font-size:13px;flex-shrink:0;display:inline-grid;place-items:center;padding:0;vertical-align:middle}
+.mini-play:hover{background:#dfe4ff}
+.mini-play.speaking{outline:2px solid rgba(79,70,229,.35)}
+.d-en-row{display:flex;align-items:flex-start;gap:10px}
+.d-en-row .d-en{flex:1}
+.dp-key-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.keybox .mini-play{width:26px;height:26px;font-size:12px}
+.epunct{font-size:13px;color:var(--sub);margin-right:2px}
+.ex-ipa{margin-top:8px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12px;color:var(--sub)}
+.ex-ipa .chain{padding:8px;gap:4px}
+.ex-ipa .wchip{min-width:44px;padding:5px 6px}
+.ex-ipa .w-t{font-size:13px}
+.ex-ipa .w-p{font-size:10px}
+.ex-ipa .join{width:20px;height:20px;font-size:15px}
+.ex-ipa .links{font-size:11.5px;padding:6px 9px;margin-top:7px}
+.ex-ipa .ipa-line{margin-top:7px;font-family:Consolas,monospace;color:#3730a3;line-height:1.5}
+.ex-ipa .auto-tag{font-size:10.5px;color:#94a3b8;margin-left:6px}
+.da-ex .ex-play{flex-shrink:0}
+
 /* ---------- 我的页 ---------- */
 .me{padding:16px 14px}
 .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
@@ -225,12 +272,12 @@ audio{height:36px;width:100%;margin-top:10px}
   #page-library .hero .brand{font-size:18px}
   #page-library .hero .mini{gap:8px}
   #page-library .hero .mini span{font-size:11px;padding:2px 8px}
-  #page-detail,#page-example,#page-quiz,#page-me{position:fixed;left:360px;right:0;top:0;bottom:0;overflow-y:auto;padding-bottom:40px}
+  #page-detail,#page-example,#page-quiz,#page-drill,#page-me{position:fixed;left:360px;right:0;top:0;bottom:0;overflow-y:auto;padding-bottom:40px}
   /* 桌面端详情/例句页的顶栏去掉返回按钮（用左侧列表直接点），保留标题与收藏 */
   #page-detail .topbar .back,#page-example .topbar .back{visibility:hidden}
   #page-detail .topbar .ttl,#page-example .topbar .ttl{font-size:14px}
   /* 右侧内容限宽居中，长屏不散 */
-  #page-detail>.detail,#page-example>.detail,#page-quiz>.quiz,#page-me>.me{max-width:780px;margin:0 auto;padding:20px 26px}
+  #page-detail>.detail,#page-example>.detail,#page-quiz>.quiz,#page-drill>.drill,#page-me>.me{max-width:780px;margin:0 auto;padding:20px 26px}
   #page-detail>.detail .dcard{padding:20px}
   /* 底部 tab 固定在左栏底部，不横跨大屏 */
   .tabbar{left:0;right:auto;top:auto;bottom:0;width:360px;max-width:none;transform:none;border-radius:0;border-top:1px solid var(--line);border-right:1px solid var(--line);padding-bottom:0}
@@ -273,7 +320,10 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
   </div>
   <div class="listhead">
     <input class="search" id="search" placeholder="🔍 搜英文 / 中文 / 词块 / 例句 / 场景…（空格分隔多词）">
-    <div class="cats" id="cats"></div>
+    <div class="catbar">
+      <div class="cats" id="cats"></div>
+      <button class="cat more" id="catMore" type="button">更多 ▾</button>
+    </div>
     <div class="catpanel hide" id="catPanel"></div>
     <div class="searchinfo" id="searchInfo"></div>
   </div>
@@ -290,7 +340,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
   </div>
   <div class="detail">
     <div class="dcard">
-      <div class="d-en" id="dEn"></div>
+      <div class="d-en-row"><div class="d-en" id="dEn"></div><button class="mini-play" type="button" id="dEnPlay" title="播放整句">🔊</button></div>
       <div class="d-zh" id="dZh"></div>
       <div class="keybox hide" id="dKey"></div>
       <div class="dcats" id="dCats"></div>
@@ -309,13 +359,13 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       </div>
     </div>
 
-    <div class="dcard detail-only expert-only">
+    <div class="dcard detail-only">
       <div class="sec-title">连读拆解</div>
       <div class="chain" id="chain"></div>
       <div class="links" id="links"></div>
       <div class="soundbox">
         <div><b>音标</b> <span id="dIpa"></span></div>
-        <div><b>听感谐音</b> <span id="dSound"></span></div>
+        <div><b id="dSoundLabel">听感谐音</b> <span id="dSound"></span></div>
       </div>
     </div>
 
@@ -359,7 +409,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
   </div>
   <div class="detail">
     <div class="exbig">
-      <div class="en" id="exBigEn"></div>
+      <div class="d-en-row" style="justify-content:center"><div class="en" id="exBigEn"></div><button class="mini-play" type="button" id="exBigPlay" title="播放例句">🔊</button></div>
       <div class="zh" id="exBigZh"></div>
       <div class="playrow">
         <button class="play slow" id="exSlow">🐢 慢速</button>
@@ -367,6 +417,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       </div>
     </div>
     <div class="srcbox">出自短句：<a id="exSource"></a></div>
+    <div class="dcard" id="exIpaBox"></div>
     <footer>这一句是把上面那句短句放进真实场景的样子，点播放再听一遍。</footer>
   </div>
 </section>
@@ -378,6 +429,15 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
     <div class="tagline">听声音猜意思 · 按场景出题 · 可反复刷</div>
   </div>
   <div class="quiz"><div class="qcard" id="quizBox"></div></div>
+</section>
+
+<!-- ======== 页4b：限时造句（输出侧） ======== -->
+<section class="page" id="page-drill">
+  <div class="hero">
+    <div class="brand"><span class="ic">🗣️</span>限时造句</div>
+    <div class="tagline">只给词块、不给中文句子 · 逼自己从记忆里直接取英文</div>
+  </div>
+  <div class="drill"><div class="dcard" id="drillBox"></div></div>
 </section>
 
 <!-- ======== 页5：我的 ======== -->
@@ -394,6 +454,10 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       <div class="statcard"><b id="meBest">-</b><span>听力最佳</span></div>
     </div>
     <div class="mesec" style="margin-bottom:14px">
+      <div class="sec-title">造句 · 卡壳本</div>
+      <div id="meDrill"></div>
+    </div>
+    <div class="mesec" style="margin-bottom:14px">
       <div class="sec-title">分类编码表 · 编号查表</div>
       <div id="meCatTable"></div>
     </div>
@@ -408,6 +472,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
 <!-- ======== 底部 Tab ======== -->
 <nav class="tabbar">
   <button data-page="library" class="active"><span class="ti">📚</span>句库</button>
+  <button data-page="drill"><span class="ti">🗣️</span>造句</button>
   <button data-page="quiz"><span class="ti">🎯</span>测验</button>
   <button data-page="me"><span class="ti">👤</span>我的</button>
 </nav>
@@ -419,8 +484,9 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
   </div>
 </div>
 
-<script src="data.js?v=6"></script>
-<script src="extra.js?v=6"></script>
+<script src="data.js?v=8"></script>
+<script src="extra.js?v=8"></script>
+<script src="ipa.js?v=8"></script>
 <script>
 /* ================= 合并精讲句库 + 扩展句库 ================= */
 /* 分类用编号编码：window.CATEGORIES = [{code,name,desc}] 是编码表；每句的 cats 是编号数组（可多个，第 1 个为主分类）。
@@ -449,8 +515,9 @@ let favs    = store.get('favs',[]);
 let best    = store.get('best',null);
 if(best!==null&&best<=10)best=best*10;   // 旧版存的是「对几题」，统一迁移成百分制
 let cur     = null;          // 当前短句
+let curWords= [];            // 当前连读拆解词链（统一格式 [{t,p,tag,join,note}]）
 let curEx   = null;          // 当前例句 {phrase,idx}
-let filterCat = 'all', keyword = '';
+let filterCats = new Set(), keyword = '';   // 多选分类编号；空集 = 全部
 let currentPage = 'library';
 
 /* 打卡 */
@@ -472,7 +539,7 @@ function updateStats(){
 }
 
 /* ================= 导航（支持安卓返回键） ================= */
-const PAGES=['library','detail','example','quiz','me'];
+const PAGES=['library','detail','example','quiz','drill','me'];
 const isWide=()=>window.matchMedia('(min-width:900px)').matches;
 function showPage(page){
   currentPage=page;
@@ -485,7 +552,9 @@ function showPage(page){
   if(!wide)window.scrollTo(0,0);
   synth && synth.cancel();
   if(page!=='detail') stopRec();
+  if(page!=='drill') drillAbort();
   if(page==='quiz' && !quizState) renderQuizSetup();
+  if(page==='drill' && !drillState) renderDrillSetup();
   if(page==='me') renderMe();
 }
 function navigate(page){ history.pushState({page},'', '#'+page); showPage(page); }
@@ -531,10 +600,46 @@ function speak(text,rate,btn,onend){
   u.onend=u.onerror=()=>{clearInterval(guard);done();};
 }
 
+/* ================= 通用播放按钮 + 例句音标拆解 ================= */
+function miniPlay(text,title){
+  return `<button class="mini-play" type="button" data-play="${esc(text||'').replace(/"/g,'&quot;')}" title="${title||'播放'}">🔊</button>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.mini-play');
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  const t=b.getAttribute('data-play');
+  if(t)speak(t,.95,b);
+});
+function renderChainHTML(words){
+  return (words||[]).map((w,i)=>{
+    const j=i>0?words[i-1][3]:'';
+    const jh=j?`<span class="join ${j}">${JOIN_SYM[j]||'⌒'}</span>`:'';
+    const p=w[4]?`<span class="epunct">${esc(w[4])}</span>`:'';
+    return jh+`<div class="wchip ${w[2]||'strong'}"><div class="w-t">${esc(w[0])}</div><div class="w-p">/${esc(w[1])}/</div></div>`+p;
+  }).join('');
+}
+function ipaBlockHTML(it,title){
+  if(!it||!it.words||!it.words.length)return '';
+  return `<div class="ex-ipa">
+    ${title?`<div class="da-label" style="margin-bottom:8px">${title}</div>`:''}
+    <div class="chain">${renderChainHTML(it.words)}</div>
+    ${it.links?`<div class="links">${esc(it.links)}</div>`:''}
+    <div class="ipa-line">音标 ${esc(it.ipa)}<span class="auto-tag">· 自动音标，仅供参考</span></div>
+  </div>`;
+}
+function exampleIpaHTML(pid,idx,title){
+  const arr=(window.EXAMPLE_IPA||{})[String(pid)];
+  return ipaBlockHTML(arr&&arr[idx],title);
+}
+
 /* ================= 句库列表 ================= */
 let catOpen=false;
-const QUICK_CATS=['all','01','02','03','05','06'];
-const catLabelOf=code=>code==='all'?'全部':catLabel(code);
+const QUICK_CATS=['01','02','03','05','06'];
+const catLabelOf=codes=>{
+  const arr=[...codes].filter(c=>c!=='all');
+  return arr.length?arr.map(catLabel).join(' / '):'全部';
+};
 function catCount(code){return code==='all'?PHRASES.length:PHRASES.filter(p=>(p.cats||[]).includes(code)).length;}
 function catTableHTML(){
   const rows=CAT_TABLE.map(c=>`<tr><td><span class="cd">${c.code}</span></td><td><b>${esc(c.name)}</b></td><td>${esc(c.desc)}</td><td class="num">${catCount(c.code)}</td></tr>`).join('');
@@ -547,28 +652,33 @@ function showCatTable(){
 }
 $('catModalClose').onclick=()=>$('catModal').classList.add('hide');
 $('catModal').onclick=e=>{if(e.target===$('catModal'))$('catModal').classList.add('hide');};
+function toggleCat(c){
+  if(c==='all')filterCats.clear();
+  else if(filterCats.has(c))filterCats.delete(c);
+  else filterCats.add(c);
+  renderCats();renderList();
+}
 function renderCats(){
   const shown=QUICK_CATS.slice();
-  if(filterCat!=='all'&&!shown.includes(filterCat))shown[shown.length-1]=filterCat;
+  filterCats.forEach(c=>{if(!shown.includes(c))shown.push(c);});
   $('cats').innerHTML=shown.map(c=>
-    `<button class="cat ${c===filterCat?'active':''}" data-c="${c}">${c==='all'?'全部':catName(c)}</button>`).join('')
-    +`<button class="cat more" id="catMore">更多 ${catOpen?'▴':'▾'}</button>`;
-  $('cats').querySelectorAll('.cat[data-c]').forEach(b=>b.onclick=()=>{
-    filterCat=b.dataset.c;catOpen=false;renderCats();renderList();});
-  $('catMore').onclick=()=>{catOpen=!catOpen;renderCats();};
+    `<button class="cat ${filterCats.has(c)?'active':''}" data-c="${c}" title="${filterCats.has(c)?'再点一次取消选中':'点选分类，可多选'}">${catName(c)}</button>`).join('');
+  $('cats').querySelectorAll('.cat[data-c]').forEach(b=>b.onclick=()=>toggleCat(b.dataset.c));
+  $('catMore').textContent='更多 '+(catOpen?'▴':'▾')+(filterCats.size?' ('+filterCats.size+')':'');
+  $('catMore').classList.toggle('active',catOpen);
   const panel=$('catPanel');
   panel.classList.toggle('hide',!catOpen);
   if(catOpen){
-    panel.innerHTML=`<button class="cp ${filterCat==='all'?'active':''}" data-c="all"><b>全部</b><span class="n">${PHRASES.length} 句</span></button>`
+    panel.innerHTML=`<button class="cp ${!filterCats.size?'active':''}" data-c="all"><b>全部</b><span class="n">${PHRASES.length} 句 · 清空已选</span></button>`
       +CAT_TABLE.map(c=>
-      `<button class="cp ${filterCat===c.code?'active':''}" data-c="${c.code}"><b><span class="cd">${c.code}</span>${esc(c.name)}</b><span class="n">${catCount(c.code)} 句</span></button>`).join('')
-      +`<div class="cpnote">按编号查表：编号 → 分类名 → 说明 → 句数。一句话可关联多个编号，按分类筛时包含该编号即命中。</div>
+      `<button class="cp ${filterCats.has(c.code)?'active':''}" data-c="${c.code}"><b><span class="cd">${c.code}</span>${esc(c.name)}</b><span class="n">${catCount(c.code)} 句</span></button>`).join('')
+      +`<div class="cpnote">点一次选中，再点一次取消；可多选，命中任一已选分类即显示。点「全部」清空选择。</div>
         <button class="cp cp-table" id="catTableBtn"><b>📋 分类编码表</b><span class="n">点开查全部编号</span></button>`;
-    panel.querySelectorAll('.cp[data-c]').forEach(b=>b.onclick=()=>{
-      filterCat=b.dataset.c;catOpen=false;renderCats();renderList();});
-    $('catTableBtn').onclick=()=>{catOpen=false;renderCats();showCatTable();};
+    panel.querySelectorAll('.cp[data-c]').forEach(b=>b.onclick=()=>toggleCat(b.dataset.c));
+    $('catTableBtn').onclick=()=>showCatTable();
   }
 }
+$('catMore').onclick=()=>{catOpen=!catOpen;renderCats();};
 const ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'};
 function esc(s){return (s||'').replace(/[&<>"]/g,m=>ESC[m]);}
 function kwList(){return keyword.toLowerCase().split(/\s+/).filter(Boolean);}
@@ -578,7 +688,7 @@ function hay(p){
     ...(p.examples||[]).reduce((a,e)=>a.concat([e.en,e.zh]),[])].filter(Boolean).join(' ').toLowerCase();
 }
 function match(p,orMode){
-  if(filterCat!=='all'&&!(p.cats||[]).includes(filterCat))return false;
+  if(filterCats.size&&![...filterCats].some(c=>(p.cats||[]).includes(c)))return false;
   const ks=kwList();if(!ks.length)return true;
   const h=hay(p);
   return orMode?ks.some(k=>h.includes(k)):ks.every(k=>h.includes(k));
@@ -598,11 +708,12 @@ function renderList(){
     <div class="ph" data-id="${p.id}">
       <span class="dot m${mastery[p.id]||0}"></span>
       <div class="ph-main"><div class="ph-en">${hl(p.en)}</div><div class="ph-zh">${hl(p.zh)}</div></div>
+      ${miniPlay(p.en,'播放整句')}
       ${favs.includes(p.id)?'<span class="fav">★</span>':''}<span class="arrow">›</span>
     </div>`).join(''):'<div class="empty">没找到，换个关键词或切到「全部」分类试试</div>';
   $('phrases').querySelectorAll('.ph').forEach(el=>el.onclick=()=>{selectPhrase(+el.dataset.id);navigate('detail');});
-  $('searchInfo').textContent=(keyword||filterCat!=='all')
-    ? `找到 ${list.length} 句${keyword?' · 关键词「'+keyword+'」':''}${filterCat!=='all'?' · 分类「'+catLabelOf(filterCat)+'」':''}${orMode?' · 无同时匹配，已按任一关键词显示':''}`
+  $('searchInfo').textContent=(keyword||filterCats.size)
+    ? `找到 ${list.length} 句${keyword?' · 关键词「'+keyword+'」':''}${filterCats.size?' · 分类「'+catLabelOf(filterCats)+'」':''}${orMode?' · 无同时匹配，已按任一关键词显示':''}`
     : `共 ${PHRASES.length} 句 · 点「更多」按编号/场景浏览`;
 }
 $('search').oninput=e=>{keyword=e.target.value.trim();renderList();};
@@ -612,28 +723,43 @@ const JOIN_SYM={link:'⌒',assim:'≈',stop:'×',elision:'↝'};
 function selectPhrase(id){
   cur=PHRASES.find(p=>p.id===id);
   synth&&synth.cancel();stopRec();
-  /* 扩展句只隐藏「连读拆解」（无逐词数据）；例句、跟读评分、用法提示照常显示 */
-  document.querySelectorAll('.expert-only').forEach(el=>el.classList.toggle('hide',!!cur.simple));
-  $('btnWord').classList.toggle('hide',!!cur.simple);
-  $('chainHint').classList.toggle('hide',!!cur.simple);
+  /* 精讲 30 条用原手写拆解；扩展 990 条用 MAIN_IPA 自动拆解，统一渲染同一张「连读拆解」卡 */
+  const auto=cur.simple?(window.MAIN_IPA||{})[String(cur.id)]:null;
+  if(cur.simple&&auto&&auto.words&&auto.words.length){
+    const DESC={link:'连读',assim:'同化',stop:'失爆',elision:'省音'};
+    curWords=auto.words.map((w,i)=>({
+      t:w[0],p:'/'+w[1]+'/',tag:w[2]||'strong',join:w[3]||'',
+      note:w[3]&&auto.words[i+1]?DESC[w[3]]+'：'+w[0]+' → '+auto.words[i+1][0]:''
+    }));
+  }else curWords=cur.words||[];
   $('exTitle').textContent=cur.simple?'语境例句 · 重点词块不变，只换场景':'造句 · 点整行进例句页';
   const dKey=$('dKey');
-  if(cur.key){dKey.innerHTML='重点词块 <b>'+esc(cur.key)+'</b><span>'+esc(cur.keyZh)+'</span>';dKey.classList.remove('hide');}
+  if(cur.key){dKey.innerHTML='重点词块 <b>'+esc(cur.key)+'</b><span>'+esc(cur.keyZh)+'</span>'+miniPlay(cur.key,'播放词块');dKey.classList.remove('hide');}
   else{dKey.classList.add('hide');}
   document.querySelector('#page-detail .topbar .ttl').textContent=cur.simple?('常用句 · '+catName((cur.cats||[])[0])):'句子详情';
   $('dCats').innerHTML=(cur.cats||[]).map(c=>
     `<span class="dcat" title="${esc((CAT_BY_CODE[c]||{}).desc||'')}"><i>${c}</i>${esc(catName(c))}</span>`).join('');
   $('dEn').textContent=cur.en;$('dZh').textContent=cur.zh;
-  $('dIpa').textContent=cur.ipa;$('dSound').textContent=cur.sound;
-  $('links').textContent=cur.links;$('dTip').textContent=cur.tip;
+  $('dEnPlay').setAttribute('data-play',cur.en);
+  const isAuto=cur.simple&&auto;
+  $('dIpa').textContent=isAuto?auto.ipa:cur.ipa;
+  $('dSoundLabel').textContent=isAuto?'音标说明':'听感谐音';
+  $('dSound').textContent=isAuto?'自动音标 + 保守规则生成，仅供参考':cur.sound;
+  $('links').textContent=isAuto?auto.links:cur.links;
+  $('dTip').textContent=cur.tip;
   $('tipLabel').textContent=cur.simple?'用法提示：':'记忆提示：';
-  $('chain').innerHTML=cur.words.map(w=>{
-    const j=w.join?`<span class="join ${w.join}">${JOIN_SYM[w.join]||'⌒'}</span>`:'';
-    return j+`<div class="wchip ${w.tag}"><div class="w-t">${w.t}</div><div class="w-p">${w.p}</div></div>`;
+  $('chain').innerHTML=curWords.map((w,i)=>{
+    const note=w.note||(w.join&&curWords[i+1]?('连读：'+w.t+' → '+curWords[i+1].t):'');
+    const j=w.join?`<span class="join ${w.join}" title="${esc(note)}">${JOIN_SYM[w.join]||'⌒'}</span>`:'';
+    return j+`<div class="wchip ${w.tag}" title="${esc(w.note||'')}"><div class="w-t">${esc(w.t)}</div><div class="w-p">${esc(w.p)}</div></div>`;
   }).join('');
   $('exlist').innerHTML=cur.examples.map((e,i)=>`
     <div class="ex" data-i="${i}">
-      <div class="ex-main"><div class="ex-en">${e.en}</div><div class="ex-zh">${e.zh}</div></div>
+      <div class="ex-main">
+        <div class="ex-en">${e.en}</div>
+        <div class="ex-zh">${e.zh}</div>
+        ${exampleIpaHTML(cur.id,i)}
+      </div>
       <button class="ex-play" data-en="${e.en.replace(/"/g,'&quot;')}">🔊</button>
     </div>`).join('');
   $('exlist').querySelectorAll('.ex').forEach(el=>el.onclick=ev=>{
@@ -669,15 +795,15 @@ $('btnLevel').onclick=()=>{
 $('btnSlow').onclick=e=>cur&&speak(cur.en,.7,e.currentTarget);
 $('btnNorm').onclick=e=>cur&&speak(cur.en,1,e.currentTarget);
 $('btnWord').onclick=e=>{
-  if(!cur)return;
+  if(!cur||!curWords.length)return;
   const btn=e.currentTarget,chips=$('chain').querySelectorAll('.wchip');
   btn.classList.add('speaking');chips.forEach(c=>c.classList.remove('playing'));
   let i=0;
   const next=()=>{
-    if(i>=cur.words.length){btn.classList.remove('speaking');chips.forEach(c=>c.classList.remove('playing'));return;}
+    if(i>=curWords.length){btn.classList.remove('speaking');chips.forEach(c=>c.classList.remove('playing'));return;}
     chips.forEach(c=>c.classList.remove('playing'));
     if(chips[i])chips[i].classList.add('playing');
-    speak(cur.words[i].t.replace(/[^a-zA-Z']/g,''),.8,null,()=>{i++;setTimeout(next,220);});
+    speak(curWords[i].t.replace(/[^a-zA-Z']/g,''),.8,null,()=>{i++;setTimeout(next,220);});
   };
   synth&&synth.cancel();next();
 };
@@ -688,6 +814,8 @@ function openExample(idx){
   const e=cur.examples[idx];
   $('exBigEn').textContent=e.en;
   $('exBigZh').textContent=e.zh;
+  $('exBigPlay').setAttribute('data-play',e.en);
+  $('exIpaBox').innerHTML=`<div class="sec-title">音标拆解 · 参考</div>`+exampleIpaHTML(cur.id,idx);
   $('exSource').textContent=cur.en;
   $('exSource').onclick=goBack;
   navigate('example');
@@ -939,7 +1067,7 @@ function renderQuiz(){
     <div class="q-fb" id="qFb"></div>
     <button class="q-next" id="qNext">${s.i+1===s.qs.length?'查看结果 →':'下一题 →'}</button>`;
   $('qPlay').onclick=e=>speak(q.en,.9,e.currentTarget);
-  $('qShowText').onchange=e=>{const r=$('qReveal');r.textContent=e.target.checked?q.en:'';r.classList.toggle('show',e.target.checked);};
+  $('qShowText').onchange=e=>{const r=$('qReveal');r.innerHTML=e.target.checked?(esc(q.en)+' '+miniPlay(q.en)):'';r.classList.toggle('show',e.target.checked);};
   $('quizBox').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     if(s.answered)return;s.answered=true;
     const ok=b.dataset.o===q.zh;
@@ -948,22 +1076,342 @@ function renderQuiz(){
     if(!ok)b.classList.add('wrong');
     const fb=$('qFb');fb.textContent=ok?'✓ 答对了':'✗ 正确答案：'+q.zh;
     fb.className='q-fb '+(ok?'good':'bad');
-    const r=$('qReveal');r.textContent=q.en;r.classList.add('show');
+    const r=$('qReveal');r.innerHTML=esc(q.en)+' '+miniPlay(q.en);r.classList.add('show');
     $('qNext').classList.add('show');
   });
   $('qNext').onclick=()=>speak(q.en,1,null,()=>{s.i++;renderQuiz();});
   setTimeout(()=>speak(q.en,.9,$('qPlay')),350);
 }
 
+/* ================= 限时造句（输出侧检索训练） =================
+   设计原则（详见 提议-限时造句模式.md）：
+   1. 只给「重点词块 + 词块意思」，不给完整中文句子 —— 否则句子骨架在中文阶段就锁死，后面只能逐词搬运
+   2. 限时 —— 让「先在心里说成中文再翻译」这条绕行路径来不及跑完
+   3. 允许残缺，禁止沉默 —— 不做完整句判定，答得残缺也比不说好
+   4. 不打分，只计数 —— 现有节奏分不是发音评测模型；只记录开口前沉默时长、是否开口
+   5. 卡壳点沉淀成个人题库 —— 卡住的下次优先出题，说出来就移出 */
+const DRILL_DEFAULT={scope:'all',count:10,limit:15};
+let drillCfg=(function(){
+  const raw=store.get('drillCfg',{})||{};
+  let sc=raw.scope||'all';
+  if(sc!=='all'&&!CAT_BY_CODE[sc])sc='all';
+  return {scope:sc,count:parseInt(raw.count,10)||DRILL_DEFAULT.count,limit:parseInt(raw.limit,10)||DRILL_DEFAULT.limit};
+})();
+let drillState=null;
+let drillStuck=store.get('drillStuck',[]);           // [{id,ts,note}]
+let drillStats=store.get('drillStats',{rounds:0,spoken:0,total:0,silenceSum:0,silenceN:0});
+let dRec=null,dChunks=[],dStream=null,dRecing=false,dAborting=false;
+let dCtx=null,dAnalyser=null,dSample=null,dEnv=[],dTimer=null,dDeadline=0;
+
+function drillPool(scope){
+  const base=PHRASES.filter(p=>p.key);              // 只用带「重点词块」的句子出题
+  return (scope&&scope!=='all')?base.filter(p=>(p.cats||[]).includes(scope)):base;
+}
+function drillCount(code){return drillPool(code).length;}
+function clampDrillCount(n,pool){
+  n=parseInt(n,10);
+  if(!n||n<1)n=DRILL_DEFAULT.count;
+  return Math.max(1,Math.min(n,pool.length));
+}
+function drillFallback(msg){const f=$('dFallback');if(f){f.textContent=msg;f.classList.add('show');}}
+
+/* ---- 录音：与详情页的跟读录音互不干扰，各用各的状态 ---- */
+function drillStartAnalysis(st){
+  dEnv=[];
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    dCtx=new AC();
+    if(dCtx.state==='suspended')dCtx.resume();
+    const src=dCtx.createMediaStreamSource(st);
+    dAnalyser=dCtx.createAnalyser();dAnalyser.fftSize=1024;
+    src.connect(dAnalyser);                          // 不连 destination，避免回声
+    const buf=new Uint8Array(dAnalyser.fftSize);
+    dSample=setInterval(()=>{
+      dAnalyser.getByteTimeDomainData(buf);
+      let s=0;for(let k=0;k<buf.length;k++){const v=(buf[k]-128)/128;s+=v*v;}
+      dEnv.push(Math.sqrt(s/buf.length));
+    },30);
+  }catch(e){/* 分析不可用不影响录音本身 */}
+}
+function drillCleanupAnalysis(){
+  if(dSample){clearInterval(dSample);dSample=null;}
+  if(dCtx){try{dCtx.close();}catch(e){}dCtx=null;}
+  dAnalyser=null;
+}
+async function drillStartRec(){
+  if(!navigator.mediaDevices||!window.MediaRecorder){drillFallback('此浏览器不支持录音，请用 Chrome 打开。');return false;}
+  try{
+    dStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    dChunks=[];dAborting=false;
+    dRec=new MediaRecorder(dStream);
+    dRec.ondataavailable=e=>{if(e.data.size)dChunks.push(e.data);};
+    dRec.onstop=()=>{
+      const blob=new Blob(dChunks,{type:dRec.mimeType||'audio/webm'});
+      if(dStream){dStream.getTracks().forEach(t=>t.stop());dStream=null;}
+      drillCleanupAnalysis();
+      dRecing=false;
+      if(dAborting){dAborting=false;return;}          // 离开页面时中止，不渲染答案
+      const pb=$('dPlayback');if(pb){pb.src=URL.createObjectURL(blob);pb.classList.remove('hide');}
+      drillOnRecorded();
+    };
+    dRec.start();dRecing=true;
+    drillStartAnalysis(dStream);
+    return true;
+  }catch(err){
+    if(dStream){dStream.getTracks().forEach(t=>t.stop());dStream=null;}
+    drillFallback('无法使用麦克风：'+err.message+'。可检查权限。');return false;
+  }
+}
+function drillStopRec(){if(dRec&&dRecing){try{dRec.stop();}catch(e){}}}
+function drillAbort(){
+  dAborting=true;
+  if(dTimer){clearInterval(dTimer);dTimer=null;}
+  if(dRec&&dRecing){try{dRec.stop();}catch(e){}}
+  dRecing=false;
+}
+/* 从能量包络里取「是否开口」和「开口前沉默时长」，不做任何准确度判断 */
+function drillAnalyse(frames){
+  if(!frames||frames.length<6)return {spoken:false,silence:null,dur:0};
+  const max=Math.max.apply(null,frames);
+  const dur=+(frames.length*0.03).toFixed(1);
+  if(max<0.012)return {spoken:false,silence:null,dur};
+  const th=max*0.16;
+  let first=-1;
+  for(let i=0;i<frames.length;i++){if(frames[i]>th){first=i;break;}}
+  if(first<0)return {spoken:false,silence:null,dur};
+  return {spoken:true,silence:+(first*0.03).toFixed(1),dur};
+}
+
+/* ---- 设置页 ---- */
+function renderDrillSetup(){
+  drillAbort();drillState=null;
+  const pool=drillPool(drillCfg.scope),total=pool.length;
+  const count=clampDrillCount(drillCfg.count,pool);
+  $('drillBox').innerHTML=`
+    <div class="qs-label">出题范围（只出带「重点词块」的句子，共 ${drillPool('all').length} 句）</div>
+    <div class="scopechips" id="dScopes">
+      <button class="scope ${drillCfg.scope==='all'?'active':''}" data-scope="all">混合全部 <i>${drillPool('all').length}</i></button>
+      ${CAT_TABLE.map(c=>`<button class="scope ${drillCfg.scope===c.code?'active':''}" data-scope="${c.code}"><b>${c.code}</b> ${esc(c.name)} <i>${drillCount(c.code)}</i></button>`).join('')}
+    </div>
+    <div class="qs-label">题目数量</div>
+    <div class="numrow" id="dNums">
+      ${[5,10,15,20].map(n=>`<button class="num ${count===n?'active':''}" data-n="${n}">${n} 题</button>`).join('')}
+      <input class="numcustom" id="dCount" type="number" min="1" max="${total}" step="1" value="${count}" aria-label="自定义题数">
+      <span style="font-size:12px;color:var(--sub)">自定义（最多 ${total}）</span>
+    </div>
+    <div class="qs-label">每题限时</div>
+    <div class="numrow" id="dLimits">
+      ${[10,15,20,30].map(n=>`<button class="num ${drillCfg.limit===n?'active':''}" data-n="${n}">${n} 秒</button>`).join('')}
+    </div>
+    <div class="qs-meta">当前范围：<b>${scopeLabel(drillCfg.scope)}</b> · 可用 ${total} 句 · 卡壳本 ${drillStuck.length} 条（优先出题）</div>
+    <button class="q-play" id="dStart">开始造句（${count} 题）</button>
+    <div class="qs-note">只给「重点词块 + 词块意思」，<b>不给完整的中文句子</b> —— 目的是逼你从记忆里直接取英文，而不是先想好中文再翻译。限时内说完即可，残缺也算；不评分，只记录开口前沉默时长和是否开口。</div>`;
+  $('dScopes').querySelectorAll('.scope').forEach(b=>b.onclick=()=>{
+    drillCfg.scope=b.dataset.scope;
+    drillCfg.count=clampDrillCount(drillCfg.count,drillPool(drillCfg.scope));
+    store.set('drillCfg',drillCfg);renderDrillSetup();
+  });
+  $('dNums').querySelectorAll('.num').forEach(b=>b.onclick=()=>{
+    drillCfg.count=clampDrillCount(+b.dataset.n,pool);
+    store.set('drillCfg',drillCfg);renderDrillSetup();
+  });
+  $('dLimits').querySelectorAll('.num').forEach(b=>b.onclick=()=>{
+    drillCfg.limit=+b.dataset.n;
+    store.set('drillCfg',drillCfg);renderDrillSetup();
+  });
+  const inp=$('dCount');
+  inp.onchange=()=>{drillCfg.count=clampDrillCount(inp.value,pool);store.set('drillCfg',drillCfg);renderDrillSetup();};
+  inp.onkeydown=e=>{if(e.key==='Enter')inp.blur();};
+  $('dStart').onclick=()=>startDrill();
+}
+function startDrill(){
+  const scope=drillCfg.scope||'all';
+  const pool=drillPool(scope);
+  if(!pool.length){renderDrillSetup();return;}
+  const n=clampDrillCount(drillCfg.count,pool);
+  drillCfg={scope,count:n,limit:drillCfg.limit||DRILL_DEFAULT.limit};
+  store.set('drillCfg',drillCfg);
+  /* 卡壳本优先：卡过的句子排在本组前面，其余随机补足 */
+  const stuckIds=drillStuck.map(s=>s.id);
+  const stuck=shuffle(pool.filter(p=>stuckIds.includes(p.id)));
+  const rest=shuffle(pool.filter(p=>!stuckIds.includes(p.id)));
+  drillState={qs:stuck.concat(rest).slice(0,n),cfg:{scope,label:scopeLabel(scope),limit:drillCfg.limit},i:0,res:[],cur:null,ended:false};
+  synth&&synth.cancel();
+  renderDrillQ();
+}
+
+/* ---- 答题页 ---- */
+function renderDrillQ(){
+  const s=drillState;
+  if(!s){renderDrillSetup();return;}
+  if(s.i>=s.qs.length){renderDrillEnd();return;}
+  const q=s.qs[s.i];
+  s.cur={q,spoken:false,silence:null,dur:0,skipped:false,self:null,done:false};
+  $('drillBox').innerHTML=`
+    <div class="quiz-head"><span>第 ${s.i+1} / ${s.qs.length} 题 · <span class="scope-tag">${s.cfg.label}</span></span><span>限时 ${s.cfg.limit} 秒</span></div>
+    <div class="qbar"><i style="width:${Math.round(s.i/s.qs.length*100)}%"></i></div>
+    <div class="dp-label">用这个词块说一句</div>
+    <div class="dp-key-row"><div class="dp-key">${esc(q.key)}</div>${miniPlay(q.key,'播放词块')}</div>
+    <div class="dp-zh">${esc(q.keyZh||'')}</div>
+    <div class="dp-scene">${(q.cats||[]).map(c=>`<span class="dcat"><i>${c}</i>${esc(catName(c))}</span>`).join('')}</div>
+    <div class="dtimer" id="dTimer"><i id="dTimerBar" style="width:100%"></i></div>
+    <div class="dnum" id="dTimerNum">${s.cfg.limit.toFixed(1)}s</div>
+    <button class="rec" id="dRec">● 开始说（${s.cfg.limit} 秒）</button>
+    <button class="btn2" id="dSkip">说不出来，直接看答案</button>
+    <div class="dhint">别在心里先说成中文 —— 直接用这个词块开口，残缺也没关系。计时从点下按钮开始。</div>
+    <div class="fallback" id="dFallback"></div>
+    <audio id="dPlayback" controls class="hide"></audio>
+    <div id="dAns"></div>`;
+  $('dRec').onclick=()=>{
+    if(dRecing){drillStopRec();return;}
+    $('dAns').innerHTML='';                          // 重新说一遍：先把参考句收起来
+    const pb=$('dPlayback');if(pb){pb.classList.add('hide');pb.removeAttribute('src');}
+    drillBegin();
+  };
+  $('dSkip').onclick=()=>{drillAbort();drillShowAnswer({spoken:false,silence:null,dur:0,skipped:true});};
+}
+async function drillBegin(){
+  const ok=await drillStartRec();
+  if(!ok)return;
+  const btn=$('dRec');if(btn){btn.textContent='■ 说完就停';btn.classList.add('recing');}
+  dDeadline=Date.now()+drillState.cfg.limit*1000;
+  if(dTimer)clearInterval(dTimer);
+  dTimer=setInterval(drillTick,100);
+  drillTick();
+}
+function drillTick(){
+  const lim=drillState?drillState.cfg.limit:DRILL_DEFAULT.limit;
+  const left=Math.max(0,(dDeadline-Date.now())/1000);
+  const bar=$('dTimerBar'),num=$('dTimerNum'),wrap=$('dTimer');
+  if(bar)bar.style.width=(left/lim*100)+'%';
+  if(num)num.textContent=left.toFixed(1)+'s';
+  if(wrap)wrap.classList.toggle('low',left<=3);
+  if(left<=0){clearInterval(dTimer);dTimer=null;drillStopRec();}
+}
+function drillOnRecorded(){
+  if(dTimer){clearInterval(dTimer);dTimer=null;}
+  const btn=$('dRec');if(btn){btn.textContent='● 重新说一遍';btn.classList.remove('recing');}
+  drillShowAnswer(drillAnalyse(dEnv));
+}
+function drillShowAnswer(m){
+  const s=drillState;if(!s||!s.cur)return;
+  s.cur.spoken=!!m.spoken;s.cur.silence=(m.silence===undefined?null:m.silence);s.cur.dur=m.dur||0;s.cur.skipped=!!m.skipped;
+  const q=s.cur.q;
+  const ex=(q.examples||[]).slice(0,2).map((e,i)=>`
+    <div style="display:flex;gap:9px;align-items:flex-start">
+      <div style="flex:1;min-width:0"><b>${esc(e.en)}</b><br><span style="color:var(--sub)">${esc(e.zh)}</span>
+      ${exampleIpaHTML(q.id,i)}</div>
+      ${miniPlay(e.en,'播放例句')}
+    </div>`).join('');
+  const met=[];
+  met.push(m.skipped?'未开口（直接看答案）':(m.spoken?'检测到开口':'没检测到声音'));
+  if(m.silence!==null&&m.silence!==undefined)met.push('开口前沉默 '+m.silence+'s');
+  if(m.dur)met.push('用时 '+m.dur+'s');
+  $('dAns').innerHTML=`
+    <div class="dans">
+      <div class="da-label">参考句（原句）</div>
+      <div class="da-en" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span>${esc(q.en)}</span>${miniPlay(q.en,'播放参考句')}</div>
+      <div class="da-zh">${esc(q.zh)}</div>
+      ${ex?`<div class="da-ex">${ex}</div>`:''}
+      <div class="drow"><button class="chipbtn" id="dPlayRef">🔊 听原句</button><button class="chipbtn" id="dPlaySlow">🐢 慢速</button></div>
+      <div class="da-metrics">${met.join(' · ')}<br>（只计数、不评分：判断不了语法和地道程度，请自己对比录音和参考句）</div>
+      <div class="da-label" style="margin-top:14px">你自己判断</div>
+      <div class="da-self">
+        <button id="dOk">✓ 说出来了</button>
+        <button id="dBad">✗ 卡住了 / 没说对</button>
+      </div>
+      <input class="dnote" id="dNote" placeholder="想说的是什么？（可选；卡住时记下来，会进卡壳本）">
+      <button class="q-next show" id="dNext">${s.i+1===s.qs.length?'看结果 →':'下一题 →'}</button>
+    </div>`;
+  $('dPlayRef').onclick=e=>speak(q.en,1,e.currentTarget);
+  $('dPlaySlow').onclick=e=>speak(q.en,.7,e.currentTarget);
+  $('dOk').onclick=()=>drillMark(true);
+  $('dBad').onclick=()=>drillMark(false);
+  $('dNext').onclick=()=>{
+    if(!s.cur.done)drillPush(null);
+    s.i++;renderDrillQ();
+  };
+}
+function drillPush(self){
+  const s=drillState;if(!s||!s.cur||s.cur.done)return;
+  s.cur.done=true;s.cur.self=self;
+  s.res.push({id:s.cur.q.id,spoken:s.cur.spoken,silence:s.cur.silence,self:self,skipped:s.cur.skipped});
+}
+function drillMark(ok){
+  const s=drillState;if(!s||!s.cur||s.cur.done)return;
+  const q=s.cur.q;
+  const note=($('dNote')&&$('dNote').value.trim())||'';
+  drillPush(ok);
+  $('dOk').classList.toggle('on-ok',ok);
+  $('dBad').classList.toggle('on-bad',!ok);
+  /* 卡壳本：卡住记一条，说出来就移出（毕业） */
+  const idx=drillStuck.findIndex(x=>x.id===q.id);
+  if(!ok){
+    if(idx>=0)drillStuck[idx]={id:q.id,ts:Date.now(),note:note||drillStuck[idx].note||''};
+    else drillStuck.push({id:q.id,ts:Date.now(),note});
+  }else if(idx>=0){drillStuck.splice(idx,1);}
+  store.set('drillStuck',drillStuck);
+}
+function renderDrillEnd(){
+  const s=drillState;
+  if(!s)return;
+  if(s.ended){return;}s.ended=true;
+  const spoken=s.res.filter(r=>r.spoken).length;
+  const sil=s.res.filter(r=>r.silence!==null&&r.silence!==undefined);
+  const sum=sil.reduce((a,r)=>a+r.silence,0);
+  const avg=sil.length?(sum/sil.length).toFixed(1):'-';
+  const bad=s.res.filter(r=>r.self===false);
+  drillStats.rounds=(drillStats.rounds||0)+1;
+  drillStats.total=(drillStats.total||0)+s.res.length;
+  drillStats.spoken=(drillStats.spoken||0)+spoken;
+  if(sil.length){drillStats.silenceSum=(drillStats.silenceSum||0)+sum;drillStats.silenceN=(drillStats.silenceN||0)+sil.length;}
+  store.set('drillStats',drillStats);
+  const keys=bad.map(r=>{const p=PHRASES.find(x=>x.id===r.id);return p?`<span style="display:inline-flex;align-items:center;gap:4px">${esc(p.key||p.en)}${miniPlay(p.key||p.en)}</span>`:'';}).filter(Boolean);
+  $('drillBox').innerHTML=`
+    <div class="quiz-end">
+      <div style="font-size:13px;color:var(--sub)">${s.cfg.label} · ${s.res.length} 题</div>
+      <h2>🗣️ 开口 ${spoken} / ${s.res.length}</h2>
+      <p>平均开口前沉默 ${avg}s${avg!=='-'?'（越短越好）':''} · 本组卡壳 ${bad.length} 条</p>
+      ${keys.length?`<div class="qs-meta">卡壳的词块：<span style="display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center">${keys.join('')}</span><br>已进卡壳本，下次优先出题；说出来就会移出。</div>`:'<div class="qs-meta">这组没有新增卡壳。</div>'}
+      <div class="qs-actions">
+        <button class="q-play" id="dAgain">再来一组</button>
+        <button class="qs-ghost" id="dSetup">换个范围 / 题数</button>
+      </div>
+    </div>`;
+  $('dAgain').onclick=()=>startDrill();
+  $('dSetup').onclick=()=>renderDrillSetup();
+}
+function drillMeHTML(){
+  const st=drillStats||{};
+  const rate=st.total?Math.round((st.spoken||0)/st.total*100)+'%':'-';
+  const sil=st.silenceN?((st.silenceSum||0)/st.silenceN).toFixed(1)+'s':'-';
+  const head=`<div class="qs-meta" style="margin:0 0 10px">已练 ${st.rounds||0} 组 · 开口率 ${rate} · 平均开口前沉默 ${sil}</div>`;
+  if(!drillStuck.length)return head+'<div class="empty" style="padding:18px">还没有卡壳记录。去「造句」练一组，卡住的会自动记在这里，下次优先出题。</div>';
+  const items=drillStuck.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,30).map(x=>{
+    const p=PHRASES.find(y=>y.id===x.id);if(!p)return '';
+    return `<div class="ph" data-id="${p.id}">
+      <div class="ph-main"><div class="ph-en">${esc(p.key||p.en)}</div>
+      <div class="ph-zh">${esc(p.keyZh||p.zh)}${x.note?' · 想说的是：'+esc(x.note):''}</div></div>
+      ${miniPlay(p.key||p.en,'播放词块')}<span class="arrow">›</span></div>`;
+  }).join('');
+  return head+`<div class="melist">${items}</div>
+    <div class="qs-actions"><button class="qs-ghost" id="drillClear">清空卡壳本</button></div>`;
+}
+
 /* ================= 我的 ================= */
 function renderMe(){
   updateStats();
+  $('meDrill').innerHTML=drillMeHTML();
+  $('meDrill').querySelectorAll('.ph').forEach(el=>el.onclick=()=>{selectPhrase(+el.dataset.id);navigate('detail');});
+  const clr=$('drillClear');
+  if(clr)clr.onclick=()=>{drillStuck=[];store.set('drillStuck',drillStuck);renderMe();};
   $('meCatTable').innerHTML=catTableHTML();
   $('favList').innerHTML=favs.length?PHRASES.filter(p=>favs.includes(p.id)).map(p=>`
     <div class="ph" data-id="${p.id}">
       <span class="dot m${mastery[p.id]||0}"></span>
       <div class="ph-main"><div class="ph-en">${p.en}</div><div class="ph-zh">${p.zh}</div></div>
-      <span class="arrow">›</span>
+      ${miniPlay(p.en,'播放整句')}<span class="arrow">›</span>
     </div>`).join(''):'<div class="empty">还没收藏，去句库点 ☆ 收藏喜欢的句子</div>';
   $('favList').querySelectorAll('.ph').forEach(el=>el.onclick=()=>{selectPhrase(+el.dataset.id);navigate('detail');});
 }
