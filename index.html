@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="泡泡听说">
-<link rel="manifest" href="manifest.webmanifest?v=6">
+<link rel="manifest" href="manifest.webmanifest?v=7">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>泡泡听说 BubbleTalk · 像老外一样听懂每一句</title>
@@ -41,7 +41,7 @@ button{cursor:pointer}
 .topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:52px}
 .topbar .back{border:none;background:none;color:var(--brand);font-size:16px;font-weight:650;padding:6px 4px;min-width:52px;text-align:left}
 .topbar .ttl{flex:1;font-size:15px;font-weight:700;text-align:center}
-.topbar .act{min-width:52px;text-align:right;font-size:13px;color:var(--sub);border:none;background:none}
+.topbar .act{min-width:52px;text-align:right;font-size:13px;color:var(--sub);border:none;background:none;white-space:nowrap}
 
 /* ---------- 搜索 + 分类 ---------- */
 .listhead{position:sticky;top:0;z-index:15;background:var(--bg);padding:12px 14px 8px}
@@ -64,6 +64,13 @@ button{cursor:pointer}
 .cp-table b{color:var(--brand)}
 .cpnote{grid-column:1/-1;font-size:11.5px;color:var(--sub);line-height:1.6;text-align:left;padding:0 2px}
 .searchinfo{font-size:11.5px;color:var(--sub);padding:6px 2px 0}
+.levels{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.lvbtn{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:5px 11px;font-size:11.5px;cursor:pointer}
+.lvbtn.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:650}
+.lvbtn i{font-style:normal;opacity:.75;margin-left:3px}
+.lv{font-size:10px;font-weight:700;border-radius:5px;padding:2px 5px;flex-shrink:0;line-height:1.3}
+.lvA{background:#dcfce7;color:#15803d}.lvB{background:#fef3c7;color:#b45309}.lvC{background:#fee2e2;color:#b91c1c}
+.filltag{font-size:11px;font-weight:700;color:#0d9488;background:#ccfbf1;border-radius:5px;padding:2px 5px;flex-shrink:0;line-height:1.3}
 mark{background:#fff3a3;color:inherit;border-radius:3px;padding:0 1px}
 
 /* ---------- 句子列表（同类内容，往下滑） ---------- */
@@ -96,7 +103,11 @@ mark{background:#fff3a3;color:inherit;border-radius:3px;padding:0 1px}
 .playbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
 .play{border:none;border-radius:10px;padding:11px 15px;font-weight:600;color:#fff;transition:.15s;font-size:13.5px;flex:1;min-width:100px}
 .play.slow{background:var(--brand)}.play.norm{background:var(--brand2)}.play.word{background:#64748b}
+.play.loop{background:#0d9488}.play.loop.looping{background:#b91c1c}
 .play.speaking{outline:3px solid rgba(79,70,229,.25)}
+.detail-loopstat{font-size:12px;color:var(--sub);min-height:18px;line-height:1.6;margin-top:6px}
+.detail-loopstat.on{color:#0d9488;font-weight:650}
+.detail-looprow{margin-top:8px}.detail-looprow select{padding:7px 8px;font-size:12px;min-width:90px}
 .voicerow{font-size:11.5px;color:var(--sub);margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .voicerow select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:11.5px;background:#fff;max-width:180px}
 #curVoice{background:#f1f5f9;padding:5px 9px;border-radius:8px}
@@ -160,15 +171,43 @@ audio{height:36px;width:100%;margin-top:10px}
 .srcbox{background:#eef2ff;border-radius:12px;padding:12px 14px;font-size:13px;color:#3730a3}
 .srcbox a{color:var(--brand);font-weight:650;cursor:pointer;text-decoration:underline}
 
+/* ---------- 例句循环朗读 + 例句切换 ---------- */
+.loopbox{margin-top:14px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px}
+.looprow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.looprow .btn2{flex:1;min-width:130px}
+.looprow select{border:1px solid var(--line);border-radius:9px;padding:9px 8px;background:#fff;color:var(--sub);font-size:12.5px;flex:1;min-width:88px}
+.loopstat{font-size:12px;color:var(--sub);margin-top:9px;line-height:1.6;min-height:19px}
+.loopstat.on{color:var(--brand);font-weight:650}
+.exnav{display:flex;gap:9px;margin-top:10px}
+.exnav button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px;color:var(--sub);font-size:13px}
+.exnav button:disabled{opacity:.4}
+.exfav{color:#f59e0b;font-size:15px}
+.exfav-src{font-size:11.5px;color:var(--sub);margin-top:3px}
+
 /* ---------- 测验页 ---------- */
 .quiz{padding:16px 14px}
 .quiz .qcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 16px;box-shadow:var(--shadow);text-align:center}
 .quiz-head{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-bottom:18px}
 .q-play{border:none;background:linear-gradient(120deg,#4f46e5,#0ea5e9);color:#fff;border-radius:14px;padding:16px 32px;font-size:16px;font-weight:700;box-shadow:0 6px 18px rgba(79,70,229,.25);width:100%}
+@keyframes qpulse{0%,100%{opacity:1}50%{opacity:.42}}
+.q-play.loading,.fill-row button.loading{animation:qpulse 1.05s ease-in-out infinite;cursor:progress}
+.q-back.loading{animation:qpulse 1.05s ease-in-out infinite}
 .q-toggle{margin:14px 0;font-size:12.5px;color:var(--sub)}
 .q-toggle input{vertical-align:middle;width:16px;height:16px}
 .q-reveal{min-height:26px;font-size:19px;font-weight:700;color:var(--brand);margin:8px 0;opacity:0;transition:.2s}
 .q-reveal.show{opacity:1}
+.q-ipa{font-size:13.5px;font-weight:500;color:var(--brand2);margin-top:4px;letter-spacing:.2px}
+.q-words{font-size:11.5px;font-weight:400;color:var(--sub);margin-top:4px;line-height:1.7}
+.q-words i{font-style:normal;opacity:.85}
+/* 长按单词收藏 */
+.wf{border-radius:4px;padding:0 1px;cursor:pointer;-webkit-touch-callout:none;user-select:none}
+.wf.faved{background:#fef3c7;border-bottom:2px solid #f59e0b}
+.wftip{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:#1e293b;color:#fff;
+  padding:9px 16px;border-radius:999px;font-size:12.5px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.2);
+  opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.wftip.show{opacity:1}
+.exfav-mini{border:none;background:none;color:var(--sub);font-size:15px;cursor:pointer;padding:2px 5px;flex-shrink:0}
+.exfav-mini.on{color:#f59e0b}
 .opts{display:flex;flex-direction:column;gap:9px;margin:16px 0}
 .opt{padding:14px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:14px;text-align:left;transition:.15s;width:100%}
 .opt:active{background:#f8f9ff}
@@ -178,6 +217,22 @@ audio{height:36px;width:100%;margin-top:10px}
 .q-fb.good{color:var(--ok)}.q-fb.bad{color:var(--bad)}
 .q-next{border:none;background:var(--ink);color:#fff;border-radius:11px;padding:12px 24px;font-weight:650;width:100%;display:none}
 .q-next.show{display:block}
+.q-back{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 9px;font-size:12px;color:var(--sub);margin-right:4px;cursor:pointer}
+.quiz-end .qs-actions{flex-wrap:wrap}
+.qs-actions .qs-ghost{flex:1 1 100%}
+/* 连读填空 */
+.fill-zh{font-size:14px;color:var(--sub);margin:10px 0 6px}
+.fill-sent{font-size:18px;font-weight:650;line-height:2;letter-spacing:.2px;margin:8px 0 4px;color:var(--ink)}
+.blank{display:inline-block;min-width:76px;border-bottom:2px solid var(--brand);color:var(--brand);text-align:center;letter-spacing:2px;line-height:1.2}
+.fill-tools{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0 6px;flex-wrap:wrap}
+.fill-hint{border:1px dashed var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--brand);cursor:pointer}
+.fill-hintbox{font-size:13px;color:var(--brand2);margin:6px 0;line-height:1.7;display:none}
+.fill-hintbox.show{display:block}
+.fill-row{display:flex;gap:8px;margin:10px 0 6px}
+.fill-row input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;font-size:16px;outline:none;background:#fff}
+.fill-row input:focus{border-color:var(--brand)}
+.fill-row button{border:none;background:linear-gradient(120deg,#4f46e5,#0ea5e9);color:#fff;border-radius:11px;padding:0 20px;font-weight:700;font-size:14.5px;white-space:nowrap;cursor:pointer}
+.fill-row button:disabled{opacity:.5}
 .quiz-end h2{font-size:30px;color:var(--brand);margin:12px 0}
 .quiz-end p{color:var(--sub);margin-bottom:18px}
 .qbar{height:5px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin:-6px 0 16px}
@@ -272,12 +327,12 @@ audio{height:36px;width:100%;margin-top:10px}
   #page-library .hero .brand{font-size:18px}
   #page-library .hero .mini{gap:8px}
   #page-library .hero .mini span{font-size:11px;padding:2px 8px}
-  #page-detail,#page-example,#page-quiz,#page-drill,#page-me{position:fixed;left:360px;right:0;top:0;bottom:0;overflow-y:auto;padding-bottom:40px}
+  #page-detail,#page-example,#page-quiz,#page-fill,#page-drill,#page-me{position:fixed;left:360px;right:0;top:0;bottom:0;overflow-y:auto;padding-bottom:40px}
   /* 桌面端详情/例句页的顶栏去掉返回按钮（用左侧列表直接点），保留标题与收藏 */
   #page-detail .topbar .back,#page-example .topbar .back{visibility:hidden}
   #page-detail .topbar .ttl,#page-example .topbar .ttl{font-size:14px}
   /* 右侧内容限宽居中，长屏不散 */
-  #page-detail>.detail,#page-example>.detail,#page-quiz>.quiz,#page-drill>.drill,#page-me>.me{max-width:780px;margin:0 auto;padding:20px 26px}
+  #page-detail>.detail,#page-example>.detail,#page-quiz>.quiz,#page-fill>.quiz,#page-drill>.drill,#page-me>.me{max-width:780px;margin:0 auto;padding:20px 26px}
   #page-detail>.detail .dcard{padding:20px}
   /* 底部 tab 固定在左栏底部，不横跨大屏 */
   .tabbar{left:0;right:auto;top:auto;bottom:0;width:360px;max-width:none;transform:none;border-radius:0;border-top:1px solid var(--line);border-right:1px solid var(--line);padding-bottom:0}
@@ -324,6 +379,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       <div class="cats" id="cats"></div>
       <button class="cat more" id="catMore" type="button">更多 ▾</button>
     </div>
+    <div class="levels" id="levels"></div>
     <div class="catpanel hide" id="catPanel"></div>
     <div class="searchinfo" id="searchInfo"></div>
   </div>
@@ -352,6 +408,13 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
         <button class="play slow" id="btnSlow">🐢 慢速</button>
         <button class="play norm" id="btnNorm">🔊 常速</button>
         <button class="play word" id="btnWord">🔎 逐词</button>
+        <button class="play loop" id="btnDetailLoop">🔁 循环读</button>
+      </div>
+      <div class="detail-loopstat" id="detailLoopStat"></div>
+      <div class="looprow detail-looprow">
+        <select id="dLoopRate" title="朗读速度"><option value="0.7">🐢 慢速</option><option value="1" selected>🔊 常速</option></select>
+        <select id="dLoopTimes" title="循环次数"><option value="0">∞ 一直读</option><option value="3">3 遍</option><option value="5" selected>5 遍</option><option value="10">10 遍</option></select>
+        <select id="dLoopGap" title="每遍读完后的缓冲留白"><option value="0" selected>自动缓冲（+10%）</option><option value="500">固定 0.5s</option><option value="1000">固定 1s</option><option value="2000">固定 2s</option></select>
       </div>
       <div class="voicerow">
         <select id="voiceSel" title="切换发音音色"></select>
@@ -378,10 +441,9 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       <div class="sec-title">跟读纠音</div>
       <div class="shadow">
         <div class="shadow-row">
-          <button class="rec" id="btnRec">● 开始录音</button>
-          <button class="btn2 primary" id="btnRecognize">✓ 评分</button>
+          <button class="rec" id="btnRec">● 开始录音跟读</button>
         </div>
-        <div id="localHint" style="font-size:11.5px;color:var(--sub);margin-top:7px">录完点「评分」——不联网也能出分（本地节奏分析），有网时自动用更准的识别增强。</div>
+        <div id="localHint" style="font-size:11.5px;color:var(--sub);margin-top:7px">点一下开始录，念完再点一下「结束并评分」——两步出分，不联网也能用。</div>
         <audio id="playback" controls class="hide"></audio>
         <div class="result" id="result">
           <div class="score-line">
@@ -389,10 +451,11 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
             <div class="score-bar"><i id="scoreBar" style="width:0"></i></div>
           </div>
           <div class="wordcmp" id="wordcmp"></div>
-          <div class="said">识别到：<b id="saidText"></b></div>
+          <div class="said"><b id="saidText"></b></div>
+          <div class="said" id="scoreDetail" style="margin-top:5px"></div>
         </div>
         <div class="fallback" id="fallback"></div>
-        <div class="note">本地评分：分析你录音的发音段数和节奏，与目标句比对——不联网、手机可用，但是参考分。云端识别：能联网时把语音转成文字逐词比对，更准一些。两者都不是音素级评测，判断不了重音和腔调是否地道，请配合「常速」示范和录音回放一起练。</div>
+        <div class="note">本地评分：从录音里提取能量包络、高频/清音特征，检测音节核与停顿，再和这句的参考音节数做节奏对齐（DTW），给出完整度、节奏、语速、流畅度四项加权分，并标出疑似漏读的词位。<b>它是节奏与流畅度参考分，不是音素级发音准确度</b>——重音、腔调、连读是否地道判断不了，请配合「常速」示范和录音回放一起练。</div>
       </div>
     </div>
 
@@ -405,7 +468,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
   <div class="topbar">
     <button class="back" data-back>‹ 返回</button>
     <div class="ttl">例句</div>
-    <button class="act"></button>
+    <button class="act" id="btnExFav">☆</button>
   </div>
   <div class="detail">
     <div class="exbig">
@@ -414,6 +477,19 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       <div class="playrow">
         <button class="play slow" id="exSlow">🐢 慢速</button>
         <button class="play norm" id="exNorm">🔊 常速</button>
+      </div>
+      <div class="loopbox">
+        <div class="looprow">
+          <button class="btn2 primary" id="btnLoop">🔁 开始循环读</button>
+          <select id="loopRate" title="朗读速度"><option value="0.7">🐢 慢速</option><option value="1" selected>🔊 常速</option></select>
+          <select id="loopTimes" title="循环次数"><option value="0">∞ 一直读</option><option value="3">3 遍</option><option value="5" selected>5 遍</option><option value="10">10 遍</option></select>
+          <select id="loopGap" title="每遍读完后的缓冲留白"><option value="0" selected>自动缓冲（+10%）</option><option value="500">固定 0.5s</option><option value="1000">固定 1s</option><option value="2000">固定 2s</option></select>
+        </div>
+        <div class="loopstat" id="loopStat">点「循环读」反复听这一句；默认读完多留 10% 时间缓冲（短句至少 0.6s），换页或点停止即结束。</div>
+      </div>
+      <div class="exnav">
+        <button id="exPrev" type="button">‹ 上一条例句</button>
+        <button id="exNext" type="button">下一条例句 ›</button>
       </div>
     </div>
     <div class="srcbox">出自短句：<a id="exSource"></a></div>
@@ -429,6 +505,15 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
     <div class="tagline">听声音猜意思 · 按场景出题 · 可反复刷</div>
   </div>
   <div class="quiz"><div class="qcard" id="quizBox"></div></div>
+</section>
+
+<!-- ======== 页4a：连读填空（独立页面） ======== -->
+<section class="page" id="page-fill">
+  <div class="hero">
+    <div class="brand"><span class="ic">✍️</span>连读填空</div>
+    <div class="tagline">把连读 / 失爆 / 同化吃掉的那块词，听出来再填回去</div>
+  </div>
+  <div class="quiz"><div class="qcard" id="fillBox"></div></div>
 </section>
 
 <!-- ======== 页4b：限时造句（输出侧） ======== -->
@@ -465,6 +550,14 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       <div class="sec-title">我的收藏</div>
       <div class="melist" id="favList"></div>
     </div>
+    <div class="mesec" style="margin-top:14px">
+      <div class="sec-title">收藏的例句 <span id="exFavCount" style="font-size:12px;color:var(--sub);font-weight:400"></span></div>
+      <div class="melist" id="exFavList"></div>
+    </div>
+    <div class="mesec" style="margin-top:14px">
+      <div class="sec-title">收藏的单词 <span id="wordFavCount" style="font-size:12px;color:var(--sub);font-weight:400"></span></div>
+      <div class="melist" id="wordFavList"></div>
+    </div>
     <footer>数据存于本机浏览器，卸载或清缓存会清空</footer>
   </div>
 </section>
@@ -474,6 +567,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
   <button data-page="library" class="active"><span class="ti">📚</span>句库</button>
   <button data-page="drill"><span class="ti">🗣️</span>造句</button>
   <button data-page="quiz"><span class="ti">🎯</span>测验</button>
+  <button data-page="fill"><span class="ti">✍️</span>填空</button>
   <button data-page="me"><span class="ti">👤</span>我的</button>
 </nav>
 
@@ -484,9 +578,9 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
   </div>
 </div>
 
-<script src="data.js?v=8"></script>
-<script src="extra.js?v=8"></script>
-<script src="ipa.js?v=8"></script>
+<script src="data.js?v=9"></script>
+<script src="extra.js?v=9"></script>
+<script src="ipa.js?v=9"></script>
 <script>
 /* ================= 合并精讲句库 + 扩展句库 ================= */
 /* 分类用编号编码：window.CATEGORIES = [{code,name,desc}] 是编码表；每句的 cats 是编号数组（可多个，第 1 个为主分类）。
@@ -504,6 +598,39 @@ const catLabel=code=>code+' '+catName(code);
   });
 })();
 
+/* ================= 规则化难度分级（A 基础 / B 进阶 / C 挑战）=================
+   不用模型、零算力：词数 + IPA 音节数 + 长词 + 连读/弱读密度加权，
+   再按全库 35% / 65% 分位切三档。是相对难度，不是考纲等级认证。 */
+const LEVEL_NAME={A:'基础',B:'进阶',C:'挑战'};
+const DIFF_VOWELS='aeiouyæøœɐɑɒɔɘəɛɜɞɤɨɪɯɵɶʉʊʌʏ';
+function diffNuclei(s){
+  let n=0,inV=false;
+  for(const ch of (s||'')){
+    if(DIFF_VOWELS.indexOf(ch)>=0){if(!inV){n++;inV=true;}}else inV=false;
+  }
+  return n;
+}
+function phraseDifficulty(p){
+  const words=normalize(p.en).split(' ').filter(Boolean);
+  const it=(window.MAIN_IPA||{})[String(p.id)];
+  let syl=0,long=0,links=0,weak=0;
+  if(it&&it.words)it.words.forEach(w=>{
+    const n=Math.max(1,diffNuclei(w[1]));
+    syl+=n;
+    if(n>=3||w[0].length>=8)long++;
+    if(w[2]==='weak')weak++;
+    if(w[3])links++;
+  });
+  if(!syl)syl=Math.round(words.length*1.35);
+  return words.length*.9+syl*.8+long*2.2+links*1.4+weak*.8;
+}
+if(!PHRASES.length||PHRASES[0].level===undefined){
+  const arr=PHRASES.map(p=>[phraseDifficulty(p),p]).sort((a,b)=>a[0]-b[0]);
+  const lo=arr[Math.floor(arr.length*.35)][0], hi=arr[Math.floor(arr.length*.65)][0];
+  arr.forEach(([d,p])=>{p.diff=+d.toFixed(1);p.level=d<lo?'A':d>hi?'C':'B';});
+}
+const levelCount=L=>L==='all'?PHRASES.length:PHRASES.filter(p=>p.level===L).length;
+
 /* ================= 状态 ================= */
 const $ = id => document.getElementById(id);
 const store = {
@@ -512,12 +639,14 @@ const store = {
 };
 let mastery = store.get('mastery',{});
 let favs    = store.get('favs',[]);
+let exFavs  = store.get('exFavs',[]);   // 收藏的例句：'主句id:例句序号'
 let best    = store.get('best',null);
+const FRAME_SEC = 0.02;                 // 录音分析每帧时长（秒），评分与造句统计共用
 if(best!==null&&best<=10)best=best*10;   // 旧版存的是「对几题」，统一迁移成百分制
 let cur     = null;          // 当前短句
 let curWords= [];            // 当前连读拆解词链（统一格式 [{t,p,tag,join,note}]）
 let curEx   = null;          // 当前例句 {phrase,idx}
-let filterCats = new Set(), keyword = '';   // 多选分类编号；空集 = 全部
+let filterCats = new Set(), keyword = '', filterLevel = 'all';   // 多选分类编号；空集 = 全部；难度 A/B/C 或 all
 let currentPage = 'library';
 
 /* 打卡 */
@@ -539,7 +668,7 @@ function updateStats(){
 }
 
 /* ================= 导航（支持安卓返回键） ================= */
-const PAGES=['library','detail','example','quiz','drill','me'];
+const PAGES=['library','detail','example','quiz','fill','drill','me'];
 const isWide=()=>window.matchMedia('(min-width:900px)').matches;
 function showPage(page){
   currentPage=page;
@@ -550,10 +679,12 @@ function showPage(page){
   const tab=(page==='detail'||page==='example')?'library':page;
   document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.page===tab));
   if(!wide)window.scrollTo(0,0);
-  synth && synth.cancel();
+  stopLoop();
   if(page!=='detail') stopRec();
   if(page!=='drill') drillAbort();
+  clearTimeout(quizAutoTimer);clearTimeout(fillAutoTimer);   // 切页时取消未播出的自动播放
   if(page==='quiz' && !quizState) renderQuizSetup();
+  if(page==='fill' && !fillState) renderFillSetup();
   if(page==='drill' && !drillState) renderDrillSetup();
   if(page==='me') renderMe();
 }
@@ -586,18 +717,44 @@ function showCurVoice(){
   el.textContent = voices.length ? ('当前音色：'+(pickVoice()?pickVoice().name:'系统默认')) : '未加载到英文音色';
 }
 $('voiceSel').onchange=showCurVoice;
-function speak(text,rate,btn,onend){
+let curUtter=null;
+/* 主动取消时必须摘掉回调：否则 cancel() 触发的 onerror 会被当成"读完了"，
+   把循环朗读的下一遍又拉起来，关都关不掉。 */
+function cancelSpeak(){
+  if(curUtter){
+    if(curUtter._restoreWait)curUtter._restoreWait();
+    curUtter.onstart=curUtter.onend=curUtter.onerror=curUtter.onboundary=null;
+    if(curUtter._guard)clearInterval(curUtter._guard);curUtter=null;
+  }
+  if(synth)synth.cancel();
+}
+function speak(text,rate,btn,onend,onboundary){
   if(!synth){alert('当前浏览器不支持语音合成');return;}
-  synth.cancel();
+  cancelSpeak();
   const u=new SpeechSynthesisUtterance(text);
   u.lang='en-US';u.rate=rate;u.pitch=1;
   const v=pickVoice(); if(v)u.voice=v;
   if(btn)btn.classList.add('speaking');
-  const done=()=>{if(btn)btn.classList.remove('speaking');onend&&onend();};
-  u.onend=u.onerror=done;
+  /* 带 data-wait 的按钮：TTS 引擎启动可能要等几秒，先切「正在加载」文案 + 脉冲动画，
+     真正开始发声（onstart）或结束/被取消时恢复原文案；4 秒还没开始就先恢复，避免像卡死。 */
+  let restoreWait=null;
+  if(btn&&btn.dataset&&btn.dataset.wait){
+    const original=btn.textContent;let t=null;
+    restoreWait=()=>{
+      if(t){clearTimeout(t);t=null;}
+      btn.classList.remove('loading');btn.textContent=original;restoreWait=null;
+    };
+    btn.textContent=btn.dataset.wait;btn.classList.add('loading');
+    t=setTimeout(()=>{if(restoreWait)restoreWait();},4000);
+  }
+  curUtter=u;
+  const done=()=>{if(curUtter===u)curUtter=null;if(btn)btn.classList.remove('speaking');if(u._restoreWait)u._restoreWait();onend&&onend();};
+  u._restoreWait=()=>{if(restoreWait)restoreWait();};
+  u._guard=setInterval(()=>{if(!synth.speaking)clearInterval(u._guard);else{synth.pause();synth.resume();}},8000);
+  u.onstart=()=>{if(u._restoreWait)u._restoreWait();};
+  if(onboundary)u.onboundary=e=>onboundary(e.elapsedTime||0);
+  u.onend=u.onerror=()=>{clearInterval(u._guard);done();};
   synth.speak(u);
-  let guard=setInterval(()=>{if(!synth.speaking)clearInterval(guard);else{synth.pause();synth.resume();}},8000);
-  u.onend=u.onerror=()=>{clearInterval(guard);done();};
 }
 
 /* ================= 通用播放按钮 + 例句音标拆解 ================= */
@@ -609,6 +766,7 @@ document.addEventListener('click',e=>{
   if(!b)return;
   e.preventDefault();e.stopPropagation();
   const t=b.getAttribute('data-play');
+  stopLoop();
   if(t)speak(t,.95,b);
 });
 function renderChainHTML(words){
@@ -632,6 +790,66 @@ function exampleIpaHTML(pid,idx,title){
   const arr=(window.EXAMPLE_IPA||{})[String(pid)];
   return ipaBlockHTML(arr&&arr[idx],title);
 }
+
+/* ================= 长按单词收藏（纯前端 localStorage）================= */
+let wordFavs = store.get('wordFavs',[]);   // [{w:'complaining',ipa:'kəmpleɪnɪŋ',from:'...'}]
+const cleanWord=t=>normalize(t).replace(/[^a-z0-9']/g,'');
+function ipaMapFrom(it){
+  const m={};
+  if(it&&it.words)it.words.forEach(w=>{const k=cleanWord(w[0]);if(k)m[k]=w[1];});
+  return m;
+}
+const ipaMapOfPhrase=id=>ipaMapFrom((window.MAIN_IPA||{})[String(id)]);
+const ipaMapOfExample=(pid,idx)=>{
+  const arr=(window.EXAMPLE_IPA||{})[String(pid)];
+  return ipaMapFrom(arr&&arr[idx]);
+};
+function wordsHTML(text,ipaMap){
+  const src=esc(text||'');
+  return (text||'').replace(/[A-Za-z][A-Za-z'-]*/g,w=>{
+    const k=cleanWord(w),ipa=(ipaMap||{})[k]||'';
+    const on=wordFavs.some(x=>x.w===k);
+    return `<span class="wf${on?' faved':''}" data-w="${esc(k)}" data-ipa="${esc(ipa)}" data-from="${src}"`
+      +` title="长按收藏单词${ipa?' · /'+esc(ipa)+'/':''}">${esc(w)}</span>`;
+  });
+}
+function toast(msg){
+  const t=$('wftip');if(!t)return;
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2100);
+}
+let lastLongPress=0,lastPressEl=null;
+function toggleWordFav(el){
+  const k=el.dataset.w;if(!k)return;
+  lastLongPress=Date.now();lastPressEl=el;
+  const i=wordFavs.findIndex(x=>x.w===k),ipa=el.dataset.ipa||'',from=el.dataset.from||'';
+  if(i>=0){wordFavs.splice(i,1);toast('☆ 已取消收藏：'+k);}
+  else{wordFavs.push({w:k,ipa,from});toast('★ 已收藏单词：'+k+(ipa?' /'+ipa+'/':''));}
+  store.set('wordFavs',wordFavs);
+  const has=wordFavs.some(x=>x.w===k);
+  document.querySelectorAll('.wf').forEach(x=>{if(x.dataset.w===k)x.classList.toggle('faved',has);});
+  if(currentPage==='me')renderMe();
+}
+let pressTimer=null,pressEl=null;
+const clearPress=()=>{if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}pressEl=null;};
+document.addEventListener('pointerdown',e=>{
+  const w=e.target.closest&&e.target.closest('.wf');
+  if(w){clearPress();pressEl=w;pressTimer=setTimeout(()=>{
+    const el=pressEl;clearPress();
+    if(el&&el.isConnected)toggleWordFav(el);
+  },520);}
+  else clearPress();
+});
+['pointerup','pointercancel','scroll'].forEach(ev=>document.addEventListener(ev,clearPress,{passive:true}));
+document.addEventListener('contextmenu',e=>{
+  const w=e.target.closest&&e.target.closest('.wf');
+  if(w){e.preventDefault();clearPress();toggleWordFav(w);}
+});
+document.addEventListener('click',e=>{
+  if(Date.now()-lastLongPress<500&&lastPressEl&&e.target.closest('.wf')===lastPressEl){
+    e.stopPropagation();e.preventDefault();
+  }
+},true);
 
 /* ================= 句库列表 ================= */
 let catOpen=false;
@@ -689,6 +907,7 @@ function hay(p){
 }
 function match(p,orMode){
   if(filterCats.size&&![...filterCats].some(c=>(p.cats||[]).includes(c)))return false;
+  if(filterLevel!=='all'&&p.level!==filterLevel)return false;
   const ks=kwList();if(!ks.length)return true;
   const h=hay(p);
   return orMode?ks.some(k=>h.includes(k)):ks.every(k=>h.includes(k));
@@ -699,6 +918,12 @@ function hl(t){
   const r=new RegExp('('+ks.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','ig');
   return s.replace(r,'<mark>$1</mark>');
 }
+function renderLevels(){
+  const opts=[['all','全部难度',PHRASES.length],['A','A 基础',levelCount('A')],['B','B 进阶',levelCount('B')],['C','C 挑战',levelCount('C')]];
+  $('levels').innerHTML=opts.map(([k,name,n])=>
+    `<button class="lvbtn ${filterLevel===k?'active':''}" data-lv="${k}" title="${k==='all'?'不按难度筛选':'按词数/音节/长词/连读密度自动分档，相对难度'}">${name}<i>${n}</i></button>`).join('');
+  $('levels').querySelectorAll('.lvbtn').forEach(b=>b.onclick=()=>{filterLevel=b.dataset.lv;renderLevels();renderList();});
+}
 function renderList(){
   const ks=kwList();
   let orMode=false;
@@ -707,14 +932,16 @@ function renderList(){
   $('phrases').innerHTML=list.length?list.map(p=>`
     <div class="ph" data-id="${p.id}">
       <span class="dot m${mastery[p.id]||0}"></span>
+      <span class="lv lv${p.level}" title="${LEVEL_NAME[p.level]}（相对难度，难度分 ${p.diff}）">${p.level}</span>
+      ${p.fillable?'<span class="filltag" title="带连读 / 失爆 / 同化标记，可练连读填空">⇄</span>':''}
       <div class="ph-main"><div class="ph-en">${hl(p.en)}</div><div class="ph-zh">${hl(p.zh)}</div></div>
       ${miniPlay(p.en,'播放整句')}
       ${favs.includes(p.id)?'<span class="fav">★</span>':''}<span class="arrow">›</span>
-    </div>`).join(''):'<div class="empty">没找到，换个关键词或切到「全部」分类试试</div>';
+    </div>`).join(''):'<div class="empty">没找到，换个关键词或切到「全部」分类 / 难度试试</div>';
   $('phrases').querySelectorAll('.ph').forEach(el=>el.onclick=()=>{selectPhrase(+el.dataset.id);navigate('detail');});
-  $('searchInfo').textContent=(keyword||filterCats.size)
-    ? `找到 ${list.length} 句${keyword?' · 关键词「'+keyword+'」':''}${filterCats.size?' · 分类「'+catLabelOf(filterCats)+'」':''}${orMode?' · 无同时匹配，已按任一关键词显示':''}`
-    : `共 ${PHRASES.length} 句 · 点「更多」按编号/场景浏览`;
+  $('searchInfo').textContent=(keyword||filterCats.size||filterLevel!=='all')
+    ? `找到 ${list.length} 句${keyword?' · 关键词「'+keyword+'」':''}${filterCats.size?' · 分类「'+catLabelOf(filterCats)+'」':''}${filterLevel!=='all'?' · 难度「'+LEVEL_NAME[filterLevel]+'」':''}${orMode?' · 无同时匹配，已按任一关键词显示':''}`
+    : `共 ${PHRASES.length} 句（带 ⇄ 标记的 ${PHRASES.filter(p=>p.fillable).length} 句可练连读填空） · 可按场景或难度筛选`;
 }
 $('search').oninput=e=>{keyword=e.target.value.trim();renderList();};
 
@@ -722,7 +949,7 @@ $('search').oninput=e=>{keyword=e.target.value.trim();renderList();};
 const JOIN_SYM={link:'⌒',assim:'≈',stop:'×',elision:'↝'};
 function selectPhrase(id){
   cur=PHRASES.find(p=>p.id===id);
-  synth&&synth.cancel();stopRec();
+  stopLoop();stopRec();
   /* 精讲 30 条用原手写拆解；扩展 990 条用 MAIN_IPA 自动拆解，统一渲染同一张「连读拆解」卡 */
   const auto=cur.simple?(window.MAIN_IPA||{})[String(cur.id)]:null;
   if(cur.simple&&auto&&auto.words&&auto.words.length){
@@ -739,7 +966,7 @@ function selectPhrase(id){
   document.querySelector('#page-detail .topbar .ttl').textContent=cur.simple?('常用句 · '+catName((cur.cats||[])[0])):'句子详情';
   $('dCats').innerHTML=(cur.cats||[]).map(c=>
     `<span class="dcat" title="${esc((CAT_BY_CODE[c]||{}).desc||'')}"><i>${c}</i>${esc(catName(c))}</span>`).join('');
-  $('dEn').textContent=cur.en;$('dZh').textContent=cur.zh;
+  $('dEn').innerHTML=wordsHTML(cur.en,ipaMapOfPhrase(cur.id));$('dZh').textContent=cur.zh;
   $('dEnPlay').setAttribute('data-play',cur.en);
   const isAuto=cur.simple&&auto;
   $('dIpa').textContent=isAuto?auto.ipa:cur.ipa;
@@ -756,14 +983,18 @@ function selectPhrase(id){
   $('exlist').innerHTML=cur.examples.map((e,i)=>`
     <div class="ex" data-i="${i}">
       <div class="ex-main">
-        <div class="ex-en">${e.en}</div>
+        <div class="ex-en">${wordsHTML(e.en,ipaMapOfExample(cur.id,i))}</div>
         <div class="ex-zh">${e.zh}</div>
         ${exampleIpaHTML(cur.id,i)}
+        <div style="font-size:10.5px;color:var(--sub);margin-top:5px">长按任意单词可收藏</div>
       </div>
       <button class="ex-play" data-en="${e.en.replace(/"/g,'&quot;')}">🔊</button>
+      <button class="exfav-mini ${exFavs.includes(cur.id+':'+i)?'on':''}" data-exfav="${i}" title="收藏这句例句">${exFavs.includes(cur.id+':'+i)?'★':'☆'}</button>
     </div>`).join('');
   $('exlist').querySelectorAll('.ex').forEach(el=>el.onclick=ev=>{
     if(ev.target.closest('.ex-play'))return;
+    const f=ev.target.closest('[data-exfav]');
+    if(f){ev.stopPropagation();toggleExFav(+el.dataset.i);selectPhrase(cur.id);return;}
     openExample(+el.dataset.i);
   });
   $('exlist').querySelectorAll('.ex-play').forEach(b=>b.onclick=ev=>{ev.stopPropagation();speak(b.dataset.en,.95);});
@@ -805,46 +1036,161 @@ $('btnWord').onclick=e=>{
     if(chips[i])chips[i].classList.add('playing');
     speak(curWords[i].t.replace(/[^a-zA-Z']/g,''),.8,null,()=>{i++;setTimeout(next,220);});
   };
-  synth&&synth.cancel();next();
+  stopLoop();next();
 };
 
-/* ================= 例句详情 ================= */
+/* ================= 例句详情：循环朗读 / 收藏 / 上下条 ================= */
+const exKey=()=>curEx?curEx.phrase.id+':'+curEx.idx:'';
+const exFavOn=()=>exFavs.includes(exKey());
+function syncExFav(){
+  const b=$('btnExFav');if(!b)return;
+  b.textContent=exFavOn()?'★ 已收藏':'☆ 收藏例句';
+  b.style.color=exFavOn()?'#f59e0b':'var(--sub)';
+  b.title=exFavOn()?'取消收藏这句例句':'收藏这句例句';
+}
+function loopStat(txt,on){
+  const st=$('loopStat');if(st){st.textContent=txt;st.classList.toggle('on',!!on);}
+}
+/* 主句详情页和例句页共用一套循环：任何时候只有一处能读，切页/换句都会停干净 */
+let loopGen=0,loopTimer=null;
+function stopLoop(){
+  loopGen++;                                  // 让所有在途的 onend/定时器回调失效
+  if(loopTimer){clearTimeout(loopTimer);loopTimer=null;}
+  cancelSpeak();
+  const pairs=[['btnLoop','🔁 开始循环读'],['btnDetailLoop','🔁 循环读']];
+  pairs.forEach(([id,txt])=>{const b=$(id);if(b){b.textContent=txt;b.classList.remove('looping');}});
+  ['loopStat','detailLoopStat'].forEach(id=>{const st=$(id);if(st)st.classList.remove('on');});
+}
+/* gap=0 表示自动缓冲：用这一遍 TTS 实际朗读时长（onboundary 的 elapsedTime
+   或起止时间差）× 1.1（多留 10%），短句保底 0.6s、长句上限 6s；
+   一个时间戳减法，不需要预分析音频或预估句长。 */
+function runLoop(text,rate,times,gap,btn,stat){
+  const gen=++loopGen;let count=0;
+  btn.textContent='⏹ 停止循环';btn.classList.add('looping');
+  const step=()=>{
+    if(gen!==loopGen)return;
+    if(times&&count>=times){stopLoop();if(stat)stat.textContent=`已循环 ${count} 遍，现在自己试着跟一遍`;return;}
+    count++;
+    const label=times?`第 ${count}/${times} 遍`:`第 ${count} 遍（一直读）`;
+    if(stat){stat.textContent='🔊 '+label+' · 听完跟着念';stat.classList.add('on');}
+    const t0=performance.now();let lastBoundary=0;
+    speak(text,rate,null,()=>{
+      if(gen!==loopGen)return;
+      const spoken=lastBoundary||Math.max(700,performance.now()-t0);
+      const wait=gap>0?gap:Math.min(6000,Math.max(600,Math.round(spoken*1.1)));
+      if(stat)stat.textContent=label+' 读完，缓冲 '+(wait/1000).toFixed(1)+'s 再读下一遍…';
+      loopTimer=setTimeout(step,wait);
+    },ms=>{if(ms>lastBoundary)lastBoundary=ms;});
+  };
+  step();
+}
+/* 主句详情页与例句页共享同一组速度/次数/缓冲设置 */
+const LOOP_KEYS=['loopRate','loopTimes','loopGap'];
+let loopCfg=store.get('loopCfg',{});
+function syncLoopCfg(){
+  LOOP_KEYS.forEach(k=>{
+    const a=$(k),b=$('d'+k[0].toUpperCase()+k.slice(1)),v=loopCfg[k];
+    if(v){if(a)a.value=v;if(b)b.value=v;}
+  });
+}
+LOOP_KEYS.forEach(k=>{
+  ['d'+k[0].toUpperCase()+k.slice(1),k].forEach(id=>{
+    const el=$(id);if(!el)return;
+    el.onchange=()=>{
+      loopCfg[k]=el.value;store.set('loopCfg',loopCfg);
+      syncLoopCfg();
+    };
+  });
+});
+syncLoopCfg();
+$('btnLoop').onclick=()=>{
+  if($('btnLoop').textContent.indexOf('停止')>=0){stopLoop();return;}
+  if(!curEx)return;
+  runLoop(curEx.phrase.examples[curEx.idx].en,parseFloat($('loopRate').value)||1,
+    parseInt($('loopTimes').value,10)||0,parseInt($('loopGap').value,10)||0,$('btnLoop'),$('loopStat'));
+};
+$('btnDetailLoop').onclick=()=>{
+  if($('btnDetailLoop').textContent.indexOf('停止')>=0){stopLoop();return;}
+  if(!cur)return;
+  stopLoop();
+  runLoop(cur.en,parseFloat($('dLoopRate').value)||1,
+    parseInt($('dLoopTimes').value,10)||0,parseInt($('dLoopGap').value,10)||0,$('btnDetailLoop'),$('detailLoopStat'));
+};
 function openExample(idx){
+  const ex=cur&&cur.examples&&cur.examples[idx];
+  if(!ex)return;
   curEx={phrase:cur,idx};
-  const e=cur.examples[idx];
-  $('exBigEn').textContent=e.en;
-  $('exBigZh').textContent=e.zh;
-  $('exBigPlay').setAttribute('data-play',e.en);
+  $('exBigEn').innerHTML=wordsHTML(ex.en,ipaMapOfExample(curEx.phrase.id,idx));
+  $('exBigZh').textContent=ex.zh;
+  $('exBigPlay').setAttribute('data-play',ex.en);
   $('exIpaBox').innerHTML=`<div class="sec-title">音标拆解 · 参考</div>`+exampleIpaHTML(cur.id,idx);
   $('exSource').textContent=cur.en;
   $('exSource').onclick=goBack;
-  navigate('example');
+  const n=cur.examples.length;
+  $('exPrev').disabled=n<2;$('exNext').disabled=n<2;
+  syncExFav();
+  stopLoop();
+  loopStat('点「循环读」反复听这一句；默认读完多留 10% 缓冲，换页或点停止即结束。');
+  /* 已在例句页内切换时不堆历史：返回键一步回到详情 */
+  if(currentPage==='example'){history.replaceState({page:'example'},'','#example');showPage('example');}
+  else navigate('example');
 }
-$('exSlow').onclick=e=>curEx&&speak(curEx.phrase.examples[curEx.idx].en,.7,e.currentTarget);
-$('exNorm').onclick=e=>curEx&&speak(curEx.phrase.examples[curEx.idx].en,1,e.currentTarget);
+function stepExample(d){
+  if(!curEx)return;
+  const n=curEx.phrase.examples.length;if(n<2)return;
+  cur=curEx.phrase;                       // 从「我的」页跳转后 cur 可能仍是别句
+  openExample((curEx.idx+d+n)%n);
+}
+$('exPrev').onclick=()=>stepExample(-1);
+$('exNext').onclick=()=>stepExample(1);
+function toggleExFav(idx){
+  if(!cur)return;
+  const k=cur.id+':'+(idx===undefined?(curEx?curEx.idx:0):idx);
+  const i=exFavs.indexOf(k);
+  if(i>=0){exFavs.splice(i,1);toast('☆ 已取消收藏例句');}
+  else{exFavs.push(k);toast('★ 已收藏例句');}
+  store.set('exFavs',exFavs);syncExFav();
+}
+$('btnExFav').onclick=()=>{if(curEx)toggleExFav();};
+$('exSlow').onclick=e=>{stopLoop();curEx&&speak(curEx.phrase.examples[curEx.idx].en,.7,e.currentTarget);};
+$('exNorm').onclick=e=>{stopLoop();curEx&&speak(curEx.phrase.examples[curEx.idx].en,1,e.currentTarget);};
 
-/* ================= 录音 + 评分（本地节奏分 + 云端识别双通道） =================
-   手机端：iPhone Safari 无 SpeechRecognition、安卓 Chrome 走谷歌云国内常连不上，
-   所以新增完全本地的音频分析评分——不联网也能出分。云端识别作为可选增强。 */
-let mediaRec=null,chunks=[],stream=null,recing=false,lastBlob=null;
-let audioCtx=null,analyser=null,sampleTimer=null,env=[];   // env: 录音期间的能量包络
+/* ================= 录音 + 评分（本地多维节奏分析） =================
+   完全本地：能量包络 + 高频占比 + 过零率三路特征，检测音节核/停顿，
+   再和该句的参考音节数做节奏对齐，手机可用、不联网。
+   分级输出的思路（句子 / 词 / 音段 + 漏读提示）参考 Pronunciada，但这里不是音素评测模型。 */
+let mediaRec=null,chunks=[],stream=null,recing=false,recDone=false,lastBlob=null;
+let audioCtx=null,analyser=null,sampleTimer=null;
+let env=[],envHF=[],envZ=[];   // 每帧：RMS 能量 / 高频能量占比 / 过零率
 
 function startAnalysis(st){
-  env=[];
+  env=[];envHF=[];envZ=[];
   try{
     const AC=window.AudioContext||window.webkitAudioContext;
     if(!AC)return;
     audioCtx=new AC();
     if(audioCtx.state==='suspended')audioCtx.resume();
     const src=audioCtx.createMediaStreamSource(st);
-    analyser=audioCtx.createAnalyser();analyser.fftSize=1024;
+    analyser=audioCtx.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.35;
     src.connect(analyser);  // 不连 destination，避免回声
-    const buf=new Uint8Array(analyser.fftSize);
+    const td=new Uint8Array(analyser.fftSize),fd=new Uint8Array(analyser.frequencyBinCount);
+    const hiBin=Math.min(fd.length-1,Math.floor(2000/(audioCtx.sampleRate/analyser.fftSize)));
     sampleTimer=setInterval(()=>{
-      analyser.getByteTimeDomainData(buf);
-      let s=0;for(let k=0;k<buf.length;k++){const v=(buf[k]-128)/128;s+=v*v;}
-      env.push(Math.sqrt(s/buf.length));
-    },30);
+      analyser.getByteTimeDomainData(td);
+      analyser.getByteFrequencyData(fd);
+      let s=0,z=0,prev=0;
+      for(let k=0;k<td.length;k++){
+        const v=(td[k]-128)/128;
+        s+=v*v;
+        if(k&&((v>.004)!==(prev>.004)))z++;
+        prev=v;
+      }
+      let lo=0,hi=0;
+      for(let k=0;k<fd.length;k++){const a=fd[k]*fd[k];if(k>=hiBin)hi+=a;else lo+=a;}
+      env.push(Math.sqrt(s/td.length));
+      envHF.push(hi/Math.max(1,hi+lo));   // 摩擦音/清辅音线索
+      envZ.push(z/td.length);             // 清音线索
+    },FRAME_SEC*1000);
   }catch(e){/* 分析不可用不影响录音本身 */}
 }
 function cleanupAnalysis(){
@@ -852,136 +1198,194 @@ function cleanupAnalysis(){
   if(audioCtx){try{audioCtx.close();}catch(e){}audioCtx=null;}
   analyser=null;
 }
+function onRecStopped(){
+  if(recDone)return;                      // onstop 与兜底可能都触发，只执行一次
+  recDone=true;recing=false;
+  try{
+    lastBlob=new Blob(chunks,{type:(mediaRec&&mediaRec.mimeType)||'audio/webm'});
+    const pb=$('playback');
+    if(lastBlob.size){pb.src=URL.createObjectURL(lastBlob);pb.classList.remove('hide');}
+    else pb.classList.add('hide');
+  }catch(e){lastBlob=null;}
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+  cleanupAnalysis();
+  $('btnRec').textContent='● 开始录音跟读';$('btnRec').classList.remove('recing');
+  if(currentPage==='detail')gradeRecording();   // 离开详情页时切页触发的停止不打分
+}
 async function startRec(){
-  if(!navigator.mediaDevices||!window.MediaRecorder){showFallback('此浏览器不支持录音，请用 Chrome 打开。');return;}
+  if(!navigator.mediaDevices||!window.MediaRecorder){showFallback('此浏览器不支持录音，请用 Chrome 或 Edge 打开。');return;}
   try{
     stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    chunks=[];
+    chunks=[];recDone=false;
     mediaRec=new MediaRecorder(stream);
     mediaRec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
-    mediaRec.onstop=()=>{
-      lastBlob=new Blob(chunks,{type:mediaRec.mimeType||'audio/webm'});
-      const pb=$('playback');pb.src=URL.createObjectURL(lastBlob);pb.classList.remove('hide');
-      if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
-      cleanupAnalysis();
-      $('btnRec').textContent='● 开始录音';$('btnRec').classList.remove('recing');recing=false;
-      const hint=$('localHint');if(hint)hint.textContent='已录好，点「评分」即可（不用联网）';
-    };
+    mediaRec.onstop=onRecStopped;
     mediaRec.start();recing=true;
     startAnalysis(stream);
-    $('btnRec').textContent='■ 停止录音';$('btnRec').classList.add('recing');
+    $('btnRec').textContent='■ 结束并评分';$('btnRec').classList.add('recing');
+    const hint=$('localHint');if(hint)hint.textContent='正在录…念完再点一下按钮，自动出分';
     $('fallback').classList.remove('show');
-  }catch(err){showFallback('无法使用麦克风：'+err.message+'。可检查权限。');}
+  }catch(err){showFallback('无法使用麦克风：'+(err&&err.message||err)+'。请允许麦克风权限后重试。');}
 }
-function stopRec(){if(mediaRec&&recing){try{mediaRec.stop();}catch(e){}}}
+function stopRec(){
+  if(!mediaRec||!recing||recDone)return;
+  if(mediaRec.state==='inactive'){onRecStopped();return;}
+  try{mediaRec.stop();}catch(e){onRecStopped();return;}
+  /* 兜底：个别浏览器/内嵌预览里 stop() 不触发 onstop，600ms 后强制收尾并评分 */
+  setTimeout(()=>{if(recing&&!recDone)onRecStopped();},600);
+}
 $('btnRec').onclick=()=>recing?stopRec():startRec();
-function showFallback(msg){const f=$('fallback');f.textContent=msg;f.classList.add('show');}
+function showFallback(msg){
+  const f=$('fallback');f.textContent=msg;f.classList.add('show');
+  const hint=$('localHint');if(hint)hint.textContent='⚠ '+msg;   // 按钮正下方同步显示，避免提示被忽略
+}
 function normalize(s){return(s||'').toLowerCase().replace(/[^a-z0-9'\s]/g,'').replace(/\s+/g,' ').trim();}
 
-/* ---- 本地评分：从能量包络估算发音段数 + 时长，与目标句节奏比对 ---- */
-function localScore(frames){
-  if(!frames||frames.length<6)return null;
+/* ---- 本地评分：音节核检测 + 停顿切分 + DTW 节奏对齐 + 四项加权 ---- */
+const clamp01=x=>Math.max(0,Math.min(1,x));
+const mean=a=>a.reduce((s,v)=>s+v,0)/Math.max(1,a.length);
+const pct=x=>Math.round(x*100)+'%';
+const VOWELS='aeiouyæøœɐɑɒɔɘəɛɜɞɤɨɪɯɵɶʉʊʌʏ';
+function countNuclei(ipa){          // IPA 串里连续元音算一个音节核
+  let n=0,inV=false;
+  for(const ch of (ipa||'')){if(VOWELS.indexOf(ch)>=0){if(!inV){n++;inV=true;}}else inV=false;}
+  return n;
+}
+function targetInfo(){
+  const words=normalize(cur.en).split(' ').filter(Boolean);
+  const it=(window.MAIN_IPA||{})[String(cur.id)];
+  let syl=0;
+  if(it&&it.words)it.words.forEach(w=>{syl+=Math.max(1,countNuclei(w[1]));});
+  if(!syl)syl=Math.round(words.length*1.35);           // 没有音标数据时按词数粗估
+  return {words,syl:Math.max(1,syl)};
+}
+function dtwShape(a,b){            // 归一化后的间隔序列对齐，代价越小节奏越像
+  if(!a.length||!b.length)return 1;
+  const n=a.length,m=b.length;
+  const dp=Array.from({length:n+1},()=>new Float64Array(m+1).fill(Infinity));
+  dp[0][0]=0;
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)
+    dp[i][j]=Math.abs(a[i-1]-b[j-1])+Math.min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1]);
+  return dp[n][m]/(n+m);
+}
+function localScore(frames,hf,z){
+  if(!frames||frames.length<10)return null;
   const max=Math.max.apply(null,frames);
-  if(max<0.012)return {score:0,segs:0,dur:0,reason:'几乎没检测到声音，请靠近麦克风重录'};
-  const th=max*0.16;
-  let segs=0,inSeg=false,run=0;
-  const runs=[];
-  for(let i=0;i<frames.length;i++){
-    if(frames[i]>th){if(!inSeg){inSeg=true;run=1;}else run++;}
-    else if(inSeg){runs.push(run);inSeg=false;}
+  const dur=frames.length*FRAME_SEC;
+  if(max<0.012)return {score:0,segs:0,dur:+dur.toFixed(1),reason:'几乎没检测到声音，请靠近麦克风重录'};
+  /* 自适应阈值：用最低 10% 帧估噪声底，避免安静环境里把底噪当发音 */
+  const sorted=frames.slice().sort((a,b)=>a-b);
+  const noise=sorted[Math.floor(sorted.length*.1)]||0;
+  const th=Math.max(noise*3+.002,max*.14,.01);
+  const sm=frames.map((v,i)=>(frames[Math.max(0,i-1)]+v+frames[Math.min(frames.length-1,i+1)])/3);
+  /* 音节核：局部峰值 + 突出度 + 最小间距 110ms */
+  const minGap=Math.max(3,Math.round(.11/FRAME_SEC)),peaks=[];
+  for(let i=1;i<sm.length-1;i++){
+    if(sm[i]<th||sm[i]<sm[i-1]||sm[i]<=sm[i+1])continue;
+    let floor=sm[i];
+    for(let k=Math.max(0,i-minGap);k<i;k++)floor=Math.min(floor,sm[k]);
+    if(sm[i]-floor<th*.18)continue;
+    if(peaks.length&&i-peaks[peaks.length-1]<minGap){
+      if(sm[i]>sm[peaks[peaks.length-1]])peaks[peaks.length-1]=i;   // 同段只留最强峰
+    }else peaks.push(i);
   }
-  if(inSeg)runs.push(run);
-  const voiced=runs.filter(r=>r>=2).length;       // 滤掉极短的抖动
-  const dur=frames.length*0.03;
-  const target=normalize(cur.en).split(' ').filter(Boolean).length||1;
-  const ratio=voiced/target;                       // 发音段数 vs 目标词数
-  const complete=Math.max(0,1-Math.abs(ratio-1)*0.75)*100;
-  const expect=target*0.34+0.5;                    // 目标句预期时长(粗估)
-  const dr=dur/expect;
-  const rhythm=Math.max(0,1-Math.abs(Math.log(Math.max(dr,0.1)))*0.85)*100;
-  const score=Math.max(0,Math.min(100,Math.round(complete*0.7+rhythm*0.3)));
-  return {score,segs:voiced,dur:+dur.toFixed(1),target};
+  /* 发声段：静音 ≥140ms 断开，短间隔合并 */
+  const active=sm.map(v=>v>th*.7),raw=[];let st=-1;
+  for(let i=0;i<=active.length;i++){
+    if(i<active.length&&active[i]){if(st<0)st=i;}
+    else if(st>=0){if(i-st>=2)raw.push([st,i]);st=-1;}
+  }
+  const gapMin=Math.max(3,Math.round(.14/FRAME_SEC)),merged=[];
+  raw.forEach(s=>{
+    if(merged.length&&s[0]-merged[merged.length-1][1]<gapMin)merged[merged.length-1][1]=s[1];
+    else merged.push(s.slice());
+  });
+  const pauses=merged.length>1?merged.slice(1).map((s,i)=>s[0]-merged[i][1]):[];
+  const speakDur=merged.reduce((a,s)=>a+(s[1]-s[0]),0)*FRAME_SEC;
+
+  const info=targetInfo(),target=info.syl;
+  const ratio=peaks.length/target;
+  const complete=clamp01(1-Math.abs(ratio-1)*.72);          // 有没有读全
+  const iv=[];for(let i=1;i<peaks.length;i++)iv.push(peaks[i]-peaks[i-1]);
+  const mi=mean(iv),shape=iv.map(v=>mi?v/mi:1);
+  const flat=new Array(Math.max(1,Math.min(target-1,24))).fill(1);
+  const rhythm=clamp01(1-dtwShape(shape,flat)*2.2);          // 节奏形状 vs 均匀参考
+  const expect=target*.19+.35;
+  const pace=clamp01(1-Math.abs(Math.log((speakDur+.05)/expect))*.8);
+  let fluency=1;
+  if(shape.length>1)fluency=clamp01(1-Math.sqrt(mean(shape.map(v=>(v-1)*(v-1))))*.6);
+  const longPause=pauses.filter(p=>p*FRAME_SEC>.45).length;
+  fluency=clamp01(fluency-longPause*.08);
+  const score=Math.max(0,Math.min(100,Math.round(100*(.42*complete+.28*rhythm+.18*pace+.12*fluency))));
+
+  /* 词级：把发声区间按目标词数切槽，槽里没有音节核 = 疑似漏读 */
+  const words=info.words,first=merged.length?merged[0][0]:0,last=merged.length?merged[merged.length-1][1]:frames.length;
+  const span=Math.max(1,last-first);
+  const hits=words.map((w,i)=>peaks.some(p=>p>=first+span*i/words.length&&p<first+span*(i+1)/words.length));
+  const notes=[];
+  if(ratio<.8)notes.push('音节核偏少，可能有吞音或漏读');
+  if(ratio>1.35)notes.push('音节核偏多，可能读得碎或有重复');
+  if(longPause)notes.push(`有 ${longPause} 处较长停顿`);
+  if(pace<.6)notes.push(speakDur>expect?'整体偏慢':'整体偏快');
+  if(hf&&hf.length&&peaks.length>2){
+    const full=peaks.filter(p=>hf[p]<.55).length;
+    if(full/peaks.length<.4)notes.push('清音/摩擦段偏多，注意元音要读饱满');
+  }
+  return {score,segs:peaks.length,dur:+dur.toFixed(1),speakDur:+speakDur.toFixed(1),target,
+    words,hits,notes,parts:{complete,rhythm,pace,fluency}};
 }
 function showLocal(local){
   const num=$('scoreNum');num.textContent=local.score+'%';
   num.className='score-num'+(local.score<60?' low':local.score<85?' mid':'');
   $('scoreBar').style.width=local.score+'%';
-  const words=normalize(cur.en).split(' ').filter(Boolean);
-  $('wordcmp').innerHTML=words.map(w=>`<span class="hit">${w}</span>`).join(' ');
-  $('saidText').textContent=`本地节奏评分 · 发音段 ${local.segs}/${local.target} · 用时 ${local.dur}s（参考分，非音素准确度）`;
+  $('wordcmp').innerHTML=local.words.map((w,i)=>`<span class="${local.hits[i]?'hit':'miss'}">${esc(w)}</span>`).join(' ');
+  $('saidText').textContent=`本地节奏 + 流畅度 · 音节核 ${local.segs}/${local.target} · 发声 ${local.speakDur}s / 总 ${local.dur}s`;
+  const p=local.parts;
+  $('scoreDetail').innerHTML=`完整度 ${pct(p.complete)} · 节奏 ${pct(p.rhythm)} · 语速 ${pct(p.pace)} · 流畅 ${pct(p.fluency)}`
+    +(local.notes.length?`<br>提示：${local.notes.map(esc).join('；')}`:'')
+    +'<br>词位按节奏推测（绿=有声、红=疑似漏读），不是逐字识别，也不是音素准确度。';
   $('result').classList.add('show');
 }
 
-/* ---- 云端词命中率评分（可用时增强，不是音素级评测） ---- */
-function lcsMatches(a,b){
-  const n=a.length,m=b.length;
-  const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
-  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)
-    dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
-  const hit=new Set();let i=n,j=m;
-  while(i>0&&j>0){
-    if(a[i-1]===b[j-1]){hit.add(i-1);i--;j--;}
-    else if(dp[i-1][j]>=dp[i][j-1])i--;else j--;
-  }
-  return hit;
-}
-function compareCloud(said){
-  const target=normalize(cur.en).split(' ').filter(Boolean);
-  const got=normalize(said).split(' ').filter(Boolean);
-  const hit=lcsMatches(target,got);
-  const pct=target.length?Math.round(hit.size/target.length*100):0;
-  const num=$('scoreNum');num.textContent=pct+'%';
-  num.className='score-num'+(pct<60?' low':pct<85?' mid':'');
-  $('scoreBar').style.width=pct+'%';
-  $('wordcmp').innerHTML=target.map((w,i)=>`<span class="${hit.has(i)?'hit':'miss'}">${w}</span>`).join(' ');
-  $('saidText').innerHTML=`云端识别：<b>${said}</b> · 词命中率${pct}%（非音素级）`;
-  $('result').classList.add('show');
-}
-$('btnRecognize').onclick=()=>{
+/* 录音一停就自动跑本地分析：不联网、手机可用，不用再点第三个按钮 */
+function gradeRecording(){
   if(!cur)return;
-  if(!lastBlob&&(!env||env.length<6)){showFallback('请先点「开始录音」说一遍，再点评分。');return;}
-  const local=localScore(env);
-  const btn=$('btnRecognize');btn.textContent='⏳ 分析中…';
-  if(local)showLocal(local);                 // 先给本地分，手机也立刻有结果
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){
-    btn.textContent='✓ 评分';
-    if(local&&!local.reason)showFallback('本机不支持云端识别，已用本地音频分析给出节奏参考分。想练发音，请对比「常速」示范和你的录音回放。');
-    return;
-  }
-  // 有识别接口就尝试云端增强（6 秒超时），成功则用更准的词命中率覆盖
-  const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=1;
-  let done=false;
-  const finish=()=>{if(done)return;done=true;clearTimeout(timer);btn.textContent='✓ 评分';try{r.stop();}catch(e){}};
-  const timer=setTimeout(finish,6000);
-  r.onresult=e=>{if(done)return;compareCloud(e.results[0][0].transcript);finish();};
-  r.onerror=e=>{finish();};                    // 云端失败不覆盖本地分
-  r.onend=()=>{finish();};
-  try{r.start();}catch(e){finish();}
-};
+  try{
+    if(!env||env.length<10){showFallback('录音太短（不足 0.2 秒），请多念一会儿再点结束。');return;}
+    const local=localScore(env,envHF,envZ);
+    if(!local){showFallback('录音太短，再说一遍试试。');return;}
+    if(local.reason){showFallback(local.reason);return;}
+    showLocal(local);
+    $('fallback').classList.remove('show');
+    const hint=$('localHint');if(hint)hint.textContent='已出分，下方可回放对比；再点按钮可重录。';
+  }catch(e){showFallback('评分出错：'+(e&&e.message||e)+'，请重录一次。');}
+}
 
 /* ================= 听力测验 ================= */
 function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
-const QUIZ_DEFAULT={scope:'all',count:10};
+const QUIZ_DEFAULT={scope:'all',count:5,level:'all'};
 let quizCfg=(function(){
   const raw=store.get('quizCfg',{})||{};
   let sc=raw.scope||'all';
   if(sc==='全部')sc='all';
   else if(!CAT_BY_CODE[sc]){const hit=CAT_TABLE.find(c=>c.name===sc);sc=hit?hit.code:'all';}
-  const n=parseInt(raw.count,10)||10;
-  return {scope:sc,count:n};
+  const n=raw.v===2?(parseInt(raw.count,10)||QUIZ_DEFAULT.count):QUIZ_DEFAULT.count;
+  const lv=LEVEL_NAME[raw.level]?raw.level:'all';
+  return {scope:sc,count:n,level:lv,v:2};
 })();
 let quizState=null,lastRoundIds=[];   // lastRoundIds：上一组抽过的题，优先避开，让「再来一组」真正换题
-function quizPool(scope){return scope==='all'?PHRASES:PHRASES.filter(p=>(p.cats||[]).includes(scope));}
+function quizPool(scope,level){
+  return PHRASES.filter(p=>(scope==='all'||(p.cats||[]).includes(scope))&&(!level||level==='all'||p.level===level));
+}
 const scopeLabel=sc=>sc==='all'?'混合全部':catLabel(sc);
 function clampCount(n,pool){
   n=parseInt(n,10);
   if(!n||n<1)n=QUIZ_DEFAULT.count;
-  return Math.max(1,Math.min(n,pool.length));
+  return Math.max(1,Math.min(n,Math.max(1,pool.length)));
 }
 function renderQuizSetup(){
-  quizState=null;
-  const pool=quizPool(quizCfg.scope), total=pool.length;
+  quizState=null;cancelSpeak();clearTimeout(quizAutoTimer);
+  const pool=quizPool(quizCfg.scope,quizCfg.level), total=pool.length;
   const count=clampCount(quizCfg.count,pool);
   $('quizBox').innerHTML=`
     <div class="qs-label">出题范围（指定一个分类编号，或混合全部场景）</div>
@@ -989,18 +1393,29 @@ function renderQuizSetup(){
       <button class="scope ${quizCfg.scope==='all'?'active':''}" data-scope="all">混合全部 <i>${PHRASES.length}</i></button>
       ${CAT_TABLE.map(c=>`<button class="scope ${quizCfg.scope===c.code?'active':''}" data-scope="${c.code}"><b>${c.code}</b> ${esc(c.name)} <i>${catCount(c.code)}</i></button>`).join('')}
     </div>
-    <div class="qs-label">题目数量（默认 10 题，可自定义）</div>
+    <div class="qs-label">难度（按词数 / 音节 / 长词 / 连读密度自动分档）</div>
+    <div class="scopechips" id="qLevels">
+      ${[['all','全部难度',PHRASES.length],['A','A 基础',levelCount('A')],['B','B 进阶',levelCount('B')],['C','C 挑战',levelCount('C')]]
+        .map(([k,name,n])=>`<button class="scope ${quizCfg.level===k?'active':''}" data-lv="${k}">${name} <i>${n}</i></button>`).join('')}
+    </div>
+    <div class="qs-label">题目数量（默认 5 题，可自定义）</div>
     <div class="numrow" id="qNums">
       ${[5,10,15,20].map(n=>`<button class="num ${count===n?'active':''}" data-n="${n}">${n} 题</button>`).join('')}
-      <input class="numcustom" id="qCount" type="number" min="1" max="${total}" step="1" value="${count}" aria-label="自定义题数">
+      <input class="numcustom" id="qCount" type="number" min="1" max="${Math.max(1,total)}" step="1" value="${count}" aria-label="自定义题数">
       <span style="font-size:12px;color:var(--sub)">自定义（最多 ${total}）</span>
     </div>
-    <div class="qs-meta">当前范围：<b>${scopeLabel(quizCfg.scope)}</b> · 可用 ${total} 句<br>每次开始都会重新随机抽题、打乱选项；再来一组会尽量避开上一组出过的句子。分类按编号命中（含交叉分类的句子）。</div>
-    <button class="q-play" id="qStart">开始测验（${count} 题）</button>
-    <div class="qs-note">播放一句英文，从 4 个中文意思里选出正确的一项，答完自动显示原句。混合模式会跨场景抽题。</div>`;
+    <div class="qs-meta">范围：<b>${scopeLabel(quizCfg.scope)}</b> · 难度：<b>${quizCfg.level==='all'?'不限':quizCfg.level+' '+LEVEL_NAME[quizCfg.level]}</b> · 可用 ${total} 句<br>每次开始都会重新随机抽题、打乱选项；再来一组会尽量避开上一组出过的句子。分类按编号命中（含交叉分类的句子）。</div>
+    <button class="q-play" id="qStart" ${total?'':'disabled style="opacity:.45;cursor:not-allowed"'}>${
+      total?`开始测验（${Math.min(count,total)} 题）`:'当前「分类 + 难度」组合没有句子，请换一个条件'}</button>
+    <div class="qs-note">播放一句英文，从 4 个中文意思里选出正确的一项。干扰项按中文结构 + 英文词面综合相似度挑，优先「同一结构、只差细节」的译文；答完自动显示原句、音标与逐词拆解。<br>题目出得不过瘾？开始后随时点顶部「↻ 重新出题」，或点底部「✍️ 填空」练连读填空。</div>`;
   $('qScopes').querySelectorAll('.scope').forEach(b=>b.onclick=()=>{
     quizCfg.scope=b.dataset.scope;
-    quizCfg.count=clampCount(quizCfg.count,quizPool(quizCfg.scope));
+    quizCfg.count=clampCount(quizCfg.count,quizPool(quizCfg.scope,quizCfg.level));
+    store.set('quizCfg',quizCfg);renderQuizSetup();
+  });
+  $('qLevels').querySelectorAll('.scope').forEach(b=>b.onclick=()=>{
+    quizCfg.level=b.dataset.lv;
+    quizCfg.count=clampCount(quizCfg.count,quizPool(quizCfg.scope,quizCfg.level));
     store.set('quizCfg',quizCfg);renderQuizSetup();
   });
   $('qNums').querySelectorAll('.num').forEach(b=>b.onclick=()=>{
@@ -1013,30 +1428,107 @@ function renderQuizSetup(){
   $('qStart').onclick=()=>startQuiz();
 }
 function startQuiz(){
-  const scope=quizCfg.scope||'all';
-  const pool=quizPool(scope);
+  const scope=quizCfg.scope||'all', level=quizCfg.level||'all';
+  const pool=quizPool(scope,level);
+  if(!pool.length){renderQuizSetup();return;}
   const n=clampCount(quizCfg.count,pool);
-  const cfg={scope,count:n,label:scopeLabel(scope)};
-  quizCfg=cfg;store.set('quizCfg',quizCfg);
+  const cfg={scope,count:n,level,label:scopeLabel(scope)+(level==='all'?'':' · '+level+' '+LEVEL_NAME[level])};
+  Object.assign(quizCfg,{scope,count:n,level,v:2});store.set('quizCfg',quizCfg);
   let cand=pool.filter(p=>!lastRoundIds.includes(p.id));
   if(cand.length<n)cand=pool;
-  const qs=shuffle(cand).slice(0,n);
+  cand=shuffle(cand);
+  const qs=[];
+  // 惰性抽题：优先「库里有像样近义/近结构译文」的句子，够 n 题就停
+  for(const p of cand){if(qs.length>=n)break;if(hasNearNeighbor(p))qs.push(p);}
+  if(qs.length<n)for(const p of cand){if(qs.length>=n)break;if(qs.indexOf(p)<0)qs.push(p);}
+  qs.forEach(q=>{delete q._opts;});   // 新一组重新生成选项；重考同组则保留
   lastRoundIds=qs.map(q=>q.id);
   quizState={qs,cfg,i:0,score:0,answered:false};
-  synth&&synth.cancel();renderQuiz();
+  stopLoop();renderQuiz();
+}
+/* 选项显示统一去掉末尾标点、只取第一个译法（减少格式线索） */
+function dispZh(z){return (z||'').split('/')[0].trim().replace(/[。.！!？?；;，,、\s]+$/,'');}
+const jacOf=(a,b)=>{let i=0;for(const x of a)if(b.has(x))i++;return i/Math.max(1,a.size+b.size-i);};
+let _zhBg=null,_enSet=null,_zhDisp=null,_pIdx=null;
+function ensureQuizFeat(){
+  if(_zhBg)return;
+  const bgOf=s=>{const c=(s||'').replace(/[^\u4e00-\u9fa5a-z0-9]/gi,'').toLowerCase();const m=new Set();for(let i=0;i<c.length-1;i++)m.add(c.slice(i,i+2));return m;};
+  _zhDisp=PHRASES.map(p=>dispZh(p.zh));
+  _zhBg=_zhDisp.map(bgOf);
+  _enSet=PHRASES.map(p=>new Set(normalize(p.en).split(' ').filter(Boolean)));
+  _pIdx=new Map();PHRASES.forEach((p,i)=>_pIdx.set(p,i));
+}
+/* 候选干扰项打分：中文结构相似 0.62 + 英文词面相似 0.28 + 中文长度接近 0.10。
+   排除中文/英文都几乎等同的改写（会出现两个可接受答案）。 */
+function nearCandidates(q){
+  ensureQuizFeat();
+  const qi=_pIdx.get(q),zb=_zhBg[qi],eb=_enSet[qi],zq=_zhDisp[qi],za=zq.length;
+  const out=[];
+  if(!zb)return out;
+  for(let j=0;j<PHRASES.length;j++){
+    if(j===qi)continue;
+    const z=_zhDisp[j];if(!z||z===zq)continue;
+    const zs=jacOf(zb,_zhBg[j]);
+    if(zs>=.55)continue;                       // 近似同义改写，排除
+    const es=jacOf(eb,_enSet[j]);
+    if(es>=.5)continue;                        // 英文几乎相同，多半同义
+    const zl=z.length;
+    const lenFit=1-Math.abs(za-zl)/Math.max(za,zl,1);
+    out.push([.62*zs+.28*es+.10*lenFit,zs,es,j]);
+  }
+  out.sort((a,b)=>b[0]-a[0]);
+  return out;
+}
+/* 快速版：只问「这句有没有像样的近邻」，不排序（抽题时用，避免 1020 题全排序） */
+function hasNearNeighbor(q){
+  ensureQuizFeat();
+  const qi=_pIdx.get(q),zb=_zhBg[qi],eb=_enSet[qi],zq=_zhDisp[qi];
+  if(!zb)return false;
+  for(let j=0;j<PHRASES.length;j++){
+    if(j===qi)continue;
+    const z=_zhDisp[j];if(!z||z===zq)continue;
+    if(jacOf(zb,_zhBg[j])>=.55)continue;
+    if(jacOf(eb,_enSet[j])>=.5)continue;
+    if(jacOf(zb,_zhBg[j])>=.10)return true;
+  }
+  return false;
 }
 function quizOptions(q){
-  /* 干扰项优先取同场景的其它句子，不够再从全库补，保证 4 个选项互不相同 */
-  const shares=p=>p.id!==q.id&&(p.cats||[]).some(c=>(q.cats||[]).includes(c))&&p.zh!==q.zh;
-  const pick=shuffle(PHRASES.filter(shares)).map(p=>p.zh)
-    .concat(shuffle(PHRASES.filter(p=>p.id!==q.id&&!shares(p)&&p.zh!==q.zh)).map(p=>p.zh));
-  const wrongs=[],seen=new Set([q.zh]);
-  for(const z of pick){if(wrongs.length>=3)break;if(!seen.has(z)){seen.add(z);wrongs.push(z);}}
+  const cand=nearCandidates(q);
+  const pool=shuffle(cand.slice(0,10));
+  const wrongs=[],seen=new Set([dispZh(q.zh)]);
+  for(const [sc,zs,es,j] of pool){
+    if(wrongs.length>=3)break;
+    const p=PHRASES[j],z=dispZh(p.zh);
+    if(!z||seen.has(z))continue;
+    seen.add(z);wrongs.push(p.zh);
+  }
+  if(wrongs.length<3){
+    for(const p of shuffle(PHRASES)){
+      if(wrongs.length>=3)break;
+      const z=dispZh(p.zh);
+      if(p.id===q.id||seen.has(z))continue;
+      seen.add(z);wrongs.push(p.zh);
+    }
+  }
   return shuffle([q.zh,...wrongs]);
 }
+function revealHTML(q){
+  const it=(window.MAIN_IPA||{})[String(q.id)];
+  const ipa=it&&it.ipa?`<div class="q-ipa">${esc(it.ipa)}</div>`:'';
+  const words=it&&it.words?`<div class="q-words">${it.words.map(w=>`${esc(w[0])} <i>${esc(w[1])}</i>`).join(' · ')}</div>`:'';
+  return wordsHTML(q.en,ipaMapOfPhrase(q.id))+' '+miniPlay(q.en,'播放这一句')+ipa+words;
+}
+function retryQuiz(){
+  const s=quizState;if(!s)return;
+  quizState={...s,i:0,score:0,answered:false};   // 同一组题、同一套选项，重新答一遍
+  renderQuiz();
+}
+let quizAutoTimer=null;
 function renderQuiz(){
   const s=quizState;
   if(!s){renderQuizSetup();return;}
+  clearTimeout(quizAutoTimer);cancelSpeak();
   if(s.i>=s.qs.length){
     const pct=Math.round(s.score/s.qs.length*100);
     if(best===null||pct>best){best=pct;store.set('best',best);}
@@ -1047,40 +1539,191 @@ function renderQuiz(){
       <h2>🎉 ${s.score} / ${s.qs.length}</h2>
       <p>正确率 ${pct}% · ${msg}</p>
       <div class="qs-actions">
-        <button class="q-play" id="qAgain">再来一组（换题）</button>
-        <button class="qs-ghost" id="qSetup">换个范围 / 题数</button>
+        <button class="q-play" id="qRetry">🔁 重考这组题</button>
+        <button class="q-play" id="qAgain">🔄 再来一组（换题）</button>
+        <button class="qs-ghost" id="qSetup">✏️ 题目出得不过瘾？点这里重新出题 ↻</button>
       </div></div>`;
+    $('qRetry').onclick=()=>retryQuiz();
     $('qAgain').onclick=()=>startQuiz();
     $('qSetup').onclick=()=>renderQuizSetup();
     return;
   }
   const q=s.qs[s.i];
   s.answered=false;
-  const opts=quizOptions(q);
+  const head=`<div class="quiz-head"><span><button class="q-back" id="qBack" title="题目出得不过瘾？点这里重新出题">↻ 重新出题</button>第 ${s.i+1} / ${s.qs.length} 题 · <span class="scope-tag">${s.cfg.label}</span></span><span>得分 ${s.score}</span></div>`;
+  const bar=`<div class="qbar"><i style="width:${Math.round(s.i/s.qs.length*100)}%"></i></div>`;
+  if(!q._opts)q._opts=quizOptions(q);
+  const opts=q._opts;
   $('quizBox').innerHTML=`
-    <div class="quiz-head"><span>第 ${s.i+1} / ${s.qs.length} 题 · <span class="scope-tag">${s.cfg.label}</span></span><span>得分 ${s.score}</span></div>
-    <div class="qbar"><i style="width:${Math.round(s.i/s.qs.length*100)}%"></i></div>
-    <button class="q-play" id="qPlay">🔊 播放这一句</button>
-    <div class="q-toggle"><label><input type="checkbox" id="qShowText"> 显示英文原文（新手辅助）</label></div>
+    ${head}${bar}
+    <button class="q-play" id="qPlay" data-wait="⏳ 正在加载语音…">🔊 播放这一句</button>
+    <div class="q-toggle"><label><input type="checkbox" id="qShowText"> 显示英文原文 + 音标（新手辅助）</label></div>
     <div class="q-reveal" id="qReveal"></div>
-    <div class="opts">${opts.map((o,i)=>`<button class="opt" data-o="${o.replace(/"/g,'&quot;')}">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+    <div class="opts">${opts.map((o,i)=>`<button class="opt" data-o="${o.replace(/"/g,'&quot;')}">${String.fromCharCode(65+i)}. ${esc(dispZh(o))}</button>`).join('')}</div>
     <div class="q-fb" id="qFb"></div>
     <button class="q-next" id="qNext">${s.i+1===s.qs.length?'查看结果 →':'下一题 →'}</button>`;
+  $('qBack').onclick=()=>renderQuizSetup();
   $('qPlay').onclick=e=>speak(q.en,.9,e.currentTarget);
-  $('qShowText').onchange=e=>{const r=$('qReveal');r.innerHTML=e.target.checked?(esc(q.en)+' '+miniPlay(q.en)):'';r.classList.toggle('show',e.target.checked);};
+  $('qShowText').onchange=e=>{const r=$('qReveal');r.innerHTML=e.target.checked?revealHTML(q):'';r.classList.toggle('show',e.target.checked);};
   $('quizBox').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     if(s.answered)return;s.answered=true;
     const ok=b.dataset.o===q.zh;
     if(ok)s.score++;
     $('quizBox').querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.o===q.zh)o.classList.add('right');});
     if(!ok)b.classList.add('wrong');
-    const fb=$('qFb');fb.textContent=ok?'✓ 答对了':'✗ 正确答案：'+q.zh;
+    const fb=$('qFb');fb.textContent=ok?'✓ 答对了':'✗ 正确答案：'+dispZh(q.zh);
     fb.className='q-fb '+(ok?'good':'bad');
-    const r=$('qReveal');r.innerHTML=esc(q.en)+' '+miniPlay(q.en);r.classList.add('show');
+    const r=$('qReveal');r.innerHTML=revealHTML(q);r.classList.add('show');
+    $('qShowText').checked=true;
     $('qNext').classList.add('show');
   });
-  $('qNext').onclick=()=>speak(q.en,1,null,()=>{s.i++;renderQuiz();});
-  setTimeout(()=>speak(q.en,.9,$('qPlay')),350);
+  $('qNext').onclick=()=>{s.i++;renderQuiz();};   // 直接切下一题，不再重读本题
+  quizAutoTimer=setTimeout(()=>speak(q.en,.9,$('qPlay')),350);
+}
+
+/* ================= 连读填空（独立页面） =================
+   题目从 MAIN_IPA 的逐词标记生成：找「与下一个词之间」标了连读/失爆/同化（w[3] 非空）的位置，
+   把这个词 + 下一个词整块挖空。如 None of your business! → ______ your business!，填 None of。
+   至少 3 个词才出题，避免整句挖空变听写。可出题的句子运行时打 p.linkBlocks / p.fillable 标记。 */
+function linkBlocks(p){
+  const it=(window.MAIN_IPA||{})[String(p.id)];
+  if(!it||!it.words||it.words.length<3)return [];
+  const ws=it.words,out=[];
+  for(let i=0;i<ws.length-1;i++){
+    if(!ws[i][3])continue;
+    out.push({i,answer:ws[i][0]+' '+ws[i+1][0],ipa:ws[i][1]+' '+ws[i+1][1],type:ws[i][3]});
+  }
+  return out;
+}
+PHRASES.forEach(p=>{p.linkBlocks=linkBlocks(p);p.fillable=p.linkBlocks.length>0;});
+const FILL_DEFAULT={count:5,level:'all'};
+let fillCfg=(function(){
+  const raw=store.get('fillCfg',{})||{};
+  return {count:parseInt(raw.count,10)||FILL_DEFAULT.count,level:LEVEL_NAME[raw.level]?raw.level:'all'};
+})();
+let fillState=null,lastFillIds=[],fillAutoTimer=null;
+function fillPool(level){
+  return PHRASES.filter(p=>p.fillable&&(!level||level==='all'||p.level===level));
+}
+function pickLinkBlock(q){
+  const bs=q.linkBlocks&&q.linkBlocks.length?q.linkBlocks:linkBlocks(q);
+  if(!bs.length)return null;
+  const pri=bs.filter(b=>b.type==='link'||b.type==='assim');
+  return shuffle(pri.length?pri:bs)[0];
+}
+function blockHTML(q,bl){
+  const ws=((window.MAIN_IPA||{})[String(q.id)]||{}).words||[];
+  const parts=[];
+  for(let i=0;i<ws.length;i++){
+    if(bl&&i===bl.i){
+      const punct=ws[i+1]&&ws[i+1][4]?esc(ws[i+1][4]):'';
+      parts.push(`<span class="blank">______</span>${punct}`);
+      i++;continue;
+    }
+    parts.push(esc(ws[i][0])+(ws[i][4]?esc(ws[i][4]):''));
+  }
+  return parts.join(' ');
+}
+function renderFillSetup(){
+  fillState=null;cancelSpeak();clearTimeout(fillAutoTimer);
+  const pool=fillPool(fillCfg.level),total=pool.length;
+  const count=Math.min(fillCfg.count,total||1);
+  $('fillBox').innerHTML=`
+    <div class="qs-label">连读填空 · 挖掉整块连读词</div>
+    <div class="scopechips" id="fLevels">
+      ${[['all','全部难度',fillPool('all').length],['A','A 基础',fillPool('A').length],['B','B 进阶',fillPool('B').length],['C','C 挑战',fillPool('C').length]]
+        .map(([k,name,n])=>`<button class="scope ${fillCfg.level===k?'active':''}" data-lv="${k}">${name} <i>${n}</i></button>`).join('')}
+    </div>
+    <div class="qs-meta">可用 <b>${total}</b> 句（句库里带连读 / 失爆 / 同化标记，且至少 3 个词，避免整句挖空）。<br>玩法：听整句 + 看中文意思，把横线处的连读词块（通常 2 个词）填回去；可点「看音标提示」看整句和横线处的读音；提交后才显示完整原句和逐词音标。</div>
+    <button class="q-play" id="fStart" ${total?'':'disabled style="opacity:.45;cursor:not-allowed"'}>${total?`开始连读填空（${count} 题）`:'当前难度没有可出题的句子'}</button>
+    <div class="qs-note">题目出得不过瘾？开始后点顶部「↻ 重新出题」，或结束时点「换一批」重新抽题。</div>`;
+  $('fLevels').querySelectorAll('.scope').forEach(b=>b.onclick=()=>{
+    fillCfg.level=b.dataset.lv;fillCfg.count=Math.min(fillCfg.count,Math.max(1,fillPool(fillCfg.level).length));
+    store.set('fillCfg',fillCfg);renderFillSetup();
+  });
+  $('fStart').onclick=()=>startFill();
+}
+function startFill(){
+  const level=fillCfg.level||'all';
+  const pool=fillPool(level);
+  if(!pool.length){renderFillSetup();return;}
+  const n=Math.min(fillCfg.count||FILL_DEFAULT.count,pool.length);
+  let cand=pool.filter(p=>!lastFillIds.includes(p.id));
+  if(cand.length<n)cand=pool;
+  cand=shuffle(cand).slice(0,n);
+  cand.forEach(q=>{delete q._block;});
+  lastFillIds=cand.map(q=>q.id);
+  fillState={qs:cand,i:0,score:0,answered:false,level};
+  stopLoop();renderFill();
+}
+function retryFill(){
+  const s=fillState;if(!s)return;
+  fillState={...s,i:0,score:0,answered:false};   // 同一组题、同一处挖空，重做一遍
+  renderFill();
+}
+function renderFill(){
+  const s=fillState;
+  if(!s){renderFillSetup();return;}
+  clearTimeout(fillAutoTimer);cancelSpeak();
+  if(s.i>=s.qs.length){
+    const pct=Math.round(s.score/s.qs.length*100);
+    $('fillBox').innerHTML=`<div class="quiz-end">
+      <div style="font-size:13px;color:var(--sub)">连读填空${s.level==='all'?'':' · '+s.level+' '+LEVEL_NAME[s.level]} · ${s.qs.length} 题</div>
+      <h2>🎉 ${s.score} / ${s.qs.length}</h2>
+      <p>正确率 ${pct}% · ${pct>=90?'连读耳朵很灵！':pct>=60?'不错，再听几遍连读拆解。':'多听几遍慢速，注意连读 / 失爆的位置。'}</p>
+      <div class="qs-actions">
+        <button class="q-play" id="fillRetry">🔁 重做这组</button>
+        <button class="q-play" id="fillAgain">🔄 换一批（换题）</button>
+        <button class="qs-ghost" id="fillSetup">✏️ 题目出得不过瘾？点这里重新出题 ↻</button>
+      </div></div>`;
+    $('fillRetry').onclick=()=>retryFill();
+    $('fillAgain').onclick=()=>startFill();
+    $('fillSetup').onclick=()=>renderFillSetup();
+    return;
+  }
+  const q=s.qs[s.i];s.answered=false;
+  if(!q._block)q._block=pickLinkBlock(q)||{i:0,answer:'',ipa:'',type:''};
+  const bl=q._block,it=(window.MAIN_IPA||{})[String(q.id)]||{};
+  $('fillBox').innerHTML=`
+    <div class="quiz-head"><span><button class="q-back" id="fillBack" title="题目出得不过瘾？点这里重新出题">↻ 重新出题</button>第 ${s.i+1} / ${s.qs.length} 题 · <span class="scope-tag">连读填空</span></span><span>得分 ${s.score}</span></div>
+    <div class="qbar"><i style="width:${Math.round(s.i/s.qs.length*100)}%"></i></div>
+    <div class="fill-zh">中文：${esc(dispZh(q.zh))}</div>
+    <div class="fill-sent" id="fillSent">${blockHTML(q,bl)}</div>
+    <div class="fill-tools">
+      <button class="q-play" id="fillPlay" data-wait="⏳ 正在加载语音…" style="padding:12px 22px;font-size:14.5px;width:auto">🔊 听整句</button>
+      <button class="fill-hint" id="fillHint">💡 看音标提示</button>
+    </div>
+    <div class="fill-hintbox" id="fillHintBox"></div>
+    <div class="fill-row"><input id="fillIn" placeholder="填横线处的连读词块（通常 2 个词）…" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="fillSubmit">提交答案</button></div>
+    <div class="q-fb" id="qFb"></div>
+    <div class="q-reveal" id="qReveal"></div>
+    <button class="q-next" id="qNext">${s.i+1===s.qs.length?'查看结果 →':'下一题 →'}</button>`;
+  $('fillBack').onclick=()=>renderFillSetup();
+  $('fillPlay').onclick=e=>speak(q.en,.9,e.currentTarget);
+  $('fillHint').onclick=()=>{
+    const b=$('fillHintBox');
+    b.textContent=(it.ipa?`整句音标：${it.ipa}`:'')+(bl.ipa?`　｜　横线处：${bl.ipa}`:'');
+    if(!b.textContent)b.textContent='这句没有音标数据';
+    b.classList.toggle('show');
+  };
+  const submit=()=>{
+    if(s.answered)return;
+    const val=$('fillIn').value.trim();
+    if(!val){$('fillIn').focus();return;}
+    s.answered=true;
+    const clean=x=>normalize(x).replace(/['’-]/g,'');
+    const ok=clean(val)===clean(bl.answer);
+    if(ok)s.score++;
+    $('fillIn').disabled=true;$('fillSubmit').disabled=true;
+    const fb=$('qFb');fb.textContent=ok?'✓ 答对了':'✗ 正确答案：'+bl.answer+(bl.ipa?'　/'+bl.ipa+'/':'');
+    fb.className='q-fb '+(ok?'good':'bad');
+    const r=$('qReveal');r.innerHTML=revealHTML(q);r.classList.add('show');
+    $('qNext').classList.add('show');
+  };
+  $('fillSubmit').onclick=submit;
+  $('fillIn').onkeydown=ev=>{if(ev.key==='Enter')submit();};
+  $('qNext').onclick=()=>{s.i++;renderFill();};
+  fillAutoTimer=setTimeout(()=>speak(q.en,.9,$('fillPlay')),350);
 }
 
 /* ================= 限时造句（输出侧检索训练） =================
@@ -1131,7 +1774,7 @@ function drillStartAnalysis(st){
       dAnalyser.getByteTimeDomainData(buf);
       let s=0;for(let k=0;k<buf.length;k++){const v=(buf[k]-128)/128;s+=v*v;}
       dEnv.push(Math.sqrt(s/buf.length));
-    },30);
+    },FRAME_SEC*1000);
   }catch(e){/* 分析不可用不影响录音本身 */}
 }
 function drillCleanupAnalysis(){
@@ -1174,13 +1817,15 @@ function drillAbort(){
 function drillAnalyse(frames){
   if(!frames||frames.length<6)return {spoken:false,silence:null,dur:0};
   const max=Math.max.apply(null,frames);
-  const dur=+(frames.length*0.03).toFixed(1);
+  const dur=+(frames.length*FRAME_SEC).toFixed(1);
   if(max<0.012)return {spoken:false,silence:null,dur};
-  const th=max*0.16;
+  const sorted=frames.slice().sort((a,b)=>a-b);
+  const noise=sorted[Math.floor(sorted.length*.1)]||0;
+  const th=Math.max(noise*3+.002,max*.14,.01);       // 与详情页评分同一套自适应阈值
   let first=-1;
   for(let i=0;i<frames.length;i++){if(frames[i]>th){first=i;break;}}
   if(first<0)return {spoken:false,silence:null,dur};
-  return {spoken:true,silence:+(first*0.03).toFixed(1),dur};
+  return {spoken:true,silence:+(first*FRAME_SEC).toFixed(1),dur};
 }
 
 /* ---- 设置页 ---- */
@@ -1237,7 +1882,7 @@ function startDrill(){
   const stuck=shuffle(pool.filter(p=>stuckIds.includes(p.id)));
   const rest=shuffle(pool.filter(p=>!stuckIds.includes(p.id)));
   drillState={qs:stuck.concat(rest).slice(0,n),cfg:{scope,label:scopeLabel(scope),limit:drillCfg.limit},i:0,res:[],cur:null,ended:false};
-  synth&&synth.cancel();
+  stopLoop();
   renderDrillQ();
 }
 
@@ -1414,16 +2059,57 @@ function renderMe(){
       ${miniPlay(p.en,'播放整句')}<span class="arrow">›</span>
     </div>`).join(''):'<div class="empty">还没收藏，去句库点 ☆ 收藏喜欢的句子</div>';
   $('favList').querySelectorAll('.ph').forEach(el=>el.onclick=()=>{selectPhrase(+el.dataset.id);navigate('detail');});
+
+  /* 收藏的例句：'主句id:例句序号' → 回查句库拿英文/中文/出处 */
+  const exItems=exFavs.map(k=>{
+    const a=k.split(':'),pid=+a[0],idx=+a[1];
+    const p=PHRASES.find(x=>x.id===pid);
+    const e=p&&p.examples&&p.examples[idx];
+    return e?{k,pid,idx,p,e}:null;
+  }).filter(Boolean);
+  exFavs=exItems.map(o=>o.k);store.set('exFavs',exFavs);   // 顺手清掉失效条目
+  $('exFavCount').textContent=exItems.length?`（${exItems.length} 条）`:'';
+  $('exFavList').innerHTML=exItems.length?exItems.map(o=>`
+    <div class="ph" data-pid="${o.pid}" data-idx="${o.idx}">
+      <div class="ph-main"><div class="ph-en">${esc(o.e.en)}</div><div class="ph-zh">${esc(o.e.zh)}</div><div class="exfav-src">出自：${esc(o.p.en)}</div></div>
+      ${miniPlay(o.e.en,'播放例句')}<button class="exfav" data-unfav="${o.k}" title="取消收藏">★</button>
+    </div>`).join(''):'<div class="empty">还没收藏例句，进例句页点右上角 ☆，或在例句列表点 ☆</div>';
+  $('exFavList').querySelectorAll('.ph').forEach(el=>el.onclick=ev=>{
+    const un=ev.target.closest('[data-unfav]');
+    if(un){exFavs=exFavs.filter(k=>k!==un.dataset.unfav);store.set('exFavs',exFavs);renderMe();return;}
+    if(ev.target.closest('.mini-play'))return;
+    selectPhrase(+el.dataset.pid);
+    openExample(+el.dataset.idx);
+  });
+
+  /* 收藏的单词：长按任意例句/主句里的单词加入 */
+  $('wordFavCount').textContent=wordFavs.length?`（${wordFavs.length} 个）`:'';
+  $('wordFavList').innerHTML=wordFavs.length?wordFavs.map(o=>`
+    <div class="ph" data-word="${esc(o.w)}">
+      <div class="ph-main">
+        <div class="ph-en">${esc(o.w)}${o.ipa?' <span style="font-weight:400;font-size:12.5px;color:var(--brand2)">/'+esc(o.ipa)+'/</span>':''}</div>
+        <div class="ph-zh">出自：${esc(o.from||'')}</div>
+      </div>
+      <button class="mini-play" type="button" data-play="${esc(o.w)}" title="播放单词">🔊</button>
+      <button class="exfav" data-unword="${esc(o.w)}" title="取消收藏">✕</button>
+    </div>`).join(''):'<div class="empty">还没收藏单词，长按句子里任意单词即可收藏（电脑上也可右键点单词）</div>';
+  $('wordFavList').querySelectorAll('.ph').forEach(el=>el.onclick=ev=>{
+    const un=ev.target.closest('[data-unword]');
+    if(un){wordFavs=wordFavs.filter(x=>x.w!==un.dataset.unword);store.set('wordFavs',wordFavs);renderMe();return;}
+    if(ev.target.closest('.mini-play'))return;
+    toast('长按句子里的单词可收藏 · 点 🔊 听发音');
+  });
 }
 
 /* ================= 启动 ================= */
 history.replaceState({page:'library'},'',location.pathname+location.search);
-renderCats();renderList();updateStats();selectPhrase(PHRASES[0].id);showPage('library');
+renderCats();renderLevels();renderList();updateStats();selectPhrase(PHRASES[0].id);syncExFav();showPage('library');
 if(history.state&&PAGES.includes(history.state.page))showPage(history.state.page);
 
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 }
 </script>
+<div class="wftip" id="wftip"></div>
 </body>
 </html>
