@@ -42,6 +42,8 @@ button{cursor:pointer}
 .topbar .back{border:none;background:none;color:var(--brand);font-size:16px;font-weight:650;padding:6px 4px;min-width:52px;text-align:left}
 .topbar .ttl{flex:1;font-size:15px;font-weight:700;text-align:center}
 .topbar .act{min-width:52px;text-align:right;font-size:13px;color:var(--sub);border:none;background:none;white-space:nowrap}
+.topbar .act.favbtn{min-width:88px;display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:12.5px;font-weight:650;text-align:center;transition:.15s}
+.topbar .act.favbtn.on{background:#f59e0b;border-color:#f59e0b;color:#fff;box-shadow:0 3px 10px rgba(245,158,11,.35)}
 
 /* ---------- 搜索 + 分类 ---------- */
 .listhead{position:sticky;top:0;z-index:15;background:var(--bg);padding:12px 14px 8px}
@@ -83,7 +85,8 @@ mark{background:#fff3a3;color:inherit;border-radius:3px;padding:0 1px}
 .ph-en{font-weight:650;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph-zh{font-size:12.5px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph .arrow{color:#cbd5e1;font-size:18px;flex-shrink:0}
-.fav{color:#f59e0b;font-size:15px;flex-shrink:0}
+.fav{color:#f59e0b;font-size:17px;flex-shrink:0;line-height:1;
+  filter:drop-shadow(0 1px 2px rgba(245,158,11,.35))}
 .empty{padding:40px 20px;text-align:center;color:var(--sub);font-size:13px}
 
 /* ---------- 详情页 ---------- */
@@ -200,14 +203,15 @@ audio{height:36px;width:100%;margin-top:10px}
 .q-words{font-size:11.5px;font-weight:400;color:var(--sub);margin-top:4px;line-height:1.7}
 .q-words i{font-style:normal;opacity:.85}
 /* 长按单词收藏 */
-.wf{border-radius:4px;padding:0 1px;cursor:pointer;-webkit-touch-callout:none;user-select:none}
-.wf.faved{background:#fef3c7;border-bottom:2px solid #f59e0b}
+.wf{border-radius:5px;padding:0 1px;cursor:pointer;-webkit-touch-callout:none;user-select:none}
+.wf.faved{background:#fde68a;border-bottom:2px solid #f59e0b;box-shadow:0 0 0 1.5px rgba(245,158,11,.45);font-weight:700;color:#92400e}
+.wf.faved::after{content:'★';font-size:9px;color:#d97706;margin-left:1px;vertical-align:super;line-height:1}
 .wftip{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:#1e293b;color:#fff;
   padding:9px 16px;border-radius:999px;font-size:12.5px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.2);
   opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
 .wftip.show{opacity:1}
-.exfav-mini{border:none;background:none;color:var(--sub);font-size:15px;cursor:pointer;padding:2px 5px;flex-shrink:0}
-.exfav-mini.on{color:#f59e0b}
+.exfav-mini{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#cbd5e1;font-size:17px;line-height:1;cursor:pointer;padding:0;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;transition:.15s}
+.exfav-mini.on{background:#f59e0b;border-color:#f59e0b;color:#fff;box-shadow:0 3px 10px rgba(245,158,11,.35)}
 .opts{display:flex;flex-direction:column;gap:9px;margin:16px 0}
 .opt{padding:14px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:14px;text-align:left;transition:.15s;width:100%}
 .opt:active{background:#f8f9ff}
@@ -310,8 +314,12 @@ audio{height:36px;width:100%;margin-top:10px}
 .statcard span{font-size:12.5px;color:var(--sub)}
 .mesec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
 .melist .ph{margin-bottom:9px}
+.favjump{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.favjump button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--sub);font-size:11.5px;box-shadow:var(--shadow);cursor:pointer}
+.favjump b{font-size:19px;color:#f59e0b;line-height:1.2}
+.favhint{font-size:11px;color:var(--sub);margin-top:6px}
 
-/* ---------- 底部 Tab：只有三个模块，固定在底 ---------- */
+/* ---------- 底部 Tab：五个模块，固定在底 ---------- */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(30,41,59,.05)}
 .tabbar button{flex:1;border:none;background:none;padding:11px 4px 9px;color:#94a3b8;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .tabbar button .ti{font-size:19px;line-height:1}
@@ -392,7 +400,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
   <div class="topbar">
     <button class="back" data-back>‹ 返回</button>
     <div class="ttl">句子详情</div>
-    <button class="act" id="btnFav">☆</button>
+    <button class="act favbtn" id="btnFav">☆ 收藏</button>
   </div>
   <div class="detail">
     <div class="dcard">
@@ -400,6 +408,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       <div class="d-zh" id="dZh"></div>
       <div class="keybox hide" id="dKey"></div>
       <div class="dcats" id="dCats"></div>
+      <div class="favhint">长按句中任意单词可收藏单词 · 右上角「☆ 收藏」收藏整句</div>
       <div class="d-tools">
         <button class="seclevel" id="btnLevel">○ 生疏</button>
         <span class="chipbtn" id="chainHint">点连读符号看说明</span>
@@ -468,7 +477,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
   <div class="topbar">
     <button class="back" data-back>‹ 返回</button>
     <div class="ttl">例句</div>
-    <button class="act" id="btnExFav">☆</button>
+    <button class="act favbtn" id="btnExFav">☆ 收藏例句</button>
   </div>
   <div class="detail">
     <div class="exbig">
@@ -538,6 +547,11 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       <div class="statcard"><b id="meStreak">0</b><span>连续天数</span></div>
       <div class="statcard"><b id="meBest">-</b><span>听力最佳</span></div>
     </div>
+    <div class="favjump" id="favJump">
+      <button type="button" data-jump="secFav"><b id="jFav">0</b><span>收藏的句子</span></button>
+      <button type="button" data-jump="secExFav"><b id="jExFav">0</b><span>收藏的例句</span></button>
+      <button type="button" data-jump="secWordFav"><b id="jWordFav">0</b><span>收藏的单词</span></button>
+    </div>
     <div class="mesec" style="margin-bottom:14px">
       <div class="sec-title">造句 · 卡壳本</div>
       <div id="meDrill"></div>
@@ -546,15 +560,15 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       <div class="sec-title">分类编码表 · 编号查表</div>
       <div id="meCatTable"></div>
     </div>
-    <div class="mesec">
-      <div class="sec-title">我的收藏</div>
+    <div class="mesec" id="secFav">
+      <div class="sec-title">收藏的句子 <span id="favCount" style="font-size:12px;color:var(--sub);font-weight:400"></span></div>
       <div class="melist" id="favList"></div>
     </div>
-    <div class="mesec" style="margin-top:14px">
+    <div class="mesec" id="secExFav" style="margin-top:14px">
       <div class="sec-title">收藏的例句 <span id="exFavCount" style="font-size:12px;color:var(--sub);font-weight:400"></span></div>
       <div class="melist" id="exFavList"></div>
     </div>
-    <div class="mesec" style="margin-top:14px">
+    <div class="mesec" id="secWordFav" style="margin-top:14px">
       <div class="sec-title">收藏的单词 <span id="wordFavCount" style="font-size:12px;color:var(--sub);font-weight:400"></span></div>
       <div class="melist" id="wordFavList"></div>
     </div>
@@ -936,7 +950,7 @@ function renderList(){
       ${p.fillable?'<span class="filltag" title="带连读 / 失爆 / 同化标记，可练连读填空">⇄</span>':''}
       <div class="ph-main"><div class="ph-en">${hl(p.en)}</div><div class="ph-zh">${hl(p.zh)}</div></div>
       ${miniPlay(p.en,'播放整句')}
-      ${favs.includes(p.id)?'<span class="fav">★</span>':''}<span class="arrow">›</span>
+      ${favs.includes(p.id)?'<span class="fav" title="已收藏整句">★</span>':''}<span class="arrow">›</span>
     </div>`).join(''):'<div class="empty">没找到，换个关键词或切到「全部」分类 / 难度试试</div>';
   $('phrases').querySelectorAll('.ph').forEach(el=>el.onclick=()=>{selectPhrase(+el.dataset.id);navigate('detail');});
   $('searchInfo').textContent=(keyword||filterCats.size||filterLevel!=='all')
@@ -989,7 +1003,7 @@ function selectPhrase(id){
         <div style="font-size:10.5px;color:var(--sub);margin-top:5px">长按任意单词可收藏</div>
       </div>
       <button class="ex-play" data-en="${e.en.replace(/"/g,'&quot;')}">🔊</button>
-      <button class="exfav-mini ${exFavs.includes(cur.id+':'+i)?'on':''}" data-exfav="${i}" title="收藏这句例句">${exFavs.includes(cur.id+':'+i)?'★':'☆'}</button>
+      <button class="exfav-mini ${exFavs.includes(cur.id+':'+i)?'on':''}" data-exfav="${i}" title="${exFavs.includes(cur.id+':'+i)?'取消收藏这句例句':'收藏这句例句'}">${exFavs.includes(cur.id+':'+i)?'★':'☆'}</button>
     </div>`).join('');
   $('exlist').querySelectorAll('.ex').forEach(el=>el.onclick=ev=>{
     if(ev.target.closest('.ex-play'))return;
@@ -998,8 +1012,10 @@ function selectPhrase(id){
     openExample(+el.dataset.i);
   });
   $('exlist').querySelectorAll('.ex-play').forEach(b=>b.onclick=ev=>{ev.stopPropagation();speak(b.dataset.en,.95);});
-  $('btnFav').textContent=favs.includes(cur.id)?'★':'☆';
-  $('btnFav').style.color=favs.includes(cur.id)?'#f59e0b':'var(--sub)';
+  const favOn=favs.includes(cur.id);
+  $('btnFav').textContent=favOn?'★ 已收藏':'☆ 收藏';
+  $('btnFav').classList.toggle('on',favOn);
+  $('btnFav').title=favOn?'取消收藏这句':'收藏这句';
   updateLevelBtn();
   $('result').classList.remove('show');
   $('fallback').classList.remove('show');
@@ -1044,9 +1060,10 @@ const exKey=()=>curEx?curEx.phrase.id+':'+curEx.idx:'';
 const exFavOn=()=>exFavs.includes(exKey());
 function syncExFav(){
   const b=$('btnExFav');if(!b)return;
-  b.textContent=exFavOn()?'★ 已收藏':'☆ 收藏例句';
-  b.style.color=exFavOn()?'#f59e0b':'var(--sub)';
-  b.title=exFavOn()?'取消收藏这句例句':'收藏这句例句';
+  const on=exFavOn();
+  b.textContent=on?'★ 已收藏':'☆ 收藏例句';
+  b.classList.toggle('on',on);
+  b.title=on?'取消收藏这句例句':'收藏这句例句';
 }
 function loopStat(txt,on){
   const st=$('loopStat');if(st){st.textContent=txt;st.classList.toggle('on',!!on);}
@@ -2052,12 +2069,16 @@ function renderMe(){
   const clr=$('drillClear');
   if(clr)clr.onclick=()=>{drillStuck=[];store.set('drillStuck',drillStuck);renderMe();};
   $('meCatTable').innerHTML=catTableHTML();
+  $('favJump').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const el=$(b.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('favCount').textContent=favs.length?`（${favs.length} 句）`:'';
   $('favList').innerHTML=favs.length?PHRASES.filter(p=>favs.includes(p.id)).map(p=>`
     <div class="ph" data-id="${p.id}">
       <span class="dot m${mastery[p.id]||0}"></span>
       <div class="ph-main"><div class="ph-en">${p.en}</div><div class="ph-zh">${p.zh}</div></div>
       ${miniPlay(p.en,'播放整句')}<span class="arrow">›</span>
-    </div>`).join(''):'<div class="empty">还没收藏，去句库点 ☆ 收藏喜欢的句子</div>';
+    </div>`).join(''):'<div class="empty">还没收藏句子，进任意句子详情点右上角「☆ 收藏」</div>';
   $('favList').querySelectorAll('.ph').forEach(el=>el.onclick=()=>{selectPhrase(+el.dataset.id);navigate('detail');});
 
   /* 收藏的例句：'主句id:例句序号' → 回查句库拿英文/中文/出处 */
@@ -2069,11 +2090,14 @@ function renderMe(){
   }).filter(Boolean);
   exFavs=exItems.map(o=>o.k);store.set('exFavs',exFavs);   // 顺手清掉失效条目
   $('exFavCount').textContent=exItems.length?`（${exItems.length} 条）`:'';
+  $('jFav').textContent=favs.length;
+  $('jExFav').textContent=exItems.length;
+  $('jWordFav').textContent=wordFavs.length;
   $('exFavList').innerHTML=exItems.length?exItems.map(o=>`
     <div class="ph" data-pid="${o.pid}" data-idx="${o.idx}">
       <div class="ph-main"><div class="ph-en">${esc(o.e.en)}</div><div class="ph-zh">${esc(o.e.zh)}</div><div class="exfav-src">出自：${esc(o.p.en)}</div></div>
       ${miniPlay(o.e.en,'播放例句')}<button class="exfav" data-unfav="${o.k}" title="取消收藏">★</button>
-    </div>`).join(''):'<div class="empty">还没收藏例句，进例句页点右上角 ☆，或在例句列表点 ☆</div>';
+    </div>`).join(''):'<div class="empty">还没收藏例句，进例句详情点右上角「☆ 收藏例句」，或在句子的例句列表点右侧 ☆</div>';
   $('exFavList').querySelectorAll('.ph').forEach(el=>el.onclick=ev=>{
     const un=ev.target.closest('[data-unfav]');
     if(un){exFavs=exFavs.filter(k=>k!==un.dataset.unfav);store.set('exFavs',exFavs);renderMe();return;}

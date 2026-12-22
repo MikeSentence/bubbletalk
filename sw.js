@@ -1,7 +1,7 @@
 /* 泡泡听说 BubbleTalk Service Worker：离线可打开 + 秒开。
    策略：同源 GET 一律「先网络、失败回落缓存」——发新版后能立刻更新，断网照常用。
    注意：TTS 音色与语音识别走浏览器/系统能力，不经过本 SW，需联网的部分不受离线缓存影响。 */
-const CACHE = 'bubbletalk-v17';
+const CACHE = 'bubbletalk-v19';
 const QS = self.location.search || '';
 const CORE = [
   './', './index.html', './data.js?v=9', './extra.js?v=9', './ipa.js?v=9', './manifest.webmanifest?v=7',
