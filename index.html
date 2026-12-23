@@ -82,7 +82,18 @@ mark{background:#fff3a3;color:inherit;border-radius:3px;padding:0 1px}
 .ph{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow);transition:.15s}
 .ph:active{transform:scale(.985);background:#f8f9ff}
 .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:#d8dce6}
-.dot.m1{background:#f59e0b}.dot.m2{background:var(--ok)}
+.dot.m1{background:#f87171}.dot.m2{background:#f59e0b}.dot.m3{background:var(--ok)}
+.resume-card{width:calc(100% - 28px);display:flex;align-items:center;gap:11px;text-align:left;background:#fff;border:1px solid #c7d2fe;border-radius:14px;padding:12px 13px;margin:12px 14px 0;box-shadow:var(--shadow);color:var(--ink);cursor:pointer}
+.resume-ic{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:13px;flex-shrink:0}
+.resume-main{flex:1;min-width:0}
+.resume-t{font-size:12px;color:var(--brand);font-weight:700;display:flex;gap:6px;align-items:baseline}
+.resume-t small{color:var(--sub);font-weight:400;font-size:11px}
+.resume-en{font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.resume-due{display:inline-block;margin:6px 14px 0;border:1px solid #c7d2fe;background:#eef2ff;color:var(--brand);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:650;cursor:pointer}
+.searchinfo button{border:none;background:none;color:var(--brand);font-size:12px;font-weight:650;cursor:pointer;padding:0 0 0 6px}
+.ph.last{border-color:#c7d2fe;background:#f8f9ff}
+.lasttag{font-size:10.5px;color:var(--brand);background:#eef2ff;border-radius:6px;padding:2px 5px;flex-shrink:0}
+.chipbtn:disabled{opacity:.45;cursor:default}
 .ph-main{flex:1;min-width:0}
 .ph-en{font-weight:650;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph-zh{font-size:12.5px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -456,6 +467,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       <span>听力最佳 <b id="stBest">-</b></span>
     </div>
   </div>
+  <div id="resumeBox"></div>
   <div class="listhead">
     <input class="search" id="search" placeholder="🔍 搜英文 / 中文 / 词块 / 例句 / 场景…（空格分隔多词）">
     <div class="catbar">
@@ -464,7 +476,6 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
     </div>
     <div class="levels" id="levels"></div>
     <div class="catpanel hide" id="catPanel"></div>
-    <div class="stages" id="stages"></div>
     <div class="searchinfo" id="searchInfo"></div>
   </div>
   <div class="list" id="phrases"></div>
@@ -486,7 +497,8 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       <div class="dcats" id="dCats"></div>
       <div class="favhint">长按句中任意单词可收藏单词 · 右上角「☆ 收藏」收藏整句</div>
       <div class="d-tools">
-        <button class="seclevel" id="btnLevel">○ 生疏</button>
+        <span class="seclevel" id="lvBadge">○ 未学</span>
+        <button class="chipbtn" id="btnUnfamiliar" type="button">我还不熟</button>
         <span class="chipbtn" id="chainHint">点连读符号看说明</span>
       </div>
       <div class="playbar">
@@ -637,10 +649,6 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       <div id="meDrill"></div>
     </div>
     <div class="mesec" style="margin-bottom:14px">
-      <div class="sec-title">当前学段词库</div>
-      <div id="meStageBox"></div>
-    </div>
-    <div class="mesec" style="margin-bottom:14px">
       <div class="sec-title">分类编码表 · 编号查表</div>
       <div id="meCatTable"></div>
     </div>
@@ -721,7 +729,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
 <section class="page" id="page-hub">
   <div class="hero">
     <div class="brand"><span class="ic">🧩</span>专项学习</div>
-    <div class="tagline">词块 · 音标 · 时态 · 词性</div>
+    <div class="tagline">词块 · 音标 · 语法</div>
   </div>
   <div class="hub" id="hubBox"></div>
 </section>
@@ -745,7 +753,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
 <script src="data.js?v=10"></script>
 <script src="extra.js?v=10"></script>
 <script src="ipa.js?v=10"></script>
-<script src="stage.js?v=10"></script>
+<script src="stage.js?v=11"></script>
 <script src="phonics.js?v=10"></script>
 <script>
 /* ================= 合并精讲句库 + 扩展句库 ================= */
@@ -795,7 +803,7 @@ if(!PHRASES.length||PHRASES[0].level===undefined){
   const lo=arr[Math.floor(arr.length*.35)][0], hi=arr[Math.floor(arr.length*.65)][0];
   arr.forEach(([d,p])=>{p.diff=+d.toFixed(1);p.level=d<lo?'A':d>hi?'C':'B';});
 }
-const levelCount=L=>L==='all'?stagePool().length:stagePool().filter(p=>p.level===L).length;
+const levelCount=L=>L==='all'?PHRASES.length:PHRASES.filter(p=>p.level===L).length;
 
 /* ================= 状态 ================= */
 const $ = id => document.getElementById(id);
@@ -803,7 +811,113 @@ const store = {
   get(k,d){try{const v=localStorage.getItem('lk_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem('lk_'+k,JSON.stringify(v))}catch(e){}}
 };
+/* ---------- 句子掌握度：客观证据 + 时间衰减 ----------
+   lk_mastery: { [id]: {lv:0..3, s, last, seen} }
+   lv 0未学 / 1生疏 / 2熟悉 / 3掌握；s=连续「不看提示独立答对」次数；last=最近有效证据时间 */
+const MASTERY={DECAY_DAYS:14,DUE_DAYS:{2:3,3:14},READ_OK:80};
 let mastery = store.get('mastery',{});
+(function(){
+  let ch=false;
+  Object.keys(mastery).forEach(k=>{
+    const v=mastery[k];
+    if(typeof v==='number'){mastery[k]={lv:v===2?2:v===1?1:0,s:0,last:0,seen:true};ch=true;}
+  });
+  if(ch)store.set('mastery',mastery);
+})();
+function mGet(id){
+  const v=mastery[id];
+  if(!v||typeof v!=='object')return {lv:0,s:0,last:0,seen:false};
+  if(v.lv>=2&&v.last&&Date.now()-v.last>MASTERY.DECAY_DAYS*864e5){
+    v.lv--;v.s=Math.max(0,(v.s||0)-1);
+    v.last=Date.now()-((MASTERY.DUE_DAYS[v.lv]||3)+1)*864e5;   // 退档后即到期，且不再重复衰减
+    store.set('mastery',mastery);
+  }
+  return v;
+}
+function mLv(id){return mGet(id).lv||0;}
+function mSave(id,v){
+  mastery[id]=v;store.set('mastery',mastery);
+  updateStats();renderList();renderResume();
+  if(cur&&cur.id===+id)updateLevelBtn();
+}
+function mDueIds(){
+  const now=Date.now(),out=[];
+  Object.keys(mastery).forEach(k=>{
+    const v=mastery[k];if(!v||typeof v!=='object')return;
+    const d=MASTERY.DUE_DAYS[v.lv];
+    if(d&&v.last&&now-v.last>=d*864e5)out.push(+k);
+  });
+  return out.sort((a,b)=>(mastery[a].last||0)-(mastery[b].last||0));
+}
+function masteryEvidence(id,kind,ok,independent){
+  const v=mGet(id),now=Date.now();
+  v.seen=true;
+  if(kind==='read'){
+    if(v.last&&now-v.last<864e5)return;   // 同句 24 小时内只计一次跟读证据
+    if(ok&&v.lv<=1)v.lv=2;
+    else if(!ok&&v.lv>=2){v.lv=1;v.s=0;}
+    v.last=now;
+  }else if(kind==='drill'){
+    if(v.lv===0)v.lv=1;
+    v.last=now;
+  }else if(ok&&independent){
+    const prev=v.last;
+    v.s=Math.min(3,(v.s||0)+1);
+    v.lv=(v.s>=2&&prev&&now-prev>=864e5)?3:2;   // 跨天再次独立答对才算掌握
+    v.last=now;
+  }else if(ok){
+    if(v.lv<=1)v.lv=1;
+    v.s=0;v.last=now;
+  }else{
+    v.s=0;v.lv=Math.max(1,(v.lv||0)-1);v.last=now;
+  }
+  mSave(id,v);
+}
+/* ---------- 继续上次：记录最后打开的句子（不新增导航层级） ---------- */
+let resume = store.get('resume',null);
+let reviewDue = false;
+function setResume(id,via){
+  resume={id,at:Date.now(),via:via||'view'};
+  store.set('resume',resume);renderResume();
+}
+function agoText(ts){
+  const d=Date.now()-ts;
+  if(d<60000)return '刚刚';
+  if(d<3600000)return Math.floor(d/60000)+' 分钟前';
+  if(d<86400000)return Math.floor(d/3600000)+' 小时前';
+  const days=Math.floor(d/86400000);
+  return days===1?'昨天':days+' 天前';
+}
+function goResume(){
+  const p=resume&&PHRASES.find(x=>x.id===resume.id);
+  if(!p)return;
+  selectPhrase(p.id);navigate('detail');
+  const el=$('phrases').querySelector('.ph[data-id="'+p.id+'"]');
+  if(el&&isWide())el.scrollIntoView({block:'center'});
+}
+function exitReview(){
+  reviewDue=false;keyword='';$('search').value='';
+  filterCats.clear();filterLevel='all';
+  renderCats();renderLevels();renderList();renderResume();
+}
+function renderResume(){
+  const box=$('resumeBox');if(!box)return;
+  const p=resume&&PHRASES.find(x=>x.id===resume.id);
+  if(!p){box.innerHTML='';return;}
+  const idx=PHRASES.findIndex(x=>x.id===p.id)+1;
+  const due=mDueIds().length;
+  box.innerHTML=`<button class="resume-card" type="button" id="resumeGo">
+      <span class="resume-ic">▶</span>
+      <span class="resume-main"><span class="resume-t">继续 · 第 ${idx} 句 <small>${agoText(resume.at)}</small></span><span class="resume-en">${esc(p.en)}</span></span>
+      <span class="arrow">›</span>
+    </button>`+(due?`<button class="resume-due" type="button" id="resumeDue">待复习 ${due} 句 ›</button>`:'');
+  $('resumeGo').onclick=goResume;
+  if(due)$('resumeDue').onclick=()=>{
+    reviewDue=true;keyword='';$('search').value='';
+    filterCats.clear();filterLevel='all';
+    renderCats();renderLevels();renderList();renderResume();
+  };
+}
 let favs    = store.get('favs',[]);
 let exFavs  = store.get('exFavs',[]);   // 收藏的例句：'主句id:例句序号'
 let best    = store.get('best',null);
@@ -827,7 +941,7 @@ let currentPage = 'library';
 })();
 
 function updateStats(){
-  const m=Object.values(mastery).filter(v=>v===2).length;
+  const m=Object.keys(mastery).filter(k=>mLv(+k)===3).length;
   const s=store.get('streak',0), b=best===null?'-':best+'%';
   [['stMastered',m],['stStreak',s],['stBest',b],['meTotal',PHRASES.length],['meMastered',m],['meStreak',s],['meBest',b]]
     .forEach(([id,v])=>{ const el=$(id); if(el) el.textContent=v; });
@@ -850,6 +964,7 @@ function showPage(page){
   if(page!=='detail') stopRec();
   if(page!=='drill') drillAbort();
   clearTimeout(quizAutoTimer);clearTimeout(fillAutoTimer);   // 切页时取消未播出的自动播放
+  if(page==='library') renderResume();
   if(page==='practice') renderPractice();
   if(page==='hub') renderHub();
   if(page==='trans'){renderTransLocal();renderTransQuota();ensureEnIpa();}
@@ -1092,7 +1207,6 @@ function hay(p){
 function match(p,orMode){
   if(filterCats.size&&![...filterCats].some(c=>(p.cats||[]).includes(c)))return false;
   if(filterLevel!=='all'&&p.level!==filterLevel)return false;
-  if(!stagePass(p))return false;
   const ks=kwList();if(!ks.length)return true;
   const h=hay(p);
   return orMode?ks.some(k=>h.includes(k)):ks.every(k=>h.includes(k));
@@ -1114,26 +1228,30 @@ function renderList(){
   let orMode=false;
   let list=PHRASES.filter(p=>match(p,false));
   if(!list.length&&ks.length>1){orMode=true;list=PHRASES.filter(p=>match(p,true));}
+  if(reviewDue){const due=new Set(mDueIds());list=list.filter(p=>due.has(p.id));}
   $('phrases').innerHTML=list.length?list.map(p=>`
-    <div class="ph" data-id="${p.id}">
-      <span class="dot m${mastery[p.id]||0}"></span>
+    <div class="ph${resume&&resume.id===p.id?' last':''}" data-id="${p.id}">
+      <span class="dot m${mLv(p.id)}"></span>
       <span class="lv lv${p.level}" title="${LEVEL_NAME[p.level]}（相对难度，难度分 ${p.diff}）">${p.level}</span>
       ${p.fillable?'<span class="filltag" title="带连读 / 失爆 / 同化标记，可练连读填空">⇄</span>':''}
       <div class="ph-main"><div class="ph-en">${hl(p.en)}</div><div class="ph-zh">${hl(p.zh)}</div></div>
       ${miniPlay(p.en,'播放整句')}
-      ${favs.includes(p.id)?'<span class="fav" title="已收藏整句">★</span>':''}<span class="arrow">›</span>
-    </div>`).join(''):'<div class="empty">没找到，换个关键词或切到「全部」分类 / 难度试试</div>';
+      ${favs.includes(p.id)?'<span class="fav" title="已收藏整句">★</span>':''}
+      ${resume&&resume.id===p.id?'<span class="lasttag">上次</span>':''}<span class="arrow">›</span>
+    </div>`).join(''):'<div class="empty">'+(reviewDue?'暂时没有到期的句子，先继续往下学吧':'没找到，换个关键词或切到「全部」分类 / 难度试试')+'</div>';
   $('phrases').querySelectorAll('.ph').forEach(el=>el.onclick=()=>{selectPhrase(+el.dataset.id);navigate('detail');});
-  const stTag=curStage==='all'?'':' · 学段「'+curStageName()+'」';
-  $('searchInfo').textContent=(keyword||filterCats.size||filterLevel!=='all'||curStage!=='all')
-    ? `找到 ${list.length} 句${keyword?' · 关键词「'+keyword+'」':''}${filterCats.size?' · 分类「'+catLabelOf(filterCats)+'」':''}${filterLevel!=='all'?' · 难度「'+LEVEL_NAME[filterLevel]+'」':''}${stTag}${orMode?' · 无同时匹配，已按任一关键词显示':''}`
-    : `共 ${PHRASES.length} 句（带 ⇄ 标记的 ${PHRASES.filter(p=>p.fillable).length} 句可练连读填空） · 可按学段 / 场景 / 难度筛选`;
+  $('searchInfo').innerHTML=reviewDue
+    ? `到期复习 ${list.length} 句 <button class="exitrev" id="exitReview" type="button">✕ 退出</button>`
+    : ((keyword||filterCats.size||filterLevel!=='all')
+      ? `找到 ${list.length} 句${keyword?' · 关键词「'+esc(keyword)+'」':''}${filterCats.size?' · 分类「'+catLabelOf(filterCats)+'」':''}${filterLevel!=='all'?' · 难度「'+LEVEL_NAME[filterLevel]+'」':''}${orMode?' · 无同时匹配，已按任一关键词显示':''}`
+      : `共 ${PHRASES.length} 句（带 ⇄ 标记的 ${PHRASES.filter(p=>p.fillable).length} 句可练连读填空） · 可按场景 / 难度筛选`);
+  const er=$('exitReview');if(er)er.onclick=exitReview;
 }
 $('search').oninput=e=>{keyword=e.target.value.trim();renderList();};
 
 /* ================= 短句详情 ================= */
 const JOIN_SYM={link:'⌒',assim:'≈',stop:'×',elision:'↝'};
-function selectPhrase(id){
+function selectPhrase(id,noResume){
   cur=PHRASES.find(p=>p.id===id);
   stopLoop();stopRec();
   /* 精讲 30 条用原手写拆解；扩展 990 条用 MAIN_IPA 自动拆解，统一渲染同一张「连读拆解」卡 */
@@ -1193,12 +1311,15 @@ function selectPhrase(id){
   $('fallback').classList.remove('show');
   $('playback').classList.add('hide');
   if($('playback').src)$('playback').removeAttribute('src');
+  if(!noResume)setResume(id,'view');
   renderList();
 }
 function updateLevelBtn(){
-  const lv=mastery[cur.id]||0;
-  $('btnLevel').textContent=['○ 生疏','◐ 熟悉','● 掌握'][lv];
-  $('btnLevel').style.color=lv===2?'var(--ok)':lv===1?'var(--warn)':'var(--sub)';
+  if(!cur)return;
+  const lv=mLv(cur.id);
+  $('lvBadge').textContent=['○ 未学','◐ 生疏','◑ 熟悉','● 掌握'][lv];
+  $('lvBadge').style.color=lv===3?'var(--ok)':lv===2?'var(--warn)':lv===1?'#e11d48':'var(--sub)';
+  $('btnUnfamiliar').disabled=lv<=1;
 }
 $('btnFav').onclick=()=>{
   if(!cur)return;
@@ -1206,10 +1327,10 @@ $('btnFav').onclick=()=>{
   if(i>=0)favs.splice(i,1);else favs.push(cur.id);
   store.set('favs',favs);selectPhrase(cur.id);
 };
-$('btnLevel').onclick=()=>{
+$('btnUnfamiliar').onclick=()=>{
   if(!cur)return;
-  mastery[cur.id]=((mastery[cur.id]||0)+1)%3;
-  store.set('mastery',mastery);updateLevelBtn();renderList();updateStats();
+  const v=mGet(cur.id);v.lv=1;v.s=0;v.last=Date.now();v.seen=true;
+  mSave(cur.id,v);toast('已标为生疏，会多安排复习');
 };
 $('btnSlow').onclick=e=>cur&&speak(cur.en,.7,e.currentTarget);
 $('btnNorm').onclick=e=>cur&&speak(cur.en,1,e.currentTarget);
@@ -1545,6 +1666,7 @@ function gradeRecording(){
     if(!local){showFallback('录音太短，再说一遍试试。');return;}
     if(local.reason){showFallback(local.reason);return;}
     showLocal(local);
+    masteryEvidence(cur.id,'read',local.score>=MASTERY.READ_OK,false);
     $('fallback').classList.remove('show');
     const hint=$('localHint');if(hint)hint.textContent='已出分，下方可回放对比；再点按钮可重录。';
   }catch(e){showFallback('评分出错：'+(e&&e.message||e)+'，请重录一次。');}
@@ -1564,7 +1686,7 @@ let quizCfg=(function(){
 })();
 let quizState=null,lastRoundIds=[];   // lastRoundIds：上一组抽过的题，优先避开，让「再来一组」真正换题
 function quizPool(scope,level){
-  return stagePool().filter(p=>(scope==='all'||(p.cats||[]).includes(scope))&&(!level||level==='all'||p.level===level));
+  return PHRASES.filter(p=>(scope==='all'||(p.cats||[]).includes(scope))&&(!level||level==='all'||p.level===level));
 }
 const scopeLabel=sc=>sc==='all'?'混合全部':catLabel(sc);
 function clampCount(n,pool){
@@ -1577,11 +1699,9 @@ function renderQuizSetup(){
   const pool=quizPool(quizCfg.scope,quizCfg.level), total=pool.length;
   const count=clampCount(quizCfg.count,pool);
   $('quizBox').innerHTML=`
-    <div class="qs-label">学段词库（选择后听力只从该学段句子出题）</div>
-    <div class="stages" id="qStageBox" style="margin-top:0;margin-bottom:12px"></div>
     <div class="qs-label">出题范围（指定一个分类编号，或混合全部场景）</div>
     <div class="scopechips" id="qScopes">
-      <button class="scope ${quizCfg.scope==='all'?'active':''}" data-scope="all">混合全部 <i>${stagePool().length}</i></button>
+      <button class="scope ${quizCfg.scope==='all'?'active':''}" data-scope="all">混合全部 <i>${PHRASES.length}</i></button>
       ${CAT_TABLE.map(c=>`<button class="scope ${quizCfg.scope===c.code?'active':''}" data-scope="${c.code}"><b>${c.code}</b> ${esc(c.name)} <i>${quizPool(c.code,'all').length}</i></button>`).join('')}
     </div>
     <div class="qs-label">难度（按词数 / 音节 / 长词 / 连读密度自动分档）</div>
@@ -1616,7 +1736,6 @@ function renderQuizSetup(){
   const inp=$('qCount');
   inp.onchange=()=>{quizCfg.count=clampCount(inp.value,pool);store.set('quizCfg',quizCfg);renderQuizSetup();};
   inp.onkeydown=e=>{if(e.key==='Enter')inp.blur();};
-  mountStageChips($('qStageBox'),()=>renderQuizSetup());
   $('qStart').onclick=()=>startQuiz();
 }
 function startQuiz(){
@@ -1624,7 +1743,7 @@ function startQuiz(){
   const pool=quizPool(scope,level);
   if(!pool.length){renderQuizSetup();return;}
   const n=clampCount(quizCfg.count,pool);
-  const cfg={scope,count:n,level,label:(curStage==='all'?'':curStageName()+' · ')+scopeLabel(scope)+(level==='all'?'':' · '+level+' '+LEVEL_NAME[level])};
+  const cfg={scope,count:n,level,label:scopeLabel(scope)+(level==='all'?'':' · '+level+' '+LEVEL_NAME[level])};
   Object.assign(quizCfg,{scope,count:n,level,v:2});store.set('quizCfg',quizCfg);
   let cand=pool.filter(p=>!lastRoundIds.includes(p.id));
   if(cand.length<n)cand=pool;
@@ -1659,7 +1778,6 @@ function nearCandidates(q){
   if(!zb)return out;
   for(let j=0;j<PHRASES.length;j++){
     if(j===qi)continue;
-    if(!stagePass(PHRASES[j]))continue;
     const z=_zhDisp[j];if(!z||z===zq)continue;
     const zs=jacOf(zb,_zhBg[j]);
     if(zs>=.55)continue;                       // 近似同义改写，排除
@@ -1679,7 +1797,6 @@ function hasNearNeighbor(q){
   if(!zb)return false;
   for(let j=0;j<PHRASES.length;j++){
     if(j===qi)continue;
-    if(!stagePass(PHRASES[j]))continue;
     const z=_zhDisp[j];if(!z||z===zq)continue;
     if(jacOf(zb,_zhBg[j])>=.55)continue;
     if(jacOf(eb,_enSet[j])>=.5)continue;
@@ -1756,7 +1873,7 @@ function renderQuiz(){
     return;
   }
   const q=s.qs[s.i];
-  s.answered=false;
+  s.answered=false;s.sawText=false;
   const head=`<div class="quiz-head"><span><button class="q-back" id="qBack" title="题目出得不过瘾？点这里重新出题">↻ 重新出题</button>第 ${s.i+1} / ${s.qs.length} 题 · <span class="scope-tag">${s.cfg.label}</span></span><span>得分 ${s.score}</span></div>`;
   const bar=`<div class="qbar"><i style="width:${Math.round(s.i/s.qs.length*100)}%"></i></div>`;
   if(!q._opts)q._opts=quizOptions(q);
@@ -1771,10 +1888,11 @@ function renderQuiz(){
     <button class="q-next" id="qNext">${s.i+1===s.qs.length?'查看结果 →':'下一题 →'}</button>`;
   $('qBack').onclick=()=>renderQuizSetup();
   $('qPlay').onclick=e=>speak(q.en,.9,e.currentTarget);
-  $('qShowText').onchange=e=>{const r=$('qReveal');r.innerHTML=e.target.checked?revealHTML(q):'';r.classList.toggle('show',e.target.checked);};
+  $('qShowText').onchange=e=>{const r=$('qReveal');r.innerHTML=e.target.checked?revealHTML(q):'';r.classList.toggle('show',e.target.checked);if(e.target.checked)s.sawText=true;};
   $('quizBox').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     if(s.answered)return;s.answered=true;
     const ok=b.dataset.o===q.zh;
+    masteryEvidence(q.id,'quiz',ok,!s.sawText);
     if(ok)s.score++;
     $('quizBox').querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.o===q.zh)o.classList.add('right');});
     if(!ok)b.classList.add('wrong');
@@ -1810,7 +1928,7 @@ let fillCfg=(function(){
 })();
 let fillState=null,lastFillIds=[],fillAutoTimer=null;
 function fillPool(level){
-  return stagePool().filter(p=>p.fillable&&(!level||level==='all'||p.level===level));
+  return PHRASES.filter(p=>p.fillable&&(!level||level==='all'||p.level===level));
 }
 function pickLinkBlock(q){
   const bs=q.linkBlocks&&q.linkBlocks.length?q.linkBlocks:linkBlocks(q);
@@ -1836,8 +1954,6 @@ function renderFillSetup(){
   const pool=fillPool(fillCfg.level),total=pool.length;
   const count=Math.min(fillCfg.count,total||1);
   $('fillBox').innerHTML=`
-    <div class="qs-label">学段词库（与句库同步）</div>
-    <div class="stages" id="fStageBox" style="margin-top:0;margin-bottom:10px"></div>
     <div class="qs-label">连读填空 · 挖掉整块连读词</div>
     <div class="scopechips" id="fLevels">
       ${[['all','全部难度',fillPool('all').length],['A','A 基础',fillPool('A').length],['B','B 进阶',fillPool('B').length],['C','C 挑战',fillPool('C').length]]
@@ -1850,7 +1966,6 @@ function renderFillSetup(){
     fillCfg.level=b.dataset.lv;fillCfg.count=Math.min(fillCfg.count,Math.max(1,fillPool(fillCfg.level).length));
     store.set('fillCfg',fillCfg);renderFillSetup();
   });
-  mountStageChips($('fStageBox'),()=>renderFillSetup());
   $('fStart').onclick=()=>startFill();
 }
 function startFill(){
@@ -1878,7 +1993,7 @@ function renderFill(){
   if(s.i>=s.qs.length){
     const pct=Math.round(s.score/s.qs.length*100);
     $('fillBox').innerHTML=`<div class="quiz-end">
-      <div style="font-size:13px;color:var(--sub)">连读填空${curStage==='all'?'':' · '+curStageName()}${s.level==='all'?'':' · '+s.level+' '+LEVEL_NAME[s.level]} · ${s.qs.length} 题</div>
+      <div style="font-size:13px;color:var(--sub)">连读填空${s.level==='all'?'':' · '+s.level+' '+LEVEL_NAME[s.level]} · ${s.qs.length} 题</div>
       <h2>🎉 ${s.score} / ${s.qs.length}</h2>
       <p>正确率 ${pct}% · ${pct>=90?'连读耳朵很灵！':pct>=60?'不错，再听几遍连读拆解。':'多听几遍慢速，注意连读 / 失爆的位置。'}</p>
       <div class="qs-actions">
@@ -1911,6 +2026,7 @@ function renderFill(){
   $('fillBack').onclick=()=>renderFillSetup();
   $('fillPlay').onclick=e=>speak(q.en,.9,e.currentTarget);
   $('fillHint').onclick=()=>{
+    s.usedIpa=true;
     const b=$('fillHintBox');
     b.textContent=(it.ipa?`整句音标：${it.ipa}`:'')+(bl.ipa?`　｜　横线处：${bl.ipa}`:'');
     if(!b.textContent)b.textContent='这句没有音标数据';
@@ -1923,6 +2039,7 @@ function renderFill(){
     s.answered=true;
     const clean=x=>normalize(x).replace(/['’-]/g,'');
     const ok=clean(val)===clean(bl.answer);
+    masteryEvidence(q.id,'fill',ok,!s.usedIpa);
     if(ok)s.score++;
     $('fillIn').disabled=true;$('fillSubmit').disabled=true;
     const fb=$('qFb');fb.textContent=ok?'✓ 答对了':'✗ 正确答案：'+bl.answer+(bl.ipa?'　/'+bl.ipa+'/':'');
@@ -1957,7 +2074,7 @@ let dRec=null,dChunks=[],dStream=null,dRecing=false,dAborting=false;
 let dCtx=null,dAnalyser=null,dSample=null,dEnv=[],dTimer=null,dDeadline=0;
 
 function drillPool(scope){
-  const base=stagePool().filter(p=>p.key);          // 只用带「重点词块」的句子（按当前学段过滤）
+  const base=PHRASES.filter(p=>p.key);          // 只用带「重点词块」的句子（全库）
   return (scope&&scope!=='all')?base.filter(p=>(p.cats||[]).includes(scope)):base;
 }
 function drillCount(code){return drillPool(code).length;}
@@ -2044,8 +2161,6 @@ function renderDrillSetup(){
   const pool=drillPool(drillCfg.scope),total=pool.length;
   const count=clampDrillCount(drillCfg.count,pool);
   $('drillBox').innerHTML=`
-    <div class="qs-label">学段词库（与句库同步）</div>
-    <div class="stages" id="dStageBox" style="margin-top:0;margin-bottom:12px"></div>
     <div class="qs-label">出题范围（只出带「重点词块」的句子，共 ${drillPool('all').length} 句）</div>
     <div class="scopechips" id="dScopes">
       <button class="scope ${drillCfg.scope==='all'?'active':''}" data-scope="all">混合全部 <i>${drillPool('all').length}</i></button>
@@ -2080,7 +2195,6 @@ function renderDrillSetup(){
   const inp=$('dCount');
   inp.onchange=()=>{drillCfg.count=clampDrillCount(inp.value,pool);store.set('drillCfg',drillCfg);renderDrillSetup();};
   inp.onkeydown=e=>{if(e.key==='Enter')inp.blur();};
-  mountStageChips($('dStageBox'),()=>renderDrillSetup());
   $('dStart').onclick=()=>startDrill();
 }
 function startDrill(){
@@ -2098,7 +2212,7 @@ function startDrill(){
   const seen=shuffle(others.filter(p=>lastDrillIds.includes(p.id)));
   const list=stuck.concat(fresh,seen).slice(0,n);
   lastDrillIds=list.map(p=>p.id);
-  drillState={qs:list,cfg:{scope,label:(curStage==='all'?'':curStageName()+' · ')+scopeLabel(scope),limit:drillCfg.limit},i:0,res:[],cur:null,ended:false};
+  drillState={qs:list,cfg:{scope,label:scopeLabel(scope),limit:drillCfg.limit},i:0,res:[],cur:null,ended:false};
   stopLoop();
   renderDrillQ();
 }
@@ -2212,6 +2326,7 @@ function drillMark(ok){
   const q=s.cur.q;
   const note=($('dNote')&&$('dNote').value.trim())||'';
   drillPush(ok);
+  masteryEvidence(q.id,'drill',!!ok,false);
   $('dOk').classList.toggle('on-ok',ok);
   $('dBad').classList.toggle('on-bad',!ok);
   /* 卡壳本：卡住记一条，说出来就移出（毕业） */
@@ -2274,10 +2389,11 @@ function drillMeHTML(){
 const STAGE_LIST=[
   {id:'primary',code:'p',name:'小学',desc:'只用小学大纲词（含基础口语缩略）',short:'小学'},
   {id:'junior', code:'j',name:'初中',desc:'中考词汇水平（含小学词）',short:'初中'},
+  {id:'senior', code:'h',name:'高中',desc:'高中词汇水平（含小学初中词）',short:'高中'},
   {id:'cet4',   code:'f',name:'四级',desc:'四级大纲词汇水平',short:'四级'},
   {id:'cet6',   code:'s',name:'六级',desc:'六级及词表外较高阶词',short:'六级'},
 ];
-const STAGE_CODE={p:'primary',j:'junior',f:'cet4',s:'cet6'};
+const STAGE_CODE={p:'primary',j:'junior',h:'senior',f:'cet4',s:'cet6'};
 const STAGE_BY_ID={};STAGE_LIST.forEach(s=>STAGE_BY_ID[s.id]=s);
 const STAGE_RANK={primary:1,junior:2,cet4:3,cet6:4};
 const CONTRA_MAP={
@@ -2301,10 +2417,10 @@ const CONTRA_MAP={
 let _stageIdx=null;
 function stageIndex(){
   if(_stageIdx)return _stageIdx;
-  const sv=window.STAGE_VOCAB||{p:[],j:[],f:[],s:[]},lv=new Map();
-  ['p','j','f','s'].forEach(k=>(sv[k]||[]).forEach(w=>{if(!lv.has(w))lv.set(w,k);}));
+  const sv=window.STAGE_VOCAB||{p:[],j:[],h:[],f:[],s:[]},lv=new Map();
+  ['p','j','h','f','s'].forEach(k=>(sv[k]||[]).forEach(w=>{if(!lv.has(w))lv.set(w,k);}));
   const irreg=sv.irreg||{},names=new Set(sv.names||[]);
-  const toRank={p:1,j:2,f:3,s:4},fromRank={1:'primary',2:'junior',3:'cet4',4:'cet6'};
+  const toRank={p:1,j:2,h:3,f:4,s:5},fromRank={1:'primary',2:'junior',3:'senior',4:'cet4',5:'cet6'};
   function lem(raw){
     let w=(raw||'').toLowerCase().replace(/[’]/g,"'").replace(/[^a-z']/g,'');
     if(!w)return '';
@@ -2325,7 +2441,7 @@ function stageIndex(){
   function wordRank(raw){
     const b=lem(raw);
     const k=lv.get(b);
-    return k?toRank[k]:4;      // 词表外词汇按六级/拓展处理
+    return k?toRank[k]:5;      // 词表外词汇按六级/拓展处理
   }
   function textStage(text,ignoreNames){
     const exp=(text||'').toLowerCase().replace(/[’]/g,"'").replace(/[a-z']+/g,m=>CONTRA_MAP[m]||m);
@@ -2357,35 +2473,25 @@ function stageIndex(){
   return _stageIdx;
 }
 
-/* ================= 学段选择（全局：句库与所有题池） ================= */
+/* ================= 词书学段（只服务背单词词书；句库与题池不按学段过滤） ================= */
 /* 运行时按词表词最高级别判定：p.stage = 整句学段，p.keyStage = 重点词块学段 */
 (function(){const S=stageIndex();PHRASES.forEach(p=>{p.stage=S.phraseStage(p.en);p.keyStage=p.key?S.textStage(p.key,false):p.stage;});})();
-let curStage=store.get('stage','all');
-if(curStage!=='all'&&!STAGE_BY_ID[curStage])curStage='all';
-function stagePool(){return curStage==='all'?PHRASES:PHRASES.filter(p=>p.stage===curStage);}
-function stagePass(p){return curStage==='all'||p.stage===curStage;}
-function curStageName(){return curStage==='all'?'全部学段':(STAGE_BY_ID[curStage]||{}).name||curStage;}
+let wordStage=store.get('wordStage','all');
+if(wordStage!=='all'&&!STAGE_BY_ID[wordStage])wordStage='all';
+try{localStorage.removeItem('lk_stage');}catch(e){}
+function wordStageName(){return wordStage==='all'?'全部学段':(STAGE_BY_ID[wordStage]||{}).name||wordStage;}
 function stageChipsHTML(activeId){
-  const opts=[{id:'all',name:'全部',n:PHRASES.length}].concat(STAGE_LIST.map(s=>({id:s.id,name:s.name,n:PHRASES.filter(p=>p.stage===s.id).length})));
+  const all=allKeyItems();
+  const opts=[{id:'all',name:'全部',n:all.length}].concat(STAGE_LIST.map(s=>({id:s.id,name:s.name,n:all.filter(x=>x.stage===s.id).length})));
   return opts.map(o=>`<button class="stbtn ${activeId===o.id?'active':''}" type="button" data-stage="${o.id}">${o.name}<i>${o.n}</i></button>`).join('');
 }
-function bindStageBtns(el,after){
+function mountWordStageChips(el,after){
   if(!el)return;
+  el.innerHTML=stageChipsHTML(wordStage);
   el.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{
-    curStage=b.dataset.stage;store.set('stage',curStage);
-    renderStages();renderList();
+    wordStage=b.dataset.stage;store.set('wordStage',wordStage);
     after&&after();
   });
-}
-function mountStageChips(el,after){
-  if(!el)return;
-  el.innerHTML=stageChipsHTML(curStage);
-  bindStageBtns(el,after);
-}
-function renderStages(){
-  const box=$('stages');if(!box)return;
-  box.innerHTML='<span class="stlabel">学段词库</span>'+stageChipsHTML(curStage);
-  bindStageBtns(box,null);
 }
 
 /* ================= 背单词（词块闪卡 + Leitner 间隔复习） =================
@@ -2425,7 +2531,7 @@ function allKeyItems(){
 }
 function wordPool(){
   const all=allKeyItems();
-  return curStage==='all'?all:all.filter(x=>x.stage===curStage);
+  return wordStage==='all'?all:all.filter(x=>x.stage===wordStage);
 }
 function wordStats(){
   const pool=wordPool(),now=Date.now();
@@ -2438,10 +2544,10 @@ function renderWordHome(){
   wordSession=null;
   const st=wordStats();
   $('wordBox').innerHTML=`
-    <div class="qs-label">背哪个学段的词块（与句库学段同步）</div>
+    <div class="qs-label">词书学段</div>
     <div class="stages" id="wStageBox" style="margin-top:0;margin-bottom:12px"></div>
     <div style="text-align:left">
-      <div class="qs-meta" style="margin-top:0">当前词书：<b>${curStageName()} · 重点词块</b>（共 ${st.total} 个词块）<br>
+      <div class="qs-meta" style="margin-top:0">当前词书：<b>${wordStageName()} · 重点词块</b>（共 ${st.total} 个词块）<br>
       已学过 ${st.learned} 个 · 现在到期该复习 <b>${st.due}</b> 个 · 今日已学新词 ${st.todayNew} / ${wordCfg.daily} 个</div>
       <div class="qs-label">每天新词量</div>
       <div class="numrow" id="wDaily">${[10,20,30,50].map(n=>`<button class="num ${wordCfg.daily===n?'active':''}" data-n="${n}" type="button">${n} 个</button>`).join('')}</div>
@@ -2455,7 +2561,7 @@ function renderWordHome(){
       </div>
       <div class="qs-note">背的是句库里的<b>重点词块</b>（比孤立单词更好直接拿来开口）。正面看词块想意思，点卡片翻面看释义与例句，再按真实感觉点「认识 / 模糊 / 不认识」——按 Leitner 间隔盒自动安排下次复习（10 分钟 → 1 天 → 2 天 → 4 天 → 7 天 → 15 天）。「不认识 / 模糊」的词会在本轮末尾再出现一次。</div>
     </div>`;
-  mountStageChips($('wStageBox'),()=>{wordListMode=false;renderWordHome();});
+  mountWordStageChips($('wStageBox'),()=>{wordListMode=false;renderWordHome();renderHub();});
   $('wDaily').querySelectorAll('.num').forEach(b=>b.onclick=()=>{
     wordCfg.daily=+b.dataset.n;store.set('wordCfg',wordCfg);renderWordHome();
   });
@@ -2476,7 +2582,7 @@ function renderWordList(){
   const q=wordListQuery.trim().toLowerCase();
   const list=all.filter(x=>!q||x.text.toLowerCase().includes(q)||x.zh.includes(q));
   $('wordBox').innerHTML=`
-    <div class="qs-meta" style="margin-top:0;text-align:left"><button class="q-back" id="wBackHome" type="button">‹ 返回词书</button>${curStageName()} · 共 ${all.length} 个词块${q?'，筛选出 '+list.length+' 个':''}</div>
+    <div class="qs-meta" style="margin-top:0;text-align:left"><button class="q-back" id="wBackHome" type="button">‹ 返回词书</button>${wordStageName()} · 共 ${all.length} 个词块${q?'，筛选出 '+list.length+' 个':''}</div>
     <input class="search" id="wListSearch" placeholder="🔍 搜词块或中文意思" value="${esc(wordListQuery)}" style="margin-bottom:12px">
     <div style="max-height:56vh;overflow-y:auto;text-align:left" id="wListBody"></div>`;
   const body=$('wListBody');
@@ -2521,7 +2627,7 @@ function renderWordCard(){
   if(!s.q.length){
     const st=s.stats||{new:0,review:0,yes:0};
     $('wordBox').innerHTML=`<div class="quiz-end">
-      <div style="font-size:13px;color:var(--sub)">${curStageName()} · 词块闪卡</div>
+      <div style="font-size:13px;color:var(--sub)">${wordStageName()} · 词块闪卡</div>
       <h2>${s.single?'这张卡片看完了':'🎉 本轮完成'}</h2>
       <p>${s.single?'可以点下方按钮看这个词的出处句子，或继续背一组。':`本轮新学 ${st.new} 个 · 复习 ${st.review} 次 · 自评「认识」${st.yes} 次`}</p>
       <div class="qs-actions">
@@ -2566,7 +2672,7 @@ function renderWordCard(){
         <button class="chipbtn" type="button" id="wPlayKey">🔊 听词块发音</button>
       </div>`;
   $('wordBox').innerHTML=`
-    <div class="wprog"><span>${curStageName()} 词块 · 剩余 ${s.q.length} 张${s.single?'':'（含重学）'}</span><span>已练 ${s.done} / ${total}</span></div>
+    <div class="wprog"><span>${wordStageName()} 词块 · 剩余 ${s.q.length} 张${s.single?'':'（含重学）'}</span><span>已练 ${s.done} / ${total}</span></div>
     <div class="qbar"><i style="width:${total?Math.round(s.done/total*100):0}%"></i></div>
     ${face}`;
   const flip=()=>{if(!wordFlipped){wordFlipped=true;cancelSpeak();renderWordCard();}};
@@ -3026,15 +3132,13 @@ function renderMe(){
   const clr=$('drillClear');
   if(clr)clr.onclick=()=>{drillStuck=[];store.set('drillStuck',drillStuck);renderMe();};
   $('meCatTable').innerHTML=catTableHTML();
-  const msb=$('meStageBox');
-  if(msb){msb.innerHTML=stageChipsHTML(curStage)+`<div class="qs-note">当前：<b>${curStageName()}</b> · 句库可选 ${stagePool().length} 句。切换后句库列表、听力、填空、造句和背单词词库都会同步。</div>`;bindStageBtns(msb,()=>renderMe());}
   $('favJump').querySelectorAll('button').forEach(b=>b.onclick=()=>{
     const el=$(b.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
   });
   $('favCount').textContent=favs.length?`（${favs.length} 句）`:'';
   $('favList').innerHTML=favs.length?PHRASES.filter(p=>favs.includes(p.id)).map(p=>`
     <div class="ph" data-id="${p.id}">
-      <span class="dot m${mastery[p.id]||0}"></span>
+      <span class="dot m${mLv(p.id)}"></span>
       <div class="ph-main"><div class="ph-en">${p.en}</div><div class="ph-zh">${p.zh}</div></div>
       ${miniPlay(p.en,'播放整句')}<span class="arrow">›</span>
     </div>`).join(''):'<div class="empty">还没收藏句子，进任意句子详情点右上角「☆ 收藏」</div>';
@@ -3131,7 +3235,7 @@ function renderHub(){
   $('hubBox').innerHTML=`
     <button class="hub-card" type="button" data-open="vocab">
       <span class="hub-ic ic-blue">📖</span>
-      <span class="hub-main"><span class="hub-t">背单词</span><span class="hub-meta">${curStageName()} · 词块 ${st.total} · 已学 ${st.learned} · 到期 ${st.due}</span></span>
+      <span class="hub-main"><span class="hub-t">背单词</span><span class="hub-meta">${wordStageName()} · 词块 ${st.total} · 已学 ${st.learned} · 到期 ${st.due}</span></span>
       <span class="arrow">›</span>
     </button>
     <button class="hub-card" type="button" data-open="phonics">
@@ -3139,13 +3243,12 @@ function renderHub(){
       <span class="hub-main"><span class="hub-t">音标</span><span class="hub-meta">48 个 IPA · ${ipaBest!==null?'小测最佳 '+ipaBest+'%':'还没测过'}</span></span>
       <span class="arrow">›</span>
     </button>
-    <div class="hub-soon"><span class="hub-ic">⏳</span><span class="hub-main"><span class="hub-t">时态学习</span></span><span class="hub-tag">规划中</span></div>
-    <div class="hub-soon"><span class="hub-ic">🏷️</span><span class="hub-main"><span class="hub-t">词性学习</span></span><span class="hub-tag">规划中</span></div>`;
+    <div class="hub-soon"><span class="hub-ic">📐</span><span class="hub-main"><span class="hub-t">语法学习</span><span class="hub-meta">时态 · 从句 · 词性 · 各学段</span></span><span class="hub-tag">规划中</span></div>`;
 }
 
 /* ================= 启动 ================= */
 history.replaceState({page:'library'},'',location.pathname+location.search);
-renderStages();renderCats();renderLevels();renderList();updateStats();selectPhrase(PHRASES[0].id);syncExFav();showPage('library');
+renderCats();renderLevels();renderList();updateStats();selectPhrase(PHRASES[0].id,true);syncExFav();renderResume();showPage('library');
 if(history.state&&PAGES.includes(history.state.page))showPage(history.state.page);
 
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){

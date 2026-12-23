@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """由公开考纲词表生成词 -> 学段 映射（stage.js），不写原词表释义。
-来源：mahavivo/english-wordlists（小学大纲词汇 / 中考词汇 / CET4 / CET6）。
+来源：mahavivo/english-wordlists（小学大纲词汇 / 中考词汇 / Highschool 高中 / CET4 / CET6）。
 原始词表不进仓库，只输出单词数组与少量不规则变形表。
-用法：python gen_stage.py <词表目录>   （目录内需放下载好的 小学英语大纲词汇.txt / 中考英语词汇表.txt / CET4_edited.txt / CET6_edited.txt；词表文件不进本仓库）
+用法：python gen_stage.py <词表目录>   （目录内需放 小学英语大纲词汇.txt / 中考英语词汇表.txt / Highschool_edited.txt / CET4_edited.txt / CET6_edited.txt；词表文件不进本仓库）
 """
 import io, json, os, re, sys
 
@@ -43,6 +43,10 @@ for line in io.open(os.path.join(WL_DIR, 'CET4_edited.txt'), encoding='utf-8-sig
     w = clean_w(m.group(1))
     if w: f_all.add(w)
 s_all = parse_with_brackets(os.path.join(WL_DIR, 'CET6_edited.txt'))
+h_all = set()
+for line in io.open(os.path.join(WL_DIR, 'Highschool_edited.txt'), encoding='utf-8-sig'):
+    w = clean_w(line.split()[0]) if line.strip() else ''
+    if w: h_all.add(w)
 
 # 口语里极常用、但传统大纲词表漏收的词：按日常难度归级
 EXTRA_PRIMARY = """hey hi yeah yep nope ok okay huh hmm oh ah wow oops bye thanks cool super mom mum dad buddy guys
@@ -68,8 +72,9 @@ p |= norm_words(EXTRA_PRIMARY)
 j_all |= norm_words(EXTRA_JUNIOR)
 
 j = j_all - p
-f = f_all - p - j
-s = (s_all | set()) - p - j - f
+h = h_all - p - j
+f = f_all - p - j - h
+s = (s_all | set()) - p - j - h - f
 
 # 不规则变形 -> 原形（取最常用口语原形；只写原形属于较低级别词表的映射）
 IRREG = {
@@ -344,13 +349,13 @@ AMBIG = {'mark','rose','grace','bill','frank','will','miles','max','art','chuck'
 NAMES = set('tom mike john jack peter paul mary jane ann anna amy lucy lily lily sara sarah emma olivia ava mia sophia charlotte amelia harry henry charles david james robert michael william richard joseph thomas daniel matthew anthony donald mark donald steven stephen andrew joshua kevin brian george edward ronald timothy jason jeffrey christopher matthew anthony cynthia deborah rachel rebecca laura sharon cynthia kathleen amy angela helen samantha katherine christine debra rachel carolyn janet maria heather diane ruth julie virginia julia joyce victoria kelly lauren christina joan evelyn judith megan cheryl andrea hannah martha jacqueline frances gloria ann teresa kathryn sara janice jean alice madison doris grace judy abigail amber denise danielle marilyn brittany beverly natalie sophia rose alexander alex andy ben bill bob charlie dave david frank george harry ian jack jake james jason jeff jim jimmy joe john jon josh justin kevin leo liam luke mark matt max michael mike nick noah oliver oscar owen patrick paul peter philip ralph ray richard rick rob robert ryan sam scott sean seth simon steve steven stuart ted theo thomas tim tom tony travis trevor tyler victor vincent walter wayne will william zach mr mrs ms dr st jr sr'.split()) - AMBIG
 
 payload = {
-    'p': sorted(p), 'j': sorted(j), 'f': sorted(f), 's': sorted(s),
+    'p': sorted(p), 'j': sorted(j), 'h': sorted(h), 'f': sorted(f), 's': sorted(s),
     'irreg': IRREG,
     'names': sorted(NAMES),
 }
 out = ('/* 学段词表映射（由 .rebuild/gen_stage.py 从公开考纲词表生成，只含单词与级别，不含原词表释义）\n'
-       '   p=小学 j=初中 f=四级 s=六级；运行时结合不规则变形表判定句与词块所属学段 */\n'
+       '   p=小学 j=初中 h=高中 f=四级 s=六级；运行时结合不规则变形表判定句与词块所属学段 */\n'
        'window.STAGE_VOCAB = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n')
 io.open(os.path.join(BASE, '..', 'stage.js'), 'w', encoding='utf-8', newline='\n').write(out)
-print('sizes:', {k: len(v) for k, v in [('p', p), ('j', j), ('f', f), ('s', s), ('irreg', IRREG), ('names', NAMES)]})
+print('sizes:', {k: len(v) for k, v in [('p', p), ('j', j), ('h', h), ('f', f), ('s', s), ('irreg', IRREG), ('names', NAMES)]})
 print('file bytes:', len(out.encode('utf-8')))
