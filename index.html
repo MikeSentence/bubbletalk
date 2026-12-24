@@ -348,13 +348,14 @@ audio{height:36px;width:100%;margin-top:10px}
   #page-library .hero .brand{font-size:18px}
   #page-library .hero .mini{gap:8px}
   #page-library .hero .mini span{font-size:11px;padding:2px 8px}
-  #page-detail,#page-example,#page-quiz,#page-fill,#page-drill,#page-me,#page-vocab,#page-phonics,#page-trans,#page-practice,#page-hub{position:fixed;left:360px;right:0;top:0;bottom:0;overflow-y:auto;padding-bottom:40px}
+  #page-detail,#page-example,#page-quiz,#page-fill,#page-drill,#page-me,#page-vocab,#page-phonics,#page-trans,#page-practice,#page-hub,#page-plan,#page-planunit{position:fixed;left:360px;right:0;top:0;bottom:0;overflow-y:auto;padding-bottom:40px}
   /* 桌面端详情/例句页的顶栏去掉返回按钮（用左侧列表直接点），保留标题与收藏 */
   #page-detail .topbar .back,#page-example .topbar .back{visibility:hidden}
   #page-vocab .topbar .back,#page-phonics .topbar .back{visibility:hidden}
+  #page-plan .topbar .back,#page-planunit .topbar .back{visibility:hidden}
   #page-detail .topbar .ttl,#page-example .topbar .ttl{font-size:14px}
   /* 右侧内容限宽居中，长屏不散 */
-  #page-detail>.detail,#page-example>.detail,#page-quiz>.quiz,#page-fill>.quiz,#page-drill>.drill,#page-me>.me,#page-vocab>.quiz,#page-phonics>.detail,#page-trans>.detail,#page-practice>.hub,#page-hub>.hub{max-width:780px;margin:0 auto;padding:20px 26px}
+  #page-detail>.detail,#page-example>.detail,#page-quiz>.quiz,#page-fill>.quiz,#page-drill>.drill,#page-me>.me,#page-vocab>.quiz,#page-phonics>.detail,#page-trans>.detail,#page-practice>.hub,#page-hub>.hub,#page-plan>.detail,#page-planunit>.detail{max-width:780px;margin:0 auto;padding:20px 26px}
   #page-detail>.detail .dcard{padding:20px}
   /* 底部 tab 固定在左栏底部，不横跨大屏 */
   .tabbar{left:0;right:auto;top:auto;bottom:0;width:360px;max-width:none;transform:none;border-radius:0;border-top:1px solid var(--line);border-right:1px solid var(--line);padding-bottom:0}
@@ -405,6 +406,36 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
 .hub-soon .hub-ic{width:40px;height:40px;border-radius:12px;background:#f1f5f9;font-size:19px}
 .hub-soon .hub-t{font-size:14px;font-weight:600;color:var(--sub)}
 .hub-tag{margin-left:auto;font-size:11px;color:#94a3b8;border:1px solid var(--line);border-radius:20px;padding:1px 8px;flex-shrink:0;white-space:nowrap}
+
+/* ---------- 学习计划 ---------- */
+.pl-card{margin-bottom:12px}
+.pl-head{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.pl-head b{font-size:16px}
+.pl-tag{font-size:11px;font-weight:650;color:var(--brand);background:#eef2ff;border-radius:999px;padding:2px 9px;white-space:nowrap;flex-shrink:0}
+.pl-tag.ok{color:var(--ok);background:var(--okbg)}
+.pl-bar{height:6px;border-radius:999px;background:#eef1f8;margin:10px 0 6px;overflow:hidden}
+.pl-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:999px}
+.pl-meta{font-size:12px;color:var(--sub)}
+.pl-units{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.pl-units::-webkit-scrollbar{display:none}
+.pl-chip{flex-shrink:0;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:12px;font-weight:650}
+.pl-chip.done{background:var(--okbg);border-color:#86efac;color:#15803d}
+.pl-chip.cur{border-color:var(--brand);background:#eef2ff;color:var(--brand)}
+.pl-chip:disabled{opacity:.4;cursor:default}
+.pl-steps{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pl-step{font-size:12px;color:var(--sub);background:#f8fafc;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.pl-step.ok{color:var(--ok);background:var(--okbg);border-color:#bbf7d0;font-weight:650}
+.pl-ph{cursor:pointer}
+.pl-readtag{font-size:11px;font-weight:650;color:var(--sub);background:#f1f5f9;border-radius:999px;padding:2px 8px;flex-shrink:0;white-space:nowrap}
+.pl-readtag.ok{color:#15803d;background:var(--okbg)}
+.pl-hint{font-size:11.5px;color:var(--sub);margin-top:8px;line-height:1.6}
+.pl-sec{font-size:13px;font-weight:700;color:var(--sub);margin:16px 2px 8px}
+.pl-tplwrap{position:relative}
+.pl-tplwrap .hub-card{padding-right:82px}
+.pl-del{position:absolute;right:44px;top:50%;transform:translateY(-50%);border:none;background:#f1f5f9;color:var(--sub);border-radius:8px;width:28px;height:28px;font-size:12px;z-index:2}
+.pl-custom{padding:16px;margin-bottom:11px}
+.pl-custom select.search{appearance:none;margin-top:2px}
+.pl-quizbox{margin-top:4px}
 
 /* ---------- 背单词 ---------- */
 .wcard{padding:26px 18px;border-radius:16px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;text-align:center;cursor:pointer;min-height:210px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow)}
@@ -734,6 +765,26 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
   <div class="hub" id="hubBox"></div>
 </section>
 
+<!-- ======== 页10a：学习计划（模板 / 自定义 / 进行中） ======== -->
+<section class="page" id="page-plan">
+  <div class="topbar">
+    <button class="back" data-back>‹ 返回</button>
+    <div class="ttl">学习计划</div>
+    <span class="act"></span>
+  </div>
+  <div class="detail" id="planBox"></div>
+</section>
+
+<!-- ======== 页10b：计划单元（逐句跟读 + 单元小测） ======== -->
+<section class="page" id="page-planunit">
+  <div class="topbar">
+    <button class="back" data-back>‹ 返回</button>
+    <div class="ttl" id="planUnitTtl">单元</div>
+    <span class="act"></span>
+  </div>
+  <div class="detail" id="planUnitBox"></div>
+</section>
+
 <!-- ======== 底部 Tab ======== -->
 <nav class="tabbar">
   <button data-page="library" class="active"><span class="ti">📚</span>句库</button>
@@ -948,7 +999,7 @@ function updateStats(){
 }
 
 /* ================= 导航（支持安卓返回键） ================= */
-const PAGES=['library','detail','example','quiz','fill','drill','me','vocab','phonics','trans','practice','hub'];
+const PAGES=['library','detail','example','quiz','fill','drill','me','vocab','phonics','trans','practice','hub','plan','planunit'];
 const isWide=()=>window.matchMedia('(min-width:900px)').matches;
 function showPage(page){
   currentPage=page;
@@ -956,7 +1007,7 @@ function showPage(page){
   const wide=isWide();
   const right=(wide&&page==='library')?'detail':page;
   PAGES.forEach(p=>$('page-'+p).classList.toggle('active',(wide&&p==='library')||p===right));
-  const tabOf={detail:'library',example:'library',vocab:'hub',phonics:'hub',quiz:'practice',fill:'practice',drill:'practice'};
+  const tabOf={detail:'library',example:'library',vocab:'hub',phonics:'hub',quiz:'practice',fill:'practice',drill:'practice',plan:'hub',planunit:'hub'};
   const tab=tabOf[page]||page;
   document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.page===tab));
   if(!wide)window.scrollTo(0,0);
@@ -973,6 +1024,8 @@ function showPage(page){
   if(page==='drill' && !drillState) renderDrillSetup();
   if(page==='vocab' && !wordSession) renderWordHome();
   if(page==='phonics' && !$('phonicsBox').innerHTML) renderPhonicsHome();
+  if(page==='plan') renderPlanPage();
+  if(page==='planunit') renderPlanUnit();
   if(page==='me') renderMe();
 }
 const ROOT_PAGES=['library','practice','hub','trans','me'];
@@ -1667,6 +1720,7 @@ function gradeRecording(){
     if(local.reason){showFallback(local.reason);return;}
     showLocal(local);
     masteryEvidence(cur.id,'read',local.score>=MASTERY.READ_OK,false);
+    planOnRead(cur.id,local.score>=MASTERY.READ_OK);
     $('fallback').classList.remove('show');
     const hint=$('localHint');if(hint)hint.textContent='已出分，下方可回放对比；再点按钮可重录。';
   }catch(e){showFallback('评分出错：'+(e&&e.message||e)+'，请重录一次。');}
@@ -1855,6 +1909,24 @@ function renderQuiz(){
   clearTimeout(quizAutoTimer);cancelSpeak();
   if(s.i>=s.qs.length){
     const pct=Math.round(s.score/s.qs.length*100);
+    if(s.plan){
+      const r=planRecordQuiz(s.plan.unitIdx,pct),passed=r&&r.passed;
+      let msg;
+      if(passed)msg='跟读和小测都完成了，本单元过关！';
+      else if(pct>=PLAN_PASS)msg='小测已过，还差 '+(r.total-r.readN)+' 句跟读（每句 ≥'+PLAN_STEP_READ+' 分）。';
+      else msg='过关需 ≥'+PLAN_PASS+'%，再听几遍慢速试试。';
+      $('quizBox').innerHTML=`<div class="quiz-end">
+        <div style="font-size:13px;color:var(--sub)">${esc(s.cfg.label)} · ${s.qs.length} 题</div>
+        <h2>${passed?'🎉 单元过关！':s.score+' / '+s.qs.length}</h2>
+        <p>正确率 ${pct}% · ${msg}</p>
+        <div class="qs-actions">
+          <button class="q-play" id="qRetry">🔁 重考这组题</button>
+          <button class="q-play" id="qPlanBack">${passed?'返回单元 ›':'返回单元'}</button>
+        </div></div>`;
+      $('qRetry').onclick=()=>retryQuiz();
+      $('qPlanBack').onclick=()=>goBack();
+      return;
+    }
     if(best===null||pct>best){best=pct;store.set('best',best);}
     updateStats();
     const msg=pct>=90?'听力相当扎实！':pct>=60?'不错，继续练连读！':'多听几遍慢速，重点看连读拆解。';
@@ -1886,7 +1958,7 @@ function renderQuiz(){
     <div class="opts">${opts.map((o,i)=>`<button class="opt" data-o="${o.replace(/"/g,'&quot;')}">${String.fromCharCode(65+i)}. ${esc(dispZh(o))}</button>`).join('')}</div>
     <div class="q-fb" id="qFb"></div>
     <button class="q-next" id="qNext">${s.i+1===s.qs.length?'查看结果 →':'下一题 →'}</button>`;
-  $('qBack').onclick=()=>renderQuizSetup();
+  $('qBack').onclick=()=>{ if(s.plan) startPlanQuiz(s.plan.unitIdx); else renderQuizSetup(); };
   $('qPlay').onclick=e=>speak(q.en,.9,e.currentTarget);
   $('qShowText').onchange=e=>{const r=$('qReveal');r.innerHTML=e.target.checked?revealHTML(q):'';r.classList.toggle('show',e.target.checked);if(e.target.checked)s.sawText=true;};
   $('quizBox').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
@@ -1992,6 +2064,25 @@ function renderFill(){
   clearTimeout(fillAutoTimer);cancelSpeak();
   if(s.i>=s.qs.length){
     const pct=Math.round(s.score/s.qs.length*100);
+    if(s.plan){
+      const r=planRecordQuiz(s.plan.unitIdx,pct),passed=r&&r.passed;
+      let msg;
+      if(passed)msg='跟读和小测都完成了，本单元过关！';
+      else if(pct>=PLAN_PASS)msg='小测已过，还差 '+(r.total-r.readN)+' 句跟读（每句 ≥'+PLAN_STEP_READ+' 分）。';
+      else msg='过关需 ≥'+PLAN_PASS+'%，多听几遍慢速再试。';
+      const pl=planStore.active,u=pl&&pl.units[s.plan.unitIdx];
+      $('fillBox').innerHTML=`<div class="quiz-end">
+        <div style="font-size:13px;color:var(--sub)">连读填空 · ${u?esc('第 '+(s.plan.unitIdx+1)+' 单元 · '+u.title):''} · ${s.qs.length} 题</div>
+        <h2>${passed?'🎉 单元过关！':s.score+' / '+s.qs.length}</h2>
+        <p>正确率 ${pct}% · ${msg}</p>
+        <div class="qs-actions">
+          <button class="q-play" id="fillRetry">🔁 重做这组</button>
+          <button class="q-play" id="fillPlanBack">${passed?'返回单元 ›':'返回单元'}</button>
+        </div></div>`;
+      $('fillRetry').onclick=()=>retryFill();
+      $('fillPlanBack').onclick=()=>goBack();
+      return;
+    }
     $('fillBox').innerHTML=`<div class="quiz-end">
       <div style="font-size:13px;color:var(--sub)">连读填空${s.level==='all'?'':' · '+s.level+' '+LEVEL_NAME[s.level]} · ${s.qs.length} 题</div>
       <h2>🎉 ${s.score} / ${s.qs.length}</h2>
@@ -2023,7 +2114,7 @@ function renderFill(){
     <div class="q-fb" id="qFb"></div>
     <div class="q-reveal" id="qReveal"></div>
     <button class="q-next" id="qNext">${s.i+1===s.qs.length?'查看结果 →':'下一题 →'}</button>`;
-  $('fillBack').onclick=()=>renderFillSetup();
+  $('fillBack').onclick=()=>{ if(s.plan) startPlanFill(s.plan.unitIdx); else renderFillSetup(); };
   $('fillPlay').onclick=e=>speak(q.en,.9,e.currentTarget);
   $('fillHint').onclick=()=>{
     s.usedIpa=true;
@@ -3232,7 +3323,14 @@ function renderPractice(){
 }
 function renderHub(){
   const st=wordStats();
+  const plan=planStore.active;
+  const planMeta=plan?`已过 ${plan.units.filter(u=>u.passed).length}/${plan.units.length} 单元 · ${plan.title}`:'模板 · 自定义 · 跟读 + 小测过关';
   $('hubBox').innerHTML=`
+    <button class="hub-card" type="button" data-open="plan">
+      <span class="hub-ic ic-green">📅</span>
+      <span class="hub-main"><span class="hub-t">学习计划</span><span class="hub-meta">${esc(planMeta)}</span></span>
+      <span class="arrow">›</span>
+    </button>
     <button class="hub-card" type="button" data-open="vocab">
       <span class="hub-ic ic-blue">📖</span>
       <span class="hub-main"><span class="hub-t">背单词</span><span class="hub-meta">${wordStageName()} · 词块 ${st.total} · 已学 ${st.learned} · 到期 ${st.due}</span></span>
@@ -3244,6 +3342,325 @@ function renderHub(){
       <span class="arrow">›</span>
     </button>
     <div class="hub-soon"><span class="hub-ic">📐</span><span class="hub-main"><span class="hub-t">语法学习</span><span class="hub-meta">时态 · 从句 · 词性 · 各学段</span></span><span class="hub-tag">规划中</span></div>`;
+}
+
+/* ================= 学习计划 =================
+   模板 / 自定义 → 固定成 N 个单元（每个单元存句子 id，不随筛选漂移，按顺序解锁）。
+   单元两步都完成才过关：① 单元内每句跟读评分 ≥80；② 单元小测（听音选义或连读填空）≥80%。
+   句子掌握度与到期复习仍走 lk_mastery，不另存一套。 */
+const PLAN_PASS=80;
+const PLAN_STEP_READ=MASTERY.READ_OK;
+const PLAN_TPL=[
+  {id:'warm7',icon:'🔥',title:'7 天开口热身',desc:'A 基础 · 寒暄 / 应答 / 日常询问 · 每天 6 句 · 听音选义过关',
+    cfg:{units:7,unitSize:6,level:'A',stages:[],cats:['01','02','06'],pass:'listen'}},
+  {id:'daily21',icon:'💬',title:'21 天日常高频',desc:'初中 ~ 高中 · 场景混合 · 每天 6 句 · 听音选义过关',
+    cfg:{units:21,unitSize:6,level:'all',stages:['junior','senior'],cats:[],pass:'listen'}},
+  {id:'link14',icon:'🔗',title:'14 天连读特训',desc:'精讲句优先 · 可出填空句 · 每天 5 句 · 连读填空过关',
+    cfg:{units:14,unitSize:5,level:'all',stages:[],cats:[],pass:'fill',preferIntro:true}},
+  {id:'cet30',icon:'🎓',title:'30 天四六级高频',desc:'四级 / 六级考纲词 · 场景混合 · 每天 6 句 · 听音选义过关',
+    cfg:{units:30,unitSize:6,level:'all',stages:['cet4','cet6'],cats:[],pass:'listen'}}
+];
+const PHRASE_BY_ID={};PHRASES.forEach(p=>PHRASE_BY_ID[p.id]=p);
+let planStore=(function(){
+  const raw=store.get('plan',{});
+  const s=(raw&&typeof raw==='object')?raw:{};
+  if(!Array.isArray(s.templates))s.templates=[];
+  if(!s.active||!Array.isArray(s.active.units)||!s.active.units.length)s.active=null;
+  return {active:s.active||null,templates:s.templates};
+})();
+let planUnitIdx=0,planCustomOpen=false;
+const PLAN_CUSTOM_DEFAULT={level:'all',stage:'all',cat:'all',unitSize:6,pass:'listen',units:7,name:''};
+let planCustom=(function(){
+  const raw=store.get('planCfg',{})||{};
+  const c=Object.assign({},PLAN_CUSTOM_DEFAULT,raw);
+  if(['all','A','B','C'].indexOf(c.level)<0)c.level='all';
+  if(c.stage!=='all'&&!STAGE_BY_ID[c.stage])c.stage='all';
+  if(c.cat!=='all'&&!CAT_BY_CODE[c.cat])c.cat='all';
+  c.unitSize=[4,6,8].indexOf(+c.unitSize)>=0?+c.unitSize:6;
+  if(c.pass!=='fill')c.pass='listen';
+  c.units=Math.max(1,Math.min(30,parseInt(c.units,10)||7));
+  c.name=typeof c.name==='string'?c.name:'';
+  return c;
+})();
+function planPassName(pass){return pass==='fill'?'连读填空':'听音选义';}
+function planCfgSummary(cfg){
+  return `${cfg.unitSize} 句/单元 · ${cfg.units} 单元 · ${planPassName(cfg.pass)}过关`;
+}
+function planSave(){store.set('plan',planStore);}
+function planPool(cfg){
+  return PHRASES.filter(p=>{
+    if(cfg.level&&cfg.level!=='all'&&p.level!==cfg.level)return false;
+    if(cfg.stages&&cfg.stages.length&&cfg.stages.indexOf(p.stage)<0)return false;
+    if(cfg.cats&&cfg.cats.length&&!cfg.cats.some(c=>(p.cats||[]).indexOf(c)>=0))return false;
+    if(cfg.pass==='fill'&&!p.fillable)return false;
+    return true;
+  });
+}
+function planUnitTitle(ids){
+  const cnt={};
+  ids.forEach(id=>{const p=PHRASE_BY_ID[id];const c=p&&(p.cats||[])[0];if(c)cnt[c]=(cnt[c]||0)+1;});
+  let best='',n=0;Object.keys(cnt).forEach(c=>{if(cnt[c]>n){n=cnt[c];best=c;}});
+  return best?catName(best):'综合';
+}
+function buildPlanUnits(cfg){
+  const pool=planPool(cfg);
+  const mastered=id=>{const v=mastery[id];return v&&v.lv>=3?1:0;};
+  const intro=p=>cfg.preferIntro&&p.id<=30;
+  const sorted=pool.slice().sort((a,b)=>{
+    const ia=intro(a)?0:1,ib=intro(b)?0:1;if(ia!==ib)return ia-ib;
+    const ma=mastered(a.id),mb=mastered(b.id);if(ma!==mb)return ma-mb;
+    const ca=(a.cats||[])[0]||'zz',cb=(b.cats||[])[0]||'zz';if(ca!==cb)return ca<cb?-1:1;
+    if((a.diff||0)!==(b.diff||0))return (a.diff||0)-(b.diff||0);
+    return a.id-b.id;
+  });
+  const size=cfg.unitSize,maxU=Math.floor(sorted.length/size);
+  const n=Math.min(cfg.units||7,maxU),units=[];
+  for(let i=0;i<n;i++){
+    const ids=sorted.slice(i*size,(i+1)*size).map(p=>p.id);
+    units.push({title:planUnitTitle(ids),ids,read:{},quizBest:null,passed:false,passedAt:null});
+  }
+  return units;
+}
+function planCurrentUnit(){
+  const plan=planStore.active;if(!plan)return 0;
+  const i=plan.units.findIndex(u=>!u.passed);
+  return i<0?plan.units.length-1:i;
+}
+function openPlanUnit(i){
+  const plan=planStore.active;if(!plan||!plan.units[i])return;
+  if(i>0&&!plan.units[i-1].passed)return;
+  planUnitIdx=i;
+  if(currentPage==='planunit'){history.replaceState({page:'planunit'},'','#planunit');renderPlanUnit();window.scrollTo(0,0);}
+  else navigate('planunit');
+}
+function startPlanFromCfg(cfg,title){
+  if(planStore.active&&!confirm(`「${planStore.active.title}」还没放弃，开始新计划会替换它，确定继续？`))return false;
+  const units=buildPlanUnits(cfg);
+  if(!units.length){alert('符合条件的句子不足一个单元，请放宽范围或减少每单元句数。');return false;}
+  planStore.active={id:'p'+Date.now(),title,createdAt:Date.now(),pass:cfg.pass==='fill'?'fill':'listen',cfg,units};
+  planSave();
+  openPlanUnit(0);
+  return true;
+}
+function planCustomToCfg(){
+  return {units:planCustom.units,unitSize:planCustom.unitSize,level:planCustom.level,
+    stages:planCustom.stage==='all'?[]:[planCustom.stage],
+    cats:planCustom.cat==='all'?[]:[planCustom.cat],pass:planCustom.pass};
+}
+function renderPlanPage(){
+  const box=$('planBox');if(!box)return;
+  const plan=planStore.active;
+  let html='';
+  if(plan){
+    const total=plan.units.length,passed=plan.units.filter(u=>u.passed).length;
+    const cur=planCurrentUnit(),curU=plan.units[cur],allDone=passed===total;
+    html+=`<div class="dcard pl-card">
+      <div class="pl-head"><b>${esc(plan.title)}</b><span class="pl-tag ${allDone?'ok':''}">${allDone?'✓ 全部完成':planPassName(plan.pass)+'过关'}</span></div>
+      <div class="pl-bar"><i style="width:${total?Math.round(passed/total*100):0}%"></i></div>
+      <div class="pl-meta">已过 ${passed} / ${total} 单元 · 跟读 ≥${PLAN_STEP_READ} + 小测 ≥${PLAN_PASS}%</div>
+      <button class="q-play" id="planGo" style="margin-top:12px">${allDone?'🎉 全部完成 · 回看最后单元':'▶ 继续 · 第 '+(cur+1)+' 单元 · '+esc(curU.title)}</button>
+      <div class="pl-units">${plan.units.map((u,i)=>{
+        const lock=i>0&&!plan.units[i-1].passed;
+        return `<button class="pl-chip ${u.passed?'done':(i===cur?'cur':'')}" type="button" data-unit="${i}" ${lock?'disabled title="先通过上一单元"':''}>${u.passed?'✓':i+1}</button>`;
+      }).join('')}</div>
+      <div style="margin-top:8px"><button class="qs-ghost" id="planDrop" type="button" style="flex:none;width:auto;padding:7px 12px;font-size:12px;border-radius:10px">放弃当前计划</button></div>
+    </div>`;
+  }
+  html+=`<div class="pl-sec">选择模板</div>`;
+  html+=PLAN_TPL.map(t=>{
+    const maxU=Math.floor(planPool(t.cfg).length/t.cfg.unitSize),units=Math.min(t.cfg.units,maxU);
+    return `<button class="hub-card" type="button" data-tpl="${t.id}">
+      <span class="hub-ic ic-amber">${t.icon}</span>
+      <span class="hub-main"><span class="hub-t">${esc(t.title)}</span><span class="hub-meta">${esc(t.desc)}${units<t.cfg.units?' · 实际 '+units+' 单元':''}</span></span>
+      <span class="arrow">›</span>
+    </button>`;
+  }).join('');
+  html+=`<button class="hub-card" type="button" id="planCustomToggle">
+      <span class="hub-ic ic-teal">🛠️</span>
+      <span class="hub-main"><span class="hub-t">自定义</span><span class="hub-meta">自选难度 / 学段 / 分类 / 句数 / 过关题型</span></span>
+      <span class="arrow">${planCustomOpen?'⌄':'›'}</span>
+    </button>
+    <div id="planCustomBox"></div>`;
+  if(planStore.templates.length){
+    html+=`<div class="pl-sec">我的模板</div>`+planStore.templates.map((t,i)=>{
+      const maxU=Math.floor(planPool(t.cfg).length/t.cfg.unitSize),units=Math.min(t.cfg.units,maxU);
+      const sh=planCfgSummary(Object.assign({},t.cfg,{units}));
+      return `<div class="pl-tplwrap">
+        <button class="hub-card" type="button" data-mytpl="${i}">
+          <span class="hub-ic ic-blue">⭐</span>
+          <span class="hub-main"><span class="hub-t">${esc(t.title)}</span><span class="hub-meta">${esc(sh)}</span></span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="pl-del" type="button" data-deltpl="${i}" title="删除模板">✕</button>
+      </div>`;
+    }).join('');
+  }
+  box.innerHTML=html;
+  if(plan){
+    $('planGo').onclick=()=>openPlanUnit(planCurrentUnit());
+    box.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>openPlanUnit(+b.dataset.unit));
+    $('planDrop').onclick=()=>{
+      if(!confirm('放弃当前学习计划？单元记录会清除（句子掌握度和收藏不受影响）。'))return;
+      planStore.active=null;planSave();renderPlanPage();
+    };
+  }
+  box.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{
+    const t=PLAN_TPL.find(x=>x.id===b.dataset.tpl);if(t)startPlanFromCfg(t.cfg,t.title);
+  });
+  $('planCustomToggle').onclick=()=>{planCustomOpen=!planCustomOpen;renderPlanPage();};
+  box.querySelectorAll('[data-mytpl]').forEach(b=>b.onclick=()=>{
+    const t=planStore.templates[+b.dataset.mytpl];if(t)startPlanFromCfg(t.cfg,t.title);
+  });
+  box.querySelectorAll('[data-deltpl]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.deltpl,t=planStore.templates[i];if(!t)return;
+    if(!confirm('删除我的模板「'+t.title+'」？'))return;
+    planStore.templates.splice(i,1);planSave();renderPlanPage();
+  });
+  renderPlanCustom();
+}
+function renderPlanCustom(){
+  const box=$('planCustomBox');if(!box)return;
+  if(!planCustomOpen){box.innerHTML='';return;}
+  const cfg=planCustomToCfg();
+  const avail=planPool(cfg).length,maxU=Math.floor(avail/cfg.unitSize),units=Math.min(cfg.units,maxU);
+  box.innerHTML=`<div class="dcard pl-custom">
+    <div class="qs-label">难度</div>
+    <div class="scopechips">${[['all','全部'],['A','A 基础'],['B','B 进阶'],['C','C 挑战']].map(([k,n])=>`<button class="scope ${planCustom.level===k?'active':''}" type="button" data-pcl="${k}">${n}</button>`).join('')}</div>
+    <div class="qs-label">学段</div>
+    <div class="scopechips"><button class="scope ${planCustom.stage==='all'?'active':''}" type="button" data-pcs="all">全部</button>${STAGE_LIST.map(s=>`<button class="scope ${planCustom.stage===s.id?'active':''}" type="button" data-pcs="${s.id}">${esc(s.name)}</button>`).join('')}</div>
+    <div class="qs-label">场景分类</div>
+    <select id="pcCat" class="search"><option value="all">全部场景</option>${CAT_TABLE.map(c=>`<option value="${c.code}" ${planCustom.cat===c.code?'selected':''}>${c.code} ${esc(c.name)}</option>`).join('')}</select>
+    <div class="qs-label">每单元句数</div>
+    <div class="numrow">${[4,6,8].map(n=>`<button class="num ${planCustom.unitSize===n?'active':''}" type="button" data-pcn="${n}">${n} 句</button>`).join('')}</div>
+    <div class="qs-label">过关小测</div>
+    <div class="scopechips"><button class="scope ${planCustom.pass==='listen'?'active':''}" type="button" data-pcp="listen">听音选义</button><button class="scope ${planCustom.pass==='fill'?'active':''}" type="button" data-pcp="fill">连读填空</button></div>
+    <div class="qs-label">单元数（每天 1 个）</div>
+    <div class="numrow"><input class="numcustom" id="pcUnits" type="number" min="1" max="30" value="${cfg.units}"><span style="font-size:12px;color:var(--sub)">最多 ${maxU} 个 · 可用 ${avail} 句</span></div>
+    <div class="qs-label">模板名称（可选）</div>
+    <input class="search" id="pcName" value="${esc(planCustom.name)}" placeholder="填了会把这份设置存为「我的模板」">
+    <div class="qs-meta">将生成 ${units} 个单元 · 每单元 ${cfg.unitSize} 句 · ${planPassName(cfg.pass)}过关</div>
+    <button class="q-play" id="pcStart" ${avail>=cfg.unitSize?'':'disabled style="opacity:.45;cursor:not-allowed"'}>${avail>=cfg.unitSize?`开始计划（${units} 个单元）`:'符合条件的句子不足一个单元'}</button>
+  </div>`;
+  const save=()=>store.set('planCfg',planCustom);
+  box.querySelectorAll('[data-pcl]').forEach(b=>b.onclick=()=>{planCustom.level=b.dataset.pcl;save();renderPlanCustom();});
+  box.querySelectorAll('[data-pcs]').forEach(b=>b.onclick=()=>{planCustom.stage=b.dataset.pcs;save();renderPlanCustom();});
+  $('pcCat').onchange=e=>{planCustom.cat=e.target.value;save();renderPlanCustom();};
+  box.querySelectorAll('[data-pcn]').forEach(b=>b.onclick=()=>{planCustom.unitSize=+b.dataset.pcn;save();renderPlanCustom();});
+  box.querySelectorAll('[data-pcp]').forEach(b=>b.onclick=()=>{planCustom.pass=b.dataset.pcp;save();renderPlanCustom();});
+  $('pcUnits').onchange=e=>{planCustom.units=Math.max(1,Math.min(30,parseInt(e.target.value,10)||7));save();renderPlanCustom();};
+  $('pcName').oninput=e=>{planCustom.name=e.target.value;save();};
+  $('pcStart').onclick=()=>{
+    const c=planCustomToCfg(),availN=planPool(c).length;
+    if(availN<c.unitSize)return;
+    const name=(planCustom.name||'').trim();
+    const actualUnits=Math.min(c.units,Math.floor(availN/c.unitSize));
+    const title=name||('自定义 · '+planCfgSummary(Object.assign({},c,{units:actualUnits})));
+    if(startPlanFromCfg(c,title)&&name){
+      const t={id:'t'+Date.now(),title:name,cfg:c};
+      const ex=planStore.templates.findIndex(x=>x.title===name);
+      if(ex>=0)planStore.templates[ex]=t;else planStore.templates.push(t);
+      planSave();
+    }
+  };
+}
+function renderPlanUnit(){
+  const box=$('planUnitBox');if(!box)return;
+  const plan=planStore.active;
+  if(!plan){$('planUnitTtl').textContent='单元';box.innerHTML='<div class="empty">还没有进行中的计划</div>';return;}
+  let idx=Math.max(0,Math.min(planUnitIdx,plan.units.length-1));
+  if(idx>0&&!plan.units[idx-1].passed)idx=planCurrentUnit();
+  const u=plan.units[idx],total=plan.units.length;
+  $('planUnitTtl').textContent=`第 ${idx+1} / ${total} 单元`;
+  const totalN=u.ids.length,readN=u.ids.filter(id=>u.read[id]).length;
+  const readOk=readN===totalN,quizOk=u.quizBest!==null&&u.quizBest>=PLAN_PASS,passed=!!u.passed;
+  const next=idx+1<total?plan.units[idx+1]:null;
+  const quizLabel=planPassName(plan.pass);
+  const qCount=plan.pass==='fill'?u.ids.filter(id=>PHRASE_BY_ID[id]&&PHRASE_BY_ID[id].fillable).length:totalN;
+  const rows=u.ids.map(id=>{
+    const p=PHRASE_BY_ID[id];if(!p)return '';
+    const done=!!u.read[id];
+    return `<div class="ph pl-ph" data-pid="${id}">
+      <span class="dot ${done?'m3':''}"></span>
+      <div class="ph-main"><div class="ph-en">${esc(p.en)}</div><div class="ph-zh">${esc(p.zh)}</div></div>
+      <span class="pl-readtag ${done?'ok':''}">${done?'✓ 已跟读':'跟读'}</span>
+      ${miniPlay(p.en,'播放这一句')}
+    </div>`;
+  }).join('');
+  let actions='';
+  if(passed){
+    actions=`<div class="pl-hint" style="color:var(--ok);font-weight:650;margin-top:0">🎉 本单元已过关</div>`+
+      (next?`<button class="q-play" id="planNext" style="margin-top:10px">下一单元 · ${esc(next.title)} ›</button>`
+            :`<div class="pl-hint">全部 ${total} 个单元都完成了。</div>`)+
+      `<button class="qs-ghost" id="planQuizBtn" type="button" style="width:100%;margin-top:9px">🔁 重考本单元小测</button>`;
+  }else{
+    actions=`<button class="q-play" id="planQuizBtn" style="margin-top:10px">${quizOk?'重考小测（已过 ✓）':'开始单元小测'} · ${qCount} 题 ${quizLabel}</button>`+
+      (quizOk?`<div class="pl-hint" style="color:var(--ok)">小测已过，还差 ${totalN-readN} 句跟读</div>`
+        :(readOk?`<div class="pl-hint">跟读已全部完成，可以开始小测了。</div>`
+          :`<div class="pl-hint">小测 ≥${PLAN_PASS}% 过关；还没跟读完的 ${totalN-readN} 句点进去听示范、录音跟读（≥${PLAN_STEP_READ} 分记完成）。</div>`));
+  }
+  box.innerHTML=`
+    <div class="dcard pl-card">
+      <div class="pl-head"><b>${idx+1}. ${esc(u.title)}</b><span class="pl-tag ${passed?'ok':''}">${passed?'✓ 已过关':'进行中'}</span></div>
+      <div class="pl-steps">
+        <span class="pl-step ${readOk?'ok':''}">① 跟读 ${readN}/${totalN}</span>
+        <span class="pl-step ${quizOk?'ok':''}">② 小测 ${u.quizBest===null?'未测':u.quizBest+'%'}</span>
+      </div>
+      <div class="pl-quizbox">${actions}</div>
+    </div>
+    <div class="list" style="padding:0">${rows}</div>`;
+  box.querySelectorAll('.pl-ph[data-pid]').forEach(el=>el.onclick=ev=>{
+    if(ev.target.closest('.mini-play'))return;
+    openPhraseDetail(+el.dataset.pid);
+  });
+  const qb=$('planQuizBtn');
+  if(qb)qb.onclick=()=>{ if(plan.pass==='fill') startPlanFill(idx); else startPlanQuiz(idx); };
+  const nb=$('planNext');
+  if(nb)nb.onclick=()=>openPlanUnit(idx+1);
+}
+function startPlanQuiz(unitIdx){
+  const plan=planStore.active;if(!plan)return;
+  const u=plan.units[unitIdx];if(!u)return;
+  const pool=u.ids.map(id=>PHRASE_BY_ID[id]).filter(Boolean);
+  if(!pool.length)return;
+  const qs=shuffle(pool);
+  qs.forEach(q=>{delete q._opts;});
+  quizState={qs,cfg:{label:'第 '+(unitIdx+1)+' 单元 · '+u.title},i:0,score:0,answered:false,plan:{unitIdx}};
+  stopLoop();
+  navigate('quiz');
+  renderQuiz();
+}
+function startPlanFill(unitIdx){
+  const plan=planStore.active;if(!plan)return;
+  const u=plan.units[unitIdx];if(!u)return;
+  const pool=u.ids.map(id=>PHRASE_BY_ID[id]).filter(p=>p&&p.fillable);
+  if(!pool.length){alert('本单元没有可出连读填空的句子');return;}
+  const qs=shuffle(pool);
+  qs.forEach(q=>{delete q._block;});
+  fillState={qs,i:0,score:0,answered:false,level:'all',plan:{unitIdx}};
+  stopLoop();
+  navigate('fill');
+  renderFill();
+}
+function planRecordQuiz(unitIdx,pct){
+  const plan=planStore.active;if(!plan)return null;
+  const u=plan.units[unitIdx];if(!u)return null;
+  if(u.quizBest===null||pct>u.quizBest)u.quizBest=pct;
+  const readN=u.ids.filter(id=>u.read[id]).length;
+  const readOk=readN===u.ids.length;
+  if(readOk&&u.quizBest>=PLAN_PASS&&!u.passed){u.passed=true;u.passedAt=Date.now();}
+  planSave();
+  return {readOk,readN,total:u.ids.length,passed:!!u.passed,pct};
+}
+function planOnRead(id,ok){
+  if(!ok||!planStore.active)return;
+  const plan=planStore.active;
+  let u=null;
+  for(const x of plan.units){if(x.ids.indexOf(id)>=0){u=x;break;}}
+  if(!u||u.passed||u.read[id])return;
+  u.read[id]=true;
+  const readOk=u.ids.every(x=>u.read[x]);
+  if(readOk&&u.quizBest!==null&&u.quizBest>=PLAN_PASS&&!u.passed){u.passed=true;u.passedAt=Date.now();}
+  planSave();
 }
 
 /* ================= 启动 ================= */
