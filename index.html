@@ -142,6 +142,8 @@ mark{background:#fff3a3;color:inherit;border-radius:3px;padding:0 1px}
 .join.assim{color:#9333ea;background:#f3e8ff}.join.stop{color:var(--warn);background:#fef3c7}.join.elision{color:var(--bad);background:#fee2e2}
 .join.on{box-shadow:0 0 0 2px rgba(79,70,229,.35)}
 .chain-note{margin-top:10px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.7;color:var(--ink)}
+.chain-actions{margin-top:9px}
+.chain-actions .chipbtn{padding:5px 10px;font-size:12px;border-radius:9px}
 .chain-note b{color:var(--brand)}
 .chain-note .cn-ipa{font-family:Consolas,monospace;font-size:11.5px;color:var(--sub);margin-top:3px}
 .links{background:#eef2ff;border-left:3px solid var(--brand);padding:10px 13px;border-radius:0 9px 9px 0;font-size:13px;color:#3730a3;margin-top:10px}
@@ -530,7 +532,6 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       <div class="d-tools">
         <span class="seclevel" id="lvBadge">○ 未学</span>
         <button class="chipbtn" id="btnUnfamiliar" type="button">我还不熟</button>
-        <button class="chipbtn" id="chainHint" type="button">连读符号说明</button>
       </div>
       <div class="playbar">
         <button class="play slow" id="btnSlow">🐢 慢速</button>
@@ -553,6 +554,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
     <div class="dcard detail-only">
       <div class="sec-title">连读拆解</div>
       <div class="chain" id="chain"></div>
+      <div class="chain-actions"><button class="chipbtn" id="chainHint" type="button">连读符号说明</button></div>
       <div class="chain-note hide" id="chainNote"></div>
       <div class="links" id="links"></div>
       <div class="soundbox">
