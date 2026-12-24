@@ -1,88 +1,97 @@
 # 信息架构（IA）· BubbleTalk
 
-> 最后更新：2026-12-24（底部 Tab：句库 / 练习 / 专项 / 翻译 / 我的；练习、专项为枢纽页）
-> 代码位置：`index.html` 的 `PAGES` / `showPage()` / `tabOf` / `renderPractice()` / `renderHub()`
+> 最后更新：2026-12-25（底部 Tab：学习计划 / 句库 / 练习 / 翻译 / 我的；学习计划为首页主线）
+> 代码位置：`index.html` 的 `PAGES` / `showPage()` / `tabOf` / `ROOT_PAGES` / `renderPlanPage()` / `renderPractice()` / `renderFavs()`
 
 ## 1. 一级导航（底部 Tab，固定 5 个）
 
 | Tab | page id | 定位 | 里面放什么 |
 |---|---|---|---|
-| 📚 句库 | `page-library` | 默认首页、核心内容 | 继续上次 / 待复习 + 1020 句列表 + 搜索 / 分类 / 难度；点进去是句子详情（连读拆解、跟读纠音、循环朗读、例句） |
-| 🎯 练习 | `page-practice` | 题型枢纽（「怎么练」） | 造句（`drill`）· 听力（`quiz`）· 填空（`fill`）三张题型卡，卡上只显示当前设置 / 最佳成绩等状态 |
-| 🧩 专项 | `page-hub` | 学习模块枢纽（「学什么」） | 学习计划（`plan` / `planunit`，模板 / 自定义 → 单元：逐句跟读 + 单元小测过关）· 背单词（`vocab`，词书内自选学段存 `lk_wordStage`）· 音标（`phonics`）；「语法学习」（时态 · 从句 · 词性）为「规划中」占位，未来在各子模块内自选小学 / 初中 / 高中 |
+| 📅 学习计划 | `page-plan` | 默认首页、主线学习、产品品牌位 | 顶部 hero = 产品介绍（泡泡听说品牌 + 已掌握 / 连续 / 听力最佳）；小节头「📅 学习计划 · 主线 · 每天一个单元 · 跟读 + 小测过关」；推荐/进行中计划卡 + 单元进度条与单元编号 + 模板 / 自定义 / 我的模板；点「开始」或「继续」进入计划单元页 |
+| 📚 句库 | `page-library` | 内容资料库 | 自己的 hero（📚 句库 + 共 1020 句 / 20 个场景 / 889 句可练连读填空）+ 上次一句 / 待复习入口 + 搜索 + 分类（含「编号表」与「更多」）+ 难度 + 1020 句列表；点进去是句子详情（连读拆解、跟读纠音、循环朗读、例句） |
+| 🎯 练习 | `page-practice` | 练习与学习模块枢纽 | **综合**：造句（`drill`）· 听力（`quiz`）· 填空（`fill`）；**专项**：背单词（`vocab`）· 音标（`phonics`）· 语法学习（规划中） |
 | 🌐 翻译 | `page-trans` | 独立工具 | 输入 → 实时显示句库里的相近句 → 在线翻译（译文带逐词音标 + 连读拆解）；底部显示今日剩余字符额度 |
-| 👤 我的 | `page-me` | 个人数据 | 统计、收藏（句子 / 例句 / 单词 / 翻译）、造句卡壳本、分类编码表 |
+| 👤 我的 | `page-me` | 个人数据 | 统计卡片、收藏计数入口（句子 / 例句 / 单词 / 翻译 → `favs` 子页）、造句卡壳本 |
 
-手机端（<900px）一次只显示一页；桌面端（≥900px）左侧句库 + 底部 Tab 常驻，右侧整页切换。
+手机端（<900px）一次只显示一页；桌面端（≥900px）左侧句库列表常驻，右侧显示当前一级页 / 详情，两栏各滚各的。
 
 ## 2. 页面流转
 
 ```mermaid
 flowchart TD
-  LIB[📚 句库 library] --> DET[句子详情 detail]
+  PL[📅 学习计划 plan] --> PU[计划单元 planunit]
+  PU -. 点句子跟读 .-> DET[句子详情 detail]
+  PU -. 单元小测（听写 / 填空） .-> QZ[听力 quiz]
+  PU -. 单元小测（连读填空） .-> FL[填空 fill]
+  LIB[📚 句库 library] --> DET
   DET --> EX[例句详情 example]
   PR[🎯 练习 practice] --> DR[造句 drill]
-  PR --> QZ[听力 quiz]
-  PR --> FL[填空 fill]
-  QZ -. 答后点答案 / 查看详情 .-> DET
-  FL -. 揭示后点答案 .-> DET
-  HB[🧩 专项 hub] --> PL[学习计划 plan]
-  PL --> PU[计划单元 planunit]
-  PU -. 点句子跟读 .-> DET
-  PU -. 单元小测（听力 / 填空） .-> QZ
-  PU -. 单元小测（连读填空） .-> FL
-  HB --> VO[背单词 vocab]
-  HB --> PH[音标 phonics]
+  PR --> QZ
+  PR --> FL
+  PR --> VO[背单词 vocab]
+  PR --> PH[音标 phonics]
+  QZ -. 答后点原句 / 查看详情 .-> DET
+  FL -. 揭示后点原句 .-> DET
+  ME[👤 我的 me] --> FV[我的收藏 favs]
+  FV --> DET
+  FV --> EX
+  ME --> DET
   TR[🌐 翻译 trans] -. 点相近句 .-> DET
-  ME[👤 我的 me] --> DET
-  ME -. 收藏的翻译点条目 .-> TR
 ```
 
 ## 3. 页面清单与归属 Tab
 
 | page id | 所属 Tab（`tabOf`） | 入口 | 备注 |
 |---|---|---|---|
-| `library` | 句库 | Tab | 默认首页 |
-| `detail` | 句库 | 点任意句子 / 听力、填空揭示后点答案 / 翻译相近句 | 桌面端右栏 |
-| `example` | 句库 | 句子详情 → 例句列表 / 我的收藏的例句 | 桌面端右栏 |
-| `practice` | 练习 | Tab | 枢纽页，无返回键 |
-| `drill` | 练习 | 练习页「造句」卡 | 设置页 / 答题页 / 结算页在同一 `page-drill` 内切换 |
-| `quiz` | 练习 | 练习页「听力」卡 | 同上 |
-| `fill` | 练习 | 练习页「填空」卡 | 同上 |
-| `hub` | 专项 | Tab | 枢纽页，无返回键 |
-| `plan` | 专项 | 专项页「学习计划」卡 | 进行中计划 / 模板 / 自定义 / 我的模板；顶部「‹ 返回」回专项页 |
-| `planunit` | 专项 | 计划页继续 / 单元编号 / 过关后「下一单元」 | 跟读清单 + 单元小测入口；小测复用 `quiz` / `fill` 页（`quizState.plan` / `fillState.plan` 标记计划来源，结算返回单元） |
-| `vocab` | 专项 | 专项页「背单词」卡 | 顶部「‹ 返回」回专项页 |
-| `phonics` | 专项 | 专项页「音标」卡 | 顶部「‹ 返回」回专项页 |
+| `plan` | 学习计划 | Tab | 默认首页；无计划时为推荐卡 + 更多计划，有计划时为进度卡 + 换计划 |
+| `planunit` | 学习计划 | 计划首页「开始/继续」、单元编号、过关后「下一单元」 | 顶部「‹ 返回」回计划首页；单元内跟读清单 + 小测入口 |
+| `library` | 句库 | Tab | 内容库；列表始终直接可见 |
+| `detail` | 句库 | 点任意句子 / 听力、填空揭示后点原句 / 翻译相近句 / 收藏子页 | 桌面端右栏 |
+| `example` | 句库 | 句子详情 → 例句列表 / 收藏子页例句 | 桌面端右栏 |
+| `practice` | 练习 | Tab | 枢纽页，无返回键；分组「综合」「专项」 |
+| `drill` | 练习 | 练习页「综合 · 造句」卡 | 设置 / 答题 / 结算在同一 page 内切换 |
+| `quiz` | 练习 | 练习页「综合 · 听力」卡、计划单元小测 | 普通听力与计划小测各用独立状态（`normalQuizState` / `planQuizCache`） |
+| `fill` | 练习 | 练习页「综合 · 填空」卡、计划单元小测 | 普通填空与计划小测各用独立状态（`normalFillState` / `planFillCache`） |
+| `vocab` | 练习 | 练习页「专项 · 背单词」卡 | 顶部「‹ 返回」回练习页 |
+| `phonics` | 练习 | 练习页「专项 · 音标」卡 | 顶部「‹ 返回」回练习页 |
 | `trans` | 翻译 | Tab | 一级工具页 |
 | `me` | 我的 | Tab | — |
+| `favs` | 我的 | 我的页四张收藏计数卡 | 顶部「‹ 返回」回我的页；内部用 句子 / 例句 / 单词 / 翻译 标签切换 |
 
 ### 导航历史约定
 
-- 一级 Tab（`library` / `practice` / `hub` / `trans` / `me`）统称 `ROOT_PAGES`，`navigate()` 对它们用 **`history.replaceState`**：切 Tab 不往历史栈里加页面。
-- 子页（`detail` / `example` / `vocab` / `phonics` / `plan` / `planunit` / `quiz` / `fill` / `drill`）用 **`history.pushState`**：系统返回键与页面「‹ 返回」都回到上一层（子页 → 所属枢纽 / 列表）。
-- 每个子页都有可见返回入口：`quiz` / `fill` / `drill` 的 hero 左上角 `.hero-back[data-back]`，`vocab` / `phonics` 的顶栏 `.back[data-back]`，`detail` / `example` 的顶栏 `.back[data-back]`；统一走 `goBack()`（`history.back()`）。
+- 一级 Tab（`plan` / `library` / `practice` / `trans` / `me`）统称 `ROOT_PAGES`，`navigate()` 对它们用 **`history.replaceState`**：切 Tab 不往历史栈里加页面。
+- 子页（`detail` / `example` / `vocab` / `phonics` / `planunit` / `favs` / `quiz` / `fill` / `drill`）用 **`history.pushState`**：系统返回键与页面「‹ 返回」都回到上一层。
+- 每个子页都有可见返回入口：`quiz` / `fill` / `drill` 的 hero 左上角 `.hero-back[data-back]`，`planunit` / `vocab` / `phonics` / `detail` / `example` / `favs` 的顶栏 `.back[data-back]`；统一走 `goBack()`（`history.back()`，根页兜底回 `plan`）。
+
+### 听力 / 填空的两种上下文
+
+- **普通模式**：从练习页进入，使用自己的设置（`lk_quizCfg` / `lk_fillCfg`）、自己的题组进度和听力最佳（`lk_best`）；顶部「↻ 重新出题」立即换一组新题；结算页有重考同组 / 换一批 / 改范围。
+- **计划小测**：从计划单元进入，复用 `quiz` / `fill` 页面但题组来自单元句子，顶部按钮为「‹ 返回单元」；结果写回 `lk_plan` 的单元 `quizBest`，不改写普通听力进度和 `lk_best`。计划内未答完的小测按「计划 id + 单元」单独缓存，可与普通进度交替进行。
 
 ## 4. 主要 localStorage 键（统一 `lk_` 前缀，经 `store.get/set` 读写）
 
 | 键 | 内容 |
 |---|---|
-| `lk_wordStage` | 背单词词书所选学段（`all` / `primary` / `junior` / `senior` / `cet4` / `cet6`），只作用于词书 |
-| `lk_best` / `lk_mastery` / `lk_favs` | 听力最佳正确率 / 句子掌握度 / 收藏的句子 id |
+| `lk_plan` / `lk_planCfg` | 学习计划：`{active:{id,title,pass,cfg,units:[{title,ids,read,quizBest,passed}]},templates:[]}` / 自定义表单草稿 |
+| `lk_mastery` / `lk_best` / `lk_favs` | 句子掌握度：`{[id]:{lv,s,last,seen}}` / 听力最佳正确率 / 收藏的句子 id |
+| `lk_resume` | 上次打开的句子 `{id,at,via}`（句库顶部「上次」小卡） |
 | `lk_exFavs` / `lk_wordFavs` | 收藏的例句（`主句id:例句序号`）/ 收藏的单词 |
 | `lk_transFavs` | 收藏的翻译：`[{en, zh, at}]`，按英文去重 |
-| `lk_transDraft` / `lk_transDay` | 翻译输入草稿 / 今日已用字符 `{day, chars}`（本地估算，每日重置） |
-| `lk_wordProg` / `lk_wordCfg` / `lk_wordNewDay` | 背单词 Leitner 进度 / 每日新词量 / 今日新词计数 |
+| `lk_trDraft` / `lk_transDay` | 翻译输入草稿 / 今日已用字符 `{day, chars}`（本地估算，每日重置） |
+| `lk_wordProg` / `lk_wordCfg` / `lk_wordNewDay` / `lk_wordStage` | 背单词 Leitner 进度 / 每日新词量 / 今日新词计数 / 词书学段（只作用于词书） |
 | `lk_ipaBest` | 音标小测最佳正确率 |
 | `lk_quizCfg` / `lk_fillCfg` / `lk_drillCfg` / `lk_drillStuck` | 听力 / 填空 / 造句设置与造句卡壳本 |
-| `lk_plan` / `lk_planCfg` | 学习计划：`{active:{title,pass,cfg,units:[{title,ids,read,quizBest,passed}]},templates:[]}` / 自定义表单草稿 |
+| `lk_streak` / `lk_lastDay` | 连续打卡天数与最后打卡日 |
+| `lk_loopCfg` / `lk_drillStats` | 循环朗读设置 / 造句统计 |
 
-> 旧版的 `lk_transKey` / `lk_transCfg`（大模型 API 配置）已随功能下线，初始化时会被清除。
+> 计划小测的临时题组只放内存（按计划 id + 单元分桶），刷新页面后重新抽题；已过关与 `quizBest` 存在 `lk_plan`，不会丢。
 
 ## 5. 以后加东西放哪里（约定）
 
-- **新增题种**（如听写）：新建 `<section class="page" id="page-xxx">` → 加进 `PAGES`；在 `showPage()` 的 `tabOf` 里映射到 `practice`；在 `renderPractice()` 里加一张 `.hub-card[data-open="xxx"]`；设置 / 答题 / 结算可沿用同一 page 内的状态机。
-- **新增学习模块**（时态、词性等）：新建 `<section class="page" id="page-xxx">` → 加进 `PAGES`；`tabOf` 映射到 `hub`；在 `renderHub()` 里把对应 `.hub-soon` 占位换成 `.hub-card`；数据尽量单独成 `xxx.js`（挂 `window.XXX`），运行时派生字段可直接挂到 `PHRASES` 上。
-- **底部 Tab 固定 5 个**：句库 / 练习 / 专项 / 翻译 / 我的；枢纽页是卡片列表，模块 / 题种增多时向下滚动即可，不需要改布局。
-- 枢纽页卡片统一用 `data-open="<page id>"`，点击由全局事件委托调用 `navigate()`，无需逐个绑定；新子页记得带「‹ 返回」（`data-back`）。
-- 页面文案原则：**少写解释性文字，用布局表达结构**；模块卡只保留标题 + 状态摘要，不在页面上堆玩法说明（玩法与限制记在 README）。
+- **新增综合题型**（如听写）：新建 `<section class="page" id="page-xxx">` → 加进 `PAGES`；`tabOf` 映射到 `practice`；在 `renderPractice()` 的「综合」组加一张 `.hub-card[data-open="xxx"]`；设置 / 答题 / 结算沿用同一 page 的状态机。
+- **新增专项学习模块**（时态、词性等）：新建 `<section class="page" id="page-xxx">` → 加进 `PAGES`；`tabOf` 映射到 `practice`；`renderPractice()` 里把「专项」组的 `.hub-soon` 占位换成 `.hub-card`；数据尽量单独成 `xxx.js`（挂 `window.XXX`），学段在模块内部自选，不新增全站学段过滤。
+- **新增一级入口**只有跨模块的工具才加到底部 Tab；当前固定 5 个：学习计划 / 句库 / 练习 / 翻译 / 我的。
+- 枢纽页卡片统一用 `data-open="<page id>"`，点击由全局事件委托调用 `navigate()`；新的子页记得带「‹ 返回」（`data-back`）。
+- 页面文案原则：**少写解释性文字，用布局表达结构**；模块卡只保留标题 + 状态摘要，玩法与限制记在 README。
+- **前端功能测试**：改动后跑 `python tests/run_e2e.py`（见 README「前端功能测试」）；新增页面 / 题型时在 `tests/scenarios.js` 补一条完整用户流程。
