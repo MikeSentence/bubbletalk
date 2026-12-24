@@ -418,7 +418,7 @@ python gen_ipa.py    # 重写 ../ipa.js（需要 pip install pronouncing）
   - 直接双击 `index.html` 也能用，但 Service Worker 需 http(s) 才注册。
 - **GitHub Pages**：仓库 [`bubbletalk`](https://github.com/MikeSentence/bubbletalk)，Pages 的 Source 选 `master` 分支根目录，访问 `https://mikesentence.github.io/bubbletalk/`。
 
-> `sw.js` 只拦截同源 GET 做 network-first 缓存，跨站请求不经过它。每次改动静态资源都要同步升 `sw.js` 的 `CACHE`（写本文档时是 `bubbletalk-v22`）和 `index.html` 里资源引用的 `?v=`（`stage.js` 为 `?v=11`，其余 JS 为 `?v=10`，manifest 为 `?v=8`），否则手机可能拿到旧缓存配新页面。新加的脚本/资源记得同步加进 `sw.js` 的 `CORE` 数组。
+> `sw.js` 只拦截同源 GET 做 network-first 缓存，跨站请求不经过它。每次改动静态资源都要同步升 `sw.js` 的 `CACHE`（写本文档时是 `bubbletalk-v23`）和 `index.html` 里资源引用的 `?v=`（`stage.js` 为 `?v=11`，其余 JS 为 `?v=10`，manifest 为 `?v=8`），否则手机可能拿到旧缓存配新页面。新加的脚本/资源记得同步加进 `sw.js` 的 `CORE` 数组。
 
 ---
 

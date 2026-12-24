@@ -349,10 +349,6 @@ audio{height:36px;width:100%;margin-top:10px}
   #page-library .hero .mini{gap:8px}
   #page-library .hero .mini span{font-size:11px;padding:2px 8px}
   #page-detail,#page-example,#page-quiz,#page-fill,#page-drill,#page-me,#page-vocab,#page-phonics,#page-trans,#page-practice,#page-hub,#page-plan,#page-planunit{position:fixed;left:360px;right:0;top:0;bottom:0;overflow-y:auto;padding-bottom:40px}
-  /* 桌面端详情/例句页的顶栏去掉返回按钮（用左侧列表直接点），保留标题与收藏 */
-  #page-detail .topbar .back,#page-example .topbar .back{visibility:hidden}
-  #page-vocab .topbar .back,#page-phonics .topbar .back{visibility:hidden}
-  #page-plan .topbar .back,#page-planunit .topbar .back{visibility:hidden}
   #page-detail .topbar .ttl,#page-example .topbar .ttl{font-size:14px}
   /* 右侧内容限宽居中，长屏不散 */
   #page-detail>.detail,#page-example>.detail,#page-quiz>.quiz,#page-fill>.quiz,#page-drill>.drill,#page-me>.me,#page-vocab>.quiz,#page-phonics>.detail,#page-trans>.detail,#page-practice>.hub,#page-hub>.hub,#page-plan>.detail,#page-planunit>.detail{max-width:780px;margin:0 auto;padding:20px 26px}
@@ -1036,7 +1032,12 @@ function navigate(page){
   else history.pushState({page},'','#'+page);
   showPage(page);
 }
-function goBack(){ history.back(); }
+function goBack(){
+  /* 桌面端默认右栏直接显示详情时，历史栈里还是 library（没有进过子页），history.back() 会离开站点 */
+  const st=history.state&&history.state.page;
+  if(!st||ROOT_PAGES.indexOf(st)>=0){showPage(st||'library');return;}
+  history.back();
+}
 window.addEventListener('popstate', e=>showPage((e.state&&e.state.page)||'library'));
 /* 枢纽页卡片是动态渲染的，data-open 用事件委托统一处理 */
 document.addEventListener('click',e=>{
