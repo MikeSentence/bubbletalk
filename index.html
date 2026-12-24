@@ -138,8 +138,12 @@ mark{background:#fff3a3;color:inherit;border-radius:3px;padding:0 1px}
 .wchip.playing{box-shadow:0 0 0 3px rgba(79,70,229,.3);transform:translateY(-3px)}
 .w-t{font-weight:650;font-size:15px}
 .w-p{font-size:10.5px;color:var(--sub);margin-top:2px;font-family:Consolas,monospace}
-.join{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;font-size:19px;font-weight:700;color:var(--brand);background:#eef2ff;border-radius:7px;flex-shrink:0}
+.join{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:none;font-family:inherit;font-size:19px;font-weight:700;color:var(--brand);background:#eef2ff;border-radius:7px;flex-shrink:0;cursor:pointer}
 .join.assim{color:#9333ea;background:#f3e8ff}.join.stop{color:var(--warn);background:#fef3c7}.join.elision{color:var(--bad);background:#fee2e2}
+.join.on{box-shadow:0 0 0 2px rgba(79,70,229,.35)}
+.chain-note{margin-top:10px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.7;color:var(--ink)}
+.chain-note b{color:var(--brand)}
+.chain-note .cn-ipa{font-family:Consolas,monospace;font-size:11.5px;color:var(--sub);margin-top:3px}
 .links{background:#eef2ff;border-left:3px solid var(--brand);padding:10px 13px;border-radius:0 9px 9px 0;font-size:13px;color:#3730a3;margin-top:10px}
 .soundbox{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12.5px}
 .soundbox div{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:7px 10px;flex:1;min-width:130px}
@@ -526,7 +530,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
       <div class="d-tools">
         <span class="seclevel" id="lvBadge">○ 未学</span>
         <button class="chipbtn" id="btnUnfamiliar" type="button">我还不熟</button>
-        <span class="chipbtn" id="chainHint">点连读符号看说明</span>
+        <button class="chipbtn" id="chainHint" type="button">连读符号说明</button>
       </div>
       <div class="playbar">
         <button class="play slow" id="btnSlow">🐢 慢速</button>
@@ -549,6 +553,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
     <div class="dcard detail-only">
       <div class="sec-title">连读拆解</div>
       <div class="chain" id="chain"></div>
+      <div class="chain-note hide" id="chainNote"></div>
       <div class="links" id="links"></div>
       <div class="soundbox">
         <div><b>音标</b> <span id="dIpa"></span></div>
@@ -1305,17 +1310,46 @@ $('search').oninput=e=>{keyword=e.target.value.trim();renderList();};
 
 /* ================= 短句详情 ================= */
 const JOIN_SYM={link:'⌒',assim:'≈',stop:'×',elision:'↝'};
+const JOIN_DESC={link:'连读',assim:'同化',stop:'失爆',elision:'省音'};
+const JOIN_EXPL={
+  link:'前一个词的尾音接上后一个词的头音，连成一个音块。',
+  assim:'相邻两个音互相影响，变成第三个音。',
+  stop:'爆破音结尾只做口型不爆破，听起来像轻吞了一下。',
+  elision:'某个音在快速口语中被省略。'
+};
+/* 每条连读符号统一挂在「后一个词」上：join = 与它前一个词之间的现象 */
+function showChainNote(idx){
+  const el=$('chainNote');if(!el)return;
+  const w=curWords[idx],prev=idx>0?curWords[idx-1]:null;
+  if(!w||!w.join){el.classList.add('hide');return;}
+  $('chain').querySelectorAll('.join').forEach(b=>b.classList.toggle('on',+b.dataset.join===idx));
+  el.dataset.legend='';
+  const from=prev?prev.t:'',to=w.t;
+  el.innerHTML=`<b>${JOIN_SYM[w.join]} ${JOIN_DESC[w.join]||''}</b>　${esc(from)} → ${esc(to)}`+
+    `<br>${esc(w.note||JOIN_EXPL[w.join]||'')}`+
+    (prev&&prev.p?`<div class="cn-ipa">${esc(prev.p)} + ${esc(w.p)}</div>`:'');
+  el.classList.remove('hide');
+}
+$('chainHint').onclick=()=>{
+  const el=$('chainNote');if(!el)return;
+  if(el.dataset.legend==='1'&&!el.classList.contains('hide')){el.classList.add('hide');el.dataset.legend='';return;}
+  $('chain').querySelectorAll('.join').forEach(b=>b.classList.remove('on'));
+  el.dataset.legend='1';
+  el.innerHTML=`<b>连读符号</b>（点句子里的符号可看这一处的具体读法）<br>`+
+    Object.keys(JOIN_SYM).map(k=>`${JOIN_SYM[k]} <b>${JOIN_DESC[k]}</b>　${esc(JOIN_EXPL[k])}`).join('<br>');
+  el.classList.remove('hide');
+};
 function selectPhrase(id,noResume){
   cur=PHRASES.find(p=>p.id===id);
   stopLoop();stopRec();
   /* 精讲 30 条用原手写拆解；扩展 990 条用 MAIN_IPA 自动拆解，统一渲染同一张「连读拆解」卡 */
   const auto=cur.simple?(window.MAIN_IPA||{})[String(cur.id)]:null;
   if(cur.simple&&auto&&auto.words&&auto.words.length){
-    const DESC={link:'连读',assim:'同化',stop:'失爆',elision:'省音'};
-    curWords=auto.words.map((w,i)=>({
-      t:w[0],p:'/'+w[1]+'/',tag:w[2]||'strong',join:w[3]||'',
-      note:w[3]&&auto.words[i+1]?DESC[w[3]]+'：'+w[0]+' → '+auto.words[i+1][0]:''
-    }));
+    /* ipa.js 的 joinToNext 标在「前一个词」上，这里统一改挂到后一个词（与手写层 join 方向一致） */
+    curWords=auto.words.map((w,i)=>{
+      const pj=i>0?(auto.words[i-1][3]||''):'';
+      return {t:w[0],p:'/'+w[1]+'/',tag:w[2]||'strong',join:pj,note:''};
+    });
   }else curWords=cur.words||[];
   $('exTitle').textContent=cur.simple?'语境例句 · 重点词块不变，只换场景':'造句 · 点整行进例句页';
   const dKey=$('dKey');
@@ -1334,10 +1368,15 @@ function selectPhrase(id,noResume){
   $('dTip').textContent=cur.tip;
   $('tipLabel').textContent=cur.simple?'用法提示：':'记忆提示：';
   $('chain').innerHTML=curWords.map((w,i)=>{
-    const note=w.note||(w.join&&curWords[i+1]?('连读：'+w.t+' → '+curWords[i+1].t):'');
-    const j=w.join?`<span class="join ${w.join}" title="${esc(note)}">${JOIN_SYM[w.join]||'⌒'}</span>`:'';
+    const prev=i>0?curWords[i-1]:null;
+    const note=w.note||(w.join&&prev?(JOIN_DESC[w.join]||'连读')+'：'+prev.t+' → '+w.t:'');
+    const j=w.join?`<button type="button" class="join ${w.join}" data-join="${i}" title="${esc(note)}" aria-label="${esc(note)}">${JOIN_SYM[w.join]||'⌒'}</button>`:'';
     return j+`<div class="wchip ${w.tag}" title="${esc(w.note||'')}"><div class="w-t">${esc(w.t)}</div><div class="w-p">${esc(w.p)}</div></div>`;
   }).join('');
+  $('chain').querySelectorAll('.join').forEach(b=>b.onclick=()=>showChainNote(+b.dataset.join));
+  const cn=$('chainNote');if(cn){cn.classList.add('hide');cn.dataset.legend='';}
+  const hasJoin=curWords.some(w=>w.join);
+  $('chainHint').style.display=hasJoin?'':'none';
   $('exlist').innerHTML=cur.examples.map((e,i)=>`
     <div class="ex" data-i="${i}">
       <div class="ex-main">
