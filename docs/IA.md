@@ -1,6 +1,6 @@
 # 信息架构（IA）· BubbleTalk
 
-> 最后更新：2026-12-23（底部 Tab：句库 / 练习 / 专项 / 翻译 / 我的；练习、专项为枢纽页）
+> 最后更新：2026-12-24（底部 Tab：句库 / 练习 / 专项 / 翻译 / 我的；练习、专项为枢纽页）
 > 代码位置：`index.html` 的 `PAGES` / `showPage()` / `tabOf` / `renderPractice()` / `renderHub()`
 
 ## 1. 一级导航（底部 Tab，固定 5 个）
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 📚 句库 | `page-library` | 默认首页、核心内容 | 继续上次 / 待复习 + 1020 句列表 + 搜索 / 分类 / 难度；点进去是句子详情（连读拆解、跟读纠音、循环朗读、例句） |
 | 🎯 练习 | `page-practice` | 题型枢纽（「怎么练」） | 造句（`drill`）· 听力（`quiz`）· 填空（`fill`）三张题型卡，卡上只显示当前设置 / 最佳成绩等状态 |
-| 🧩 专项 | `page-hub` | 学习模块枢纽（「学什么」） | 背单词（`vocab`，词书内自选学段存 `lk_wordStage`）· 音标（`phonics`）；「语法学习」（时态 · 从句 · 词性）为「规划中」占位，未来在各子模块内自选小学 / 初中 / 高中 |
+| 🧩 专项 | `page-hub` | 学习模块枢纽（「学什么」） | 学习计划（`plan` / `planunit`，模板 / 自定义 → 单元：逐句跟读 + 单元小测过关）· 背单词（`vocab`，词书内自选学段存 `lk_wordStage`）· 音标（`phonics`）；「语法学习」（时态 · 从句 · 词性）为「规划中」占位，未来在各子模块内自选小学 / 初中 / 高中 |
 | 🌐 翻译 | `page-trans` | 独立工具 | 输入 → 实时显示句库里的相近句 → 在线翻译（译文带逐词音标 + 连读拆解）；底部显示今日剩余字符额度 |
 | 👤 我的 | `page-me` | 个人数据 | 统计、收藏（句子 / 例句 / 单词 / 翻译）、造句卡壳本、分类编码表 |
 
@@ -26,7 +26,12 @@ flowchart TD
   PR --> FL[填空 fill]
   QZ -. 答后点答案 / 查看详情 .-> DET
   FL -. 揭示后点答案 .-> DET
-  HB[🧩 专项 hub] --> VO[背单词 vocab]
+  HB[🧩 专项 hub] --> PL[学习计划 plan]
+  PL --> PU[计划单元 planunit]
+  PU -. 点句子跟读 .-> DET
+  PU -. 单元小测（听力 / 填空） .-> QZ
+  PU -. 单元小测（连读填空） .-> FL
+  HB --> VO[背单词 vocab]
   HB --> PH[音标 phonics]
   TR[🌐 翻译 trans] -. 点相近句 .-> DET
   ME[👤 我的 me] --> DET
@@ -45,6 +50,8 @@ flowchart TD
 | `quiz` | 练习 | 练习页「听力」卡 | 同上 |
 | `fill` | 练习 | 练习页「填空」卡 | 同上 |
 | `hub` | 专项 | Tab | 枢纽页，无返回键 |
+| `plan` | 专项 | 专项页「学习计划」卡 | 进行中计划 / 模板 / 自定义 / 我的模板；顶部「‹ 返回」回专项页 |
+| `planunit` | 专项 | 计划页继续 / 单元编号 / 过关后「下一单元」 | 跟读清单 + 单元小测入口；小测复用 `quiz` / `fill` 页（`quizState.plan` / `fillState.plan` 标记计划来源，结算返回单元） |
 | `vocab` | 专项 | 专项页「背单词」卡 | 顶部「‹ 返回」回专项页 |
 | `phonics` | 专项 | 专项页「音标」卡 | 顶部「‹ 返回」回专项页 |
 | `trans` | 翻译 | Tab | 一级工具页 |
@@ -53,7 +60,7 @@ flowchart TD
 ### 导航历史约定
 
 - 一级 Tab（`library` / `practice` / `hub` / `trans` / `me`）统称 `ROOT_PAGES`，`navigate()` 对它们用 **`history.replaceState`**：切 Tab 不往历史栈里加页面。
-- 子页（`detail` / `example` / `vocab` / `phonics` / `quiz` / `fill` / `drill`）用 **`history.pushState`**：系统返回键与页面「‹ 返回」都回到上一层（子页 → 所属枢纽 / 列表）。
+- 子页（`detail` / `example` / `vocab` / `phonics` / `plan` / `planunit` / `quiz` / `fill` / `drill`）用 **`history.pushState`**：系统返回键与页面「‹ 返回」都回到上一层（子页 → 所属枢纽 / 列表）。
 - 每个子页都有可见返回入口：`quiz` / `fill` / `drill` 的 hero 左上角 `.hero-back[data-back]`，`vocab` / `phonics` 的顶栏 `.back[data-back]`，`detail` / `example` 的顶栏 `.back[data-back]`；统一走 `goBack()`（`history.back()`）。
 
 ## 4. 主要 localStorage 键（统一 `lk_` 前缀，经 `store.get/set` 读写）
@@ -68,6 +75,7 @@ flowchart TD
 | `lk_wordProg` / `lk_wordCfg` / `lk_wordNewDay` | 背单词 Leitner 进度 / 每日新词量 / 今日新词计数 |
 | `lk_ipaBest` | 音标小测最佳正确率 |
 | `lk_quizCfg` / `lk_fillCfg` / `lk_drillCfg` / `lk_drillStuck` | 听力 / 填空 / 造句设置与造句卡壳本 |
+| `lk_plan` / `lk_planCfg` | 学习计划：`{active:{title,pass,cfg,units:[{title,ids,read,quizBest,passed}]},templates:[]}` / 自定义表单草稿 |
 
 > 旧版的 `lk_transKey` / `lk_transCfg`（大模型 API 配置）已随功能下线，初始化时会被清除。
 
