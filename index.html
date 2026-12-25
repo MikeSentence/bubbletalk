@@ -3759,22 +3759,50 @@ function planUnitTitle(ids){
   let best='',n=0;Object.keys(cnt).forEach(c=>{if(cnt[c]>n){n=cnt[c];best=c;}});
   return best?catName(best):'综合';
 }
-function buildPlanUnits(cfg){
+function buildPlanUnits(cfg,selfKey){
   const pool=planPool(cfg);
-  const mastered=id=>{const v=mastery[id];return v&&v.lv>=3?1:0;};
-  const intro=p=>cfg.preferIntro&&p.id<=30;
-  const sorted=pool.slice().sort((a,b)=>{
-    const ia=intro(a)?0:1,ib=intro(b)?0:1;if(ia!==ib)return ia-ib;
-    const ma=mastered(a.id),mb=mastered(b.id);if(ma!==mb)return ma-mb;
-    const ca=(a.cats||[])[0]||'zz',cb=(b.cats||[])[0]||'zz';if(ca!==cb)return ca<cb?-1:1;
-    if((a.diff||0)!==(b.diff||0))return (a.diff||0)-(b.diff||0);
-    return a.id-b.id;
+  /* 其他计划已经排进去的句子：本计划选句时排到后面，池子够大时两份计划互补不抢题 */
+  const otherUsed=new Set();
+  planStore.plans.forEach(p=>{
+    if(p.key===selfKey)return;
+    p.units.forEach(u=>u.ids.forEach(id=>otherUsed.add(id)));
   });
-  const size=cfg.unitSize,maxU=Math.floor(sorted.length/size);
+  const intro=p=>cfg.preferIntro&&p.id<=30;
+  const mastered=id=>{const v=mastery[id];return v&&v.lv>=3?1:0;};
+  const rank=p=>[intro(p)?0:1,otherUsed.has(p.id)?1:0,mastered(p.id),p.diff||0,p.id];
+  const cmp=(a,b)=>{
+    const ra=rank(a),rb=rank(b);
+    for(let i=0;i<ra.length;i++)if(ra[i]!==rb[i])return ra[i]-rb[i];
+    return 0;
+  };
+  /* 按主分类分桶，桶内按 精讲优先 → 未在其他计划出现 → 未掌握优先 → 难度 → id 排；
+     再按分类轮转供单元，避免整份计划扎在同一个场景，单元标题也有意义。
+     连读特训这类「精讲层优先」的计划，精讲句单独成桶排在最前，保证先练到。 */
+  const buckets=new Map();
+  pool.forEach(p=>{
+    const c=intro(p)?'00':((p.cats||[])[0]||'zz');
+    if(!buckets.has(c))buckets.set(c,[]);
+    buckets.get(c).push(p);
+  });
+  const keys=Array.from(buckets.keys()).filter(k=>k!=='00').sort();
+  const introBucket=buckets.get('00')||[];
+  keys.forEach(k=>buckets.get(k).sort(cmp));
+  introBucket.sort(cmp);
+  const size=cfg.unitSize,total=pool.length,maxU=Math.floor(total/size);
   const n=Math.min(cfg.units||7,maxU),units=[];
-  for(let i=0;i<n;i++){
-    const ids=sorted.slice(i*size,(i+1)*size).map(p=>p.id);
-    units.push({title:planUnitTitle(ids),ids,read:{},quizBest:null,passed:false,passedAt:null});
+  let head=0;
+  while(units.length<n){
+    const picked=[];
+    /* 精讲桶在前几单元连续取完，取完后再按场景轮转 */
+    while(picked.length<size&&introBucket.length)picked.push(introBucket.shift().id);
+    let guard=0;
+    while(picked.length<size&&guard<keys.length*2){
+      const k=keys[head];head=(head+1)%keys.length;guard++;
+      const b=buckets.get(k);
+      while(picked.length<size&&b.length)picked.push(b.shift().id);
+    }
+    if(!picked.length)break;
+    units.push({title:planUnitTitle(picked),ids:picked,read:{},quizBest:null,passed:false,passedAt:null});
   }
   return units;
 }
@@ -3799,7 +3827,7 @@ function startPlanFromCfg(cfg,title){
     openPlanUnit(Math.min(exist.units.length-1,planCurrentUnit(exist)));
     return true;
   }
-  const units=buildPlanUnits(cfg);
+  const units=buildPlanUnits(cfg,key);
   if(!units.length){alert('符合条件的句子不足一个单元，请放宽范围或减少每单元句数。');return false;}
   const np={id:'p'+Date.now()+Math.floor(Math.random()*1e4),key,title,createdAt:Date.now(),pass:cfg.pass==='fill'?'fill':'listen',cfg,units};
   planStore.plans.push(np);

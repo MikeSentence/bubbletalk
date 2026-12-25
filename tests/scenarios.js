@@ -261,6 +261,8 @@
     ok('一键开始生成 7 单元 × 4 句的学习计划', plan && plan.title === '7 天开口热身' && plan.units.length === 7 && plan.units[0].ids.length === 4,
       plan && JSON.stringify(plan.units.map(u => u.ids.length)));
     ok('开始后进入第 1 单元页', isActive('page-planunit') && /跟读 0\/4/.test(text('planUnitBox')) && /小测 未测/.test(text('planUnitBox')), text('planUnitBox').slice(0, 80));
+    const titles7 = plan.units.map(u => u.title);
+    ok('7 天计划单元按场景轮转（不再 7 天全是同一个场景）', new Set(titles7).size >= 5, titles7.join(','));
 
     // 计划单元里点开某句 → 句库看别的句子 → 回学习计划应恢复刚才那句的详情
     const pid0 = plan.units[0].ids[0];
@@ -368,6 +370,13 @@
       planStore.active.id !== warmId && planStore.plans.find(p => p.id === warmId).units[0].passed === true,
       'plans=' + planStore.plans.length + ' active=' + (planStore.active && planStore.active.title));
     const dailyId = planStore.active.id;
+    const warmPlan = planStore.plans.find(p => p.id === warmId);
+    const warmIds = new Set(warmPlan.units.reduce((a, u) => a.concat(u.ids), []));
+    const dailyIds = planStore.active.units.reduce((a, u) => a.concat(u.ids), []);
+    const sharedWD = dailyIds.filter(id => warmIds.has(id)).length;
+    ok('新建 21 天计划避开 7 天已选句子，两份计划不重合', sharedWD === 0, 'shared=' + sharedWD);
+    const dailyTitles = planStore.active.units.map(u => u.title);
+    ok('21 天计划单元覆盖多个场景而非扎堆同一类', new Set(dailyTitles).size >= 10, 'distinct=' + new Set(dailyTitles).size);
     const dailyFirst = planStore.active.units[0].ids[0];
     planOnRead(dailyFirst, 70); await wait(20);
     tab('plan'); await wait(80);
@@ -394,6 +403,16 @@
     const savedPlan = JSON.parse(localStorage.getItem('lk_plan') || '{}');
     ok('本地存档按计划列表保存并记住当前计划', Array.isArray(savedPlan.plans) && savedPlan.plans.length === 2 &&
       savedPlan.activeId === warmId && !('active' in savedPlan), 'keys=' + Object.keys(savedPlan).join(','));
+
+    // 连读特训：可填空的精讲句全部优先排进前几单元
+    tab('plan'); await wait(70);
+    const introPoolIds = PHRASES.filter(p => p.id <= 30 && p.fillable).map(p => p.id);
+    click($('planBox').querySelector('[data-tpl="link14"]'), '新建 14 天连读特训'); await wait(140);
+    const linkIds = planStore.active && planStore.active.title === '14 天连读特训' ?
+      planStore.active.units.reduce((a, u) => a.concat(u.ids), []) : [];
+    const linkIntro = linkIds.filter(id => introPoolIds.indexOf(id) >= 0).length;
+    ok('连读特训把可填空的精讲句全部优先排进去', introPoolIds.length > 0 && linkIntro === introPoolIds.length,
+      linkIntro + '/' + introPoolIds.length);
 
     ok('无 JS 运行时报错', (!window.__errs || window.__errs.length === 0), (window.__errs || []).join(' | '));
   };
