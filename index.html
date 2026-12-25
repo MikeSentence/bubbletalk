@@ -67,7 +67,9 @@ button{cursor:pointer}
 .cp-table{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;background:#eef2ff;border-color:#c7cbf5}
 .cp-table b{color:var(--brand)}
 .cpnote{grid-column:1/-1;font-size:11.5px;color:var(--sub);line-height:1.6;text-align:left;padding:0 2px}
-.searchinfo{font-size:11.5px;color:var(--sub);padding:6px 2px 0}
+.searchinfo{font-size:11.5px;color:var(--sub);padding:6px 2px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.searchinfo .info-txt{flex:1 1 auto;min-width:0}
+.codetable-btn{border:1px solid var(--line);background:#eef2ff;color:var(--brand);border-radius:8px;padding:3px 9px;font-size:11px;font-weight:650;white-space:nowrap;flex-shrink:0;cursor:pointer}
 .levels{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
 .lvbtn{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:5px 11px;font-size:11.5px;cursor:pointer}
 .lvbtn.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:650}
@@ -205,18 +207,12 @@ audio{height:36px;width:100%;margin-top:10px}
 .exbig{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 18px;box-shadow:var(--shadow);text-align:center;margin-bottom:14px}
 .exbig .en{font-size:23px;font-weight:750;line-height:1.4}
 .exbig .zh{font-size:15px;color:var(--sub);margin-top:8px}
-.exbig .playrow{display:flex;gap:9px;margin-top:18px}
-.exbig .playrow button{flex:1}
 .srcbox{background:#eef2ff;border-radius:12px;padding:12px 14px;font-size:13px;color:#3730a3}
 .srcbox a{color:var(--brand);font-weight:650;cursor:pointer;text-decoration:underline}
 
 /* ---------- 例句循环朗读 + 例句切换 ---------- */
-.loopbox{margin-top:14px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px}
 .looprow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.looprow .btn2{flex:1;min-width:130px}
 .looprow select{border:1px solid var(--line);border-radius:9px;padding:9px 8px;background:#fff;color:var(--sub);font-size:12.5px;flex:1;min-width:88px}
-.loopstat{font-size:12px;color:var(--sub);margin-top:9px;line-height:1.6;min-height:19px}
-.loopstat.on{color:var(--brand);font-weight:650}
 .exnav{display:flex;gap:9px;margin-top:10px}
 .exnav button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px;color:var(--sub);font-size:13px}
 .exnav button:disabled{opacity:.4}
@@ -385,9 +381,10 @@ audio{height:36px;width:100%;margin-top:10px}
 }
 
 .hide{display:none!important}
-/* 分类编码表弹层 / 表格 */
+/* 场景说明表弹层 / 表格 */
 .modal{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center}
-.modal-box{background:#fff;width:100%;max-width:660px;max-height:86vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:16px 12px calc(20px + env(safe-area-inset-bottom))}
+.modal-box{background:#fff;width:100%;max-width:660px;max-height:86vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:10px 12px calc(20px + env(safe-area-inset-bottom))}
+.modal-grip{width:38px;height:4px;border-radius:4px;background:#cbd5e1;margin:0 auto 10px;cursor:grab;touch-action:none}
 .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:0 2px}
 .modal-head b{font-size:16px}
 .modal-head button{border:none;background:#f1f5f9;border-radius:9px;padding:6px 12px;color:var(--sub);font-size:13px}
@@ -402,7 +399,6 @@ table.codetable td:nth-child(2){font-weight:600;color:var(--ink)}
 table.codetable td.num{color:var(--sub)}
 table.codetable .cd{font-family:Consolas,monospace;font-weight:700;color:var(--brand);background:#eef2ff;border-radius:6px;padding:2px 5px;font-size:11px}
 .cptip{font-size:11.5px;color:var(--sub);margin-top:10px;line-height:1.6;padding:0 2px}
-.cat.codetable-btn{flex-shrink:0;background:#fff;border-color:var(--line);color:var(--sub);padding:6px 10px}
 .favtabs{display:flex;gap:5px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:5px;margin-bottom:12px;box-shadow:var(--shadow)}
 .favtabs button{flex:1;border:none;background:none;border-radius:9px;padding:8px 2px;font-size:12.5px;color:var(--sub);cursor:pointer;white-space:nowrap}
 .favtabs button.active{background:var(--brand);color:#fff;font-weight:650}
@@ -534,7 +530,6 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
     <input class="search" id="search" placeholder="🔍 搜英文 / 中文 / 词块 / 例句 / 场景…（空格分隔多词）">
     <div class="catbar">
       <div class="cats" id="cats"></div>
-      <button class="cat codetable-btn" id="catTableQuick" type="button" title="分类编码表：编号 / 分类 / 说明 / 句数">编号表</button>
       <button class="cat more" id="catMore" type="button">更多 ▾</button>
     </div>
     <div class="levels" id="levels"></div>
@@ -635,22 +630,38 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
     <div class="exbig">
       <div class="d-en-row" style="justify-content:center"><div class="en" id="exBigEn"></div><button class="mini-play" type="button" id="exBigPlay" title="播放例句">🔊</button></div>
       <div class="zh" id="exBigZh"></div>
-      <div class="playrow">
+      <div class="playbar">
         <button class="play slow" id="exSlow">🐢 慢速</button>
         <button class="play norm" id="exNorm">🔊 常速</button>
+        <button class="play loop" id="btnLoop">🔁 循环读</button>
       </div>
-      <div class="loopbox">
-        <div class="looprow">
-          <button class="btn2 primary" id="btnLoop">🔁 开始循环读</button>
-          <select id="loopRate" title="朗读速度"><option value="0.7">🐢 慢速</option><option value="1" selected>🔊 常速</option></select>
-          <select id="loopTimes" title="循环次数"><option value="0">∞ 一直读</option><option value="3">3 遍</option><option value="5" selected>5 遍</option><option value="10">10 遍</option></select>
-          <select id="loopGap" title="每遍读完后的缓冲留白"><option value="0" selected>自动缓冲（+10%）</option><option value="500">固定 0.5s</option><option value="1000">固定 1s</option><option value="2000">固定 2s</option></select>
-        </div>
-        <div class="loopstat" id="loopStat">点「循环读」反复听这一句；默认读完多留 10% 时间缓冲（短句至少 0.6s），换页或点停止即结束。</div>
+      <div class="detail-loopstat" id="loopStat"></div>
+      <div class="looprow detail-looprow">
+        <select id="loopRate" title="朗读速度"><option value="0.7">🐢 慢速</option><option value="1" selected>🔊 常速</option></select>
+        <select id="loopTimes" title="循环次数"><option value="0">∞ 一直读</option><option value="3">3 遍</option><option value="5" selected>5 遍</option><option value="10">10 遍</option></select>
+        <select id="loopGap" title="每遍读完后的缓冲留白"><option value="0" selected>自动缓冲（+10%）</option><option value="500">固定 0.5s</option><option value="1000">固定 1s</option><option value="2000">固定 2s</option></select>
       </div>
       <div class="exnav">
         <button id="exPrev" type="button">‹ 上一条例句</button>
         <button id="exNext" type="button">下一条例句 ›</button>
+      </div>
+    </div>
+    <div class="dcard" id="exRecCard">
+      <div class="sec-title">跟读纠音 · 例句</div>
+      <div class="shadow">
+        <div class="shadow-row"><button class="rec" id="exRecBtn">● 开始录音跟读</button></div>
+        <div id="exLocalHint" style="font-size:11.5px;color:var(--sub);margin-top:7px">点一下开始录，念完再点一下「结束并评分」；例句跟读不计入学习计划。</div>
+        <audio id="exPlayback" controls class="hide"></audio>
+        <div class="result" id="exResult">
+          <div class="score-line">
+            <div class="score-num" id="exScoreNum">0%</div>
+            <div class="score-bar"><i id="exScoreBar" style="width:0"></i></div>
+          </div>
+          <div class="wordcmp" id="exWordcmp"></div>
+          <div class="said"><b id="exSaidText"></b></div>
+          <div class="said" id="exScoreDetail" style="margin-top:5px"></div>
+        </div>
+        <div class="fallback" id="exFallback"></div>
       </div>
     </div>
     <div class="srcbox">出自短句：<a id="exSource"></a></div>
@@ -814,7 +825,8 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
 
 <div class="modal hide" id="catModal">
   <div class="modal-box">
-    <div class="modal-head"><b>分类编码表</b><button id="catModalClose">关闭</button></div>
+    <div class="modal-grip" id="catModalGrip"></div>
+    <div class="modal-head"><b>场景说明表</b><button id="catModalClose">关闭</button></div>
     <div id="catTableBody"></div>
   </div>
 </div>
@@ -1022,19 +1034,25 @@ function updateStats(){
 
 /* ================= 导航（支持安卓返回键） ================= */
 const PAGES=['plan','library','detail','example','quiz','fill','drill','me','favs','vocab','phonics','trans','practice','planunit'];
+const TAB_OF={detail:'library',example:'library',vocab:'practice',phonics:'practice',quiz:'practice',fill:'practice',drill:'practice',planunit:'plan',favs:'me'};
+let planLast={page:'plan'};   // 学习计划 Tab 记住上次停留的页（首页 / 单元 / 单元里打开的句子、小测、填空）
 const isWide=()=>window.matchMedia('(min-width:900px)').matches;
 function showPage(page){
+  const prevPage=currentPage;
   currentPage=page;
+  /* 计划自己的页面才更新计划记忆；从句库/练习进来的详情、小测不改它，切回计划 Tab 才能回到原处 */
+  if(page==='plan')planLast={page:'plan'};
+  else if(page==='planunit')planLast={page:'planunit'};
   /* 桌面宽屏：左侧句库常驻，右栏单独切换；窄屏：一次只显示一页 */
   const wide=isWide();
   const right=(wide&&page==='library')?'detail':page;
   PAGES.forEach(p=>$('page-'+p).classList.toggle('active',(wide&&p==='library')||p===right));
-  const tabOf={detail:'library',example:'library',vocab:'practice',phonics:'practice',quiz:'practice',fill:'practice',drill:'practice',planunit:'plan',favs:'me'};
-  const tab=tabOf[page]||page;
+  const tab=TAB_OF[page]||page;
   document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.page===tab));
   if(!wide)window.scrollTo(0,0);
   stopLoop();
-  if(page!=='detail') stopRec();
+  if(prevPage && prevPage!==page) stopRec();
+  if(page!=='detail'&&page!=='example') stopRec();
   if(page!=='drill') drillAbort();
   clearTimeout(quizAutoTimer);clearTimeout(fillAutoTimer);   // 切页时取消未播出的自动播放
   if(page==='library') renderResume();
@@ -1059,20 +1077,69 @@ function showPage(page){
   if(page==='favs') renderFavs();
 }
 const ROOT_PAGES=['plan','library','practice','trans','me'];
-function navigate(page){
+function navigate(page,extra){
+  const st=Object.assign({page},extra||{});
   /* 一级 Tab 用 replaceState：切 Tab 不堆历史记录；详情、模块等子页才 pushState，
      这样系统返回键 / 页面返回键都能回到上一层（子页 → 所属枢纽或列表）。 */
-  if(ROOT_PAGES.indexOf(page)>=0) history.replaceState({page},'','#'+page);
-  else history.pushState({page},'','#'+page);
+  if(ROOT_PAGES.indexOf(page)>=0) history.replaceState(st,'','#'+page);
+  else history.pushState(st,'','#'+page);
   showPage(page);
 }
+function backToPlanUnit(){
+  if(!planStore.active){navigate('plan');return;}
+  planLast={page:'planunit'};
+  history.replaceState({page:'planunit',plan:true},'','#planunit');
+  showPage('planunit');
+}
 function goBack(){
+  /* 计划里的子页（单元 / 句子 / 小测 / 填空）返回按钮固定回计划上一级，
+     不依赖历史栈——中途切过别的 Tab 后历史里上一层可能已经不是计划页面了 */
+  const curSt=history.state||{};
+  if(curSt.plan){
+    if(curSt.page==='planunit'){navigate('plan');return;}
+    if(curSt.page==='detail'||curSt.page==='quiz'||curSt.page==='fill'){backToPlanUnit();return;}
+  }
   /* 桌面端默认右栏直接显示详情时，历史栈里还是 library（没有进过子页），history.back() 会离开站点 */
   const st=history.state&&history.state.page;
   if(!st||ROOT_PAGES.indexOf(st)>=0){showPage(st||'plan');return;}
   history.back();
 }
-window.addEventListener('popstate', e=>showPage((e.state&&e.state.page)||'plan'));
+window.addEventListener('popstate', e=>{
+  const st=e.state||{};
+  if(st.plan){
+    if(st.page==='detail')planLast={page:'detail',id:st.id};
+    else if(st.page==='quiz')planLast={page:'quiz',key:st.key};
+    else if(st.page==='fill')planLast={page:'fill',key:st.key};
+    else if(st.page==='planunit')planLast={page:'planunit'};
+    else if(st.page==='plan')planLast={page:'plan'};
+  }
+  showPage(st.page||'plan');
+});
+/* 从其他 Tab 点回「学习计划」：按计划记忆回到上次那个页面（用 replaceState，避免越堆越多导致返回键失灵） */
+function restorePlanTab(){
+  if(!planStore.active){planLast={page:'plan'};navigate('plan');return;}
+  const c=planLast;
+  if(c.page==='planunit'){
+    history.replaceState({page:'planunit',plan:true},'','#planunit');
+    showPage('planunit');return;
+  }
+  if(c.page==='detail'&&PHRASE_BY_ID[c.id]){
+    selectPhrase(c.id);
+    history.replaceState({page:'detail',plan:true,id:c.id},'','#detail');
+    showPage('detail');return;
+  }
+  if(c.page==='quiz'&&planQuizCache[c.key]){
+    quizOwner='plan';activePlanQuizKey=c.key;quizState=planQuizCache[c.key];
+    history.replaceState({page:'quiz',plan:true,key:c.key},'','#quiz');
+    showPage('quiz');return;
+  }
+  if(c.page==='fill'&&planFillCache[c.key]){
+    fillOwner='plan';activePlanFillKey=c.key;fillState=planFillCache[c.key];
+    history.replaceState({page:'fill',plan:true,key:c.key},'','#fill');
+    showPage('fill');return;
+  }
+  navigate('plan');
+}
 /* 枢纽页卡片是动态渲染的，data-open 用事件委托统一处理 */
 document.addEventListener('click',e=>{
   const t=e.target.closest&&e.target.closest('[data-open]');
@@ -1088,7 +1155,11 @@ document.addEventListener('click',e=>{
   navigate(t.dataset.open);
 });
 document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>{
-  if(b.dataset.page!==currentPage) navigate(b.dataset.page);
+  const p=b.dataset.page;
+  if(p===currentPage)return;
+  /* 从其他 Tab 回到学习计划时，恢复计划里刚才停留的页面（单元 / 句子详情 / 小测 / 填空）；在计划内点 Tab 则回计划首页 */
+  if(p==='plan'&&(TAB_OF[currentPage]||currentPage)!=='plan'){restorePlanTab();return;}
+  navigate(p);
 });
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=goBack);
 
@@ -1264,8 +1335,47 @@ function showCatTable(){
   $('catTableBody').innerHTML=catTableHTML();
   $('catModal').classList.remove('hide');
 }
-$('catModalClose').onclick=()=>$('catModal').classList.add('hide');
-$('catModal').onclick=e=>{if(e.target===$('catModal'))$('catModal').classList.add('hide');};
+function closeCatTable(){
+  const box=$('catModal').querySelector('.modal-box');
+  box.style.transition='';box.style.transform='';
+  $('catModal').classList.add('hide');
+}
+$('catModalClose').onclick=closeCatTable;
+$('catModal').onclick=e=>{if(e.target===$('catModal'))closeCatTable();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('catModal').classList.contains('hide'))closeCatTable();});
+(function(){
+  const modal=$('catModal'),box=modal.querySelector('.modal-box');
+  let sy=0,dy=0,drag=false,t0=0;
+  const begin=e=>{
+    if(e.target.closest('button,table'))return;
+    const handle=!!e.target.closest('.modal-grip,.modal-head');
+    if(!handle&&box.scrollTop>0)return;
+    sy=e.clientY;dy=0;drag=true;t0=Date.now();
+    box.style.transition='none';
+  };
+  const move=e=>{
+    if(!drag)return;
+    dy=Math.max(0,e.clientY-sy);
+    if(dy>3){e.preventDefault();box.style.transform='translateY('+dy+'px)';}
+  };
+  const end=()=>{
+    if(!drag)return;
+    drag=false;
+    box.style.transition='transform .18s ease';box.style.transform='';
+    if(dy>90||(dy>36&&Date.now()-t0<260))closeCatTable();
+  };
+  box.addEventListener('touchstart',begin,{passive:true});
+  box.addEventListener('touchmove',move,{passive:false});
+  box.addEventListener('touchend',end);
+  box.addEventListener('touchcancel',end);
+  const grip=$('catModalGrip');
+  grip.onmousedown=e=>{
+    e.preventDefault();sy=e.clientY;dy=0;drag=true;t0=Date.now();box.style.transition='none';
+    const mm=ev=>{dy=Math.max(0,ev.clientY-sy);box.style.transform='translateY('+dy+'px)';};
+    const mu=()=>{document.removeEventListener('mousemove',mm);document.removeEventListener('mouseup',mu);end();};
+    document.addEventListener('mousemove',mm);document.addEventListener('mouseup',mu);
+  };
+})();
 function toggleCat(c){
   if(c==='all')filterCats.clear();
   else if(filterCats.has(c))filterCats.delete(c);
@@ -1287,13 +1397,13 @@ function renderCats(){
       +CAT_TABLE.map(c=>
       `<button class="cp ${filterCats.has(c.code)?'active':''}" data-c="${c.code}"><b><span class="cd">${c.code}</span>${esc(c.name)}</b><span class="n">${catCount(c.code)} 句</span></button>`).join('')
       +`<div class="cpnote">点一次选中，再点一次取消；可多选，命中任一已选分类即显示。点「全部」清空选择。</div>
-        <button class="cp cp-table" id="catTableBtn"><b>📋 分类编码表</b><span class="n">点开查全部编号</span></button>`;
+        <button class="cp cp-table" id="catTableBtn"><b>📋 场景说明表</b><span class="n">点开查全部编号</span></button>`;
     panel.querySelectorAll('.cp[data-c]').forEach(b=>b.onclick=()=>toggleCat(b.dataset.c));
     $('catTableBtn').onclick=()=>showCatTable();
   }
 }
 $('catMore').onclick=()=>{catOpen=!catOpen;renderCats();};
-$('catTableQuick').onclick=()=>showCatTable();
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#catTableQuick'))showCatTable();});
 const ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'};
 function esc(s){return (s||'').replace(/[&<>"]/g,m=>ESC[m]);}
 function kwList(){return keyword.toLowerCase().split(/\s+/).filter(Boolean);}
@@ -1338,11 +1448,12 @@ function renderList(){
       ${resume&&resume.id===p.id?'<span class="lasttag">上次</span>':''}<span class="arrow">›</span>
     </div>`).join(''):'<div class="empty">'+(reviewDue?'暂时没有到期的句子，先继续往下学吧':'没找到，换个关键词或切到「全部」分类 / 难度试试')+'</div>';
   $('phrases').querySelectorAll('.ph').forEach(el=>el.onclick=()=>{selectPhrase(+el.dataset.id);navigate('detail');});
+  const tblBtn='<button class="codetable-btn" id="catTableQuick" type="button" title="场景说明表：编号 / 分类 / 说明 / 句数">📋 场景说明表 ›</button>';
   $('searchInfo').innerHTML=reviewDue
-    ? `到期复习 ${list.length} 句 <button class="exitrev" id="exitReview" type="button">✕ 退出</button>`
-    : ((keyword||filterCats.size||filterLevel!=='all')
+    ? `<span class="info-txt">到期复习 ${list.length} 句 <button class="exitrev" id="exitReview" type="button">✕ 退出</button></span>`+tblBtn
+    : '<span class="info-txt">'+((keyword||filterCats.size||filterLevel!=='all')
       ? `找到 ${list.length} 句${keyword?' · 关键词「'+esc(keyword)+'」':''}${filterCats.size?' · 分类「'+catLabelOf(filterCats)+'」':''}${filterLevel!=='all'?' · 难度「'+LEVEL_NAME[filterLevel]+'」':''}${orMode?' · 无同时匹配，已按任一关键词显示':''}`
-      : `共 ${PHRASES.length} 句（带 ⇄ 标记的 ${PHRASES.filter(p=>p.fillable).length} 句可练连读填空） · 可按场景 / 难度筛选`);
+      : `共 ${PHRASES.length} 句（带 ⇄ 标记的 ${PHRASES.filter(p=>p.fillable).length} 句可练连读填空） · 可按场景 / 难度筛选`)+'</span>'+tblBtn;
   const er=$('exitReview');if(er)er.onclick=exitReview;
 }
 $('search').oninput=e=>{keyword=e.target.value.trim();renderList();};
@@ -1499,7 +1610,7 @@ function stopLoop(){
   loopGen++;                                  // 让所有在途的 onend/定时器回调失效
   if(loopTimer){clearTimeout(loopTimer);loopTimer=null;}
   cancelSpeak();
-  const pairs=[['btnLoop','🔁 开始循环读'],['btnDetailLoop','🔁 循环读']];
+  const pairs=[['btnLoop','🔁 循环读'],['btnDetailLoop','🔁 循环读']];
   pairs.forEach(([id,txt])=>{const b=$(id);if(b){b.textContent=txt;b.classList.remove('looping');}});
   ['loopStat','detailLoopStat'].forEach(id=>{const st=$(id);if(st)st.classList.remove('on');});
 }
@@ -1571,7 +1682,11 @@ function openExample(idx){
   const n=cur.examples.length;
   $('exPrev').disabled=n<2;$('exNext').disabled=n<2;
   syncExFav();
-  stopLoop();
+  stopRec();stopLoop();
+  $('exRecBtn').textContent='● 开始录音跟读';$('exRecBtn').classList.remove('recing');
+  $('exResult').classList.remove('show');$('exFallback').classList.remove('show');
+  $('exPlayback').classList.add('hide');$('exPlayback').removeAttribute('src');
+  $('exLocalHint').textContent='点一下开始录，念完再点一下「结束并评分」；例句跟读不计入学习计划。';
   loopStat('点「循环读」反复听这一句；默认读完多留 10% 缓冲，换页或点停止即结束。');
   /* 已在例句页内切换时不堆历史：返回键一步回到详情 */
   if(currentPage==='example'){history.replaceState({page:'example'},'','#example');showPage('example');}
@@ -1604,6 +1719,12 @@ $('exNorm').onclick=e=>{stopLoop();curEx&&speak(curEx.phrase.examples[curEx.idx]
 let mediaRec=null,chunks=[],stream=null,recing=false,recDone=false,lastBlob=null;
 let audioCtx=null,analyser=null,sampleTimer=null;
 let env=[],envHF=[],envZ=[];   // 每帧：RMS 能量 / 高频能量占比 / 过零率
+function recUI(){
+  const ex=currentPage==='example';
+  return ex
+    ?{btn:$('exRecBtn'),hint:$('exLocalHint'),pb:$('exPlayback'),fallback:$('exFallback'),result:$('exResult'),num:$('exScoreNum'),bar:$('exScoreBar'),cmp:$('exWordcmp'),said:$('exSaidText'),detail:$('exScoreDetail')}
+    :{btn:$('btnRec'),hint:$('localHint'),pb:$('playback'),fallback:$('fallback'),result:$('result'),num:$('scoreNum'),bar:$('scoreBar'),cmp:$('wordcmp'),said:$('saidText'),detail:$('scoreDetail')};
+}
 
 function startAnalysis(st){
   env=[];envHF=[];envZ=[];
@@ -1645,14 +1766,15 @@ function onRecStopped(){
   recDone=true;recing=false;
   try{
     lastBlob=new Blob(chunks,{type:(mediaRec&&mediaRec.mimeType)||'audio/webm'});
-    const pb=$('playback');
+    const pb=recUI().pb;
     if(lastBlob.size){pb.src=URL.createObjectURL(lastBlob);pb.classList.remove('hide');}
     else pb.classList.add('hide');
   }catch(e){lastBlob=null;}
   if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
   cleanupAnalysis();
-  $('btnRec').textContent='● 开始录音跟读';$('btnRec').classList.remove('recing');
-  if(currentPage==='detail')gradeRecording();   // 离开详情页时切页触发的停止不打分
+  const ui=recUI();
+  ui.btn.textContent='● 开始录音跟读';ui.btn.classList.remove('recing');
+  if(currentPage==='detail'||currentPage==='example')gradeRecording();   // 离开这两个页面时切页触发的停止不打分
 }
 function recEnvMsg(){
   if(window.isSecureContext===false)return '当前是 HTTP 局域网地址，浏览器不允许网页使用麦克风。请改用 https 线上地址，或在电脑本机用 http://127.0.0.1 打开再录音。';
@@ -1669,9 +1791,10 @@ async function startRec(){
     mediaRec.onstop=onRecStopped;
     mediaRec.start();recing=true;
     startAnalysis(stream);
-    $('btnRec').textContent='■ 结束并评分';$('btnRec').classList.add('recing');
-    const hint=$('localHint');if(hint)hint.textContent='正在录…念完再点一下按钮，自动出分';
-    $('fallback').classList.remove('show');
+    const ui=recUI();
+    ui.btn.textContent='■ 结束并评分';ui.btn.classList.add('recing');
+    if(ui.hint)ui.hint.textContent='正在录…念完再点一下按钮，自动出分';
+    ui.fallback.classList.remove('show');
   }catch(err){showFallback('无法使用麦克风：'+(err&&err.message||err)+'。请允许麦克风权限后重试。');}
 }
 function stopRec(){
@@ -1682,9 +1805,11 @@ function stopRec(){
   setTimeout(()=>{if(recing&&!recDone)onRecStopped();},600);
 }
 $('btnRec').onclick=()=>recing?stopRec():startRec();
+$('exRecBtn').onclick=()=>recing?stopRec():startRec();
 function showFallback(msg){
-  const f=$('fallback');f.textContent=msg;f.classList.add('show');
-  const hint=$('localHint');if(hint)hint.textContent='⚠ '+msg;   // 按钮正下方同步显示，避免提示被忽略
+  const ui=recUI();
+  ui.fallback.textContent=msg;ui.fallback.classList.add('show');
+  if(ui.hint)ui.hint.textContent='⚠ '+msg;   // 按钮正下方同步显示，避免提示被忽略
 }
 function normalize(s){return(s||'').toLowerCase().replace(/[^a-z0-9'\s]/g,'').replace(/\s+/g,' ').trim();}
 
@@ -1705,6 +1830,20 @@ function targetInfo(){
   if(it&&it.words)it.words.forEach(w=>{syl+=Math.max(1,countNuclei(w[1]));});
   if(!syl)syl=Math.round(words.length*1.35);           // 没有音标数据时按词数粗估
   return {words,syl:Math.max(1,syl)};
+}
+function recTarget(){
+  if(currentPage==='example'&&curEx){
+    const ex=curEx.phrase.examples[curEx.idx];
+    const words=normalize(ex.en).split(' ').filter(Boolean);
+    const arr=(window.EXAMPLE_IPA||{})[String(curEx.phrase.id)];
+    const it=arr&&arr[curEx.idx];
+    let syl=0;
+    if(it&&it.words)it.words.forEach(w=>{syl+=Math.max(1,countNuclei(w[1]));});
+    if(!syl&&it&&it.ipa)syl=countNuclei(it.ipa);
+    if(!syl)syl=Math.round(words.length*1.35);
+    return {words,syl:Math.max(1,syl)};
+  }
+  return targetInfo();
 }
 function dtwShape(a,b){            // 归一化后的间隔序列对齐，代价越小节奏越像
   if(!a.length||!b.length)return 1;
@@ -1750,7 +1889,7 @@ function localScore(frames,hf,z){
   const pauses=merged.length>1?merged.slice(1).map((s,i)=>s[0]-merged[i][1]):[];
   const speakDur=merged.reduce((a,s)=>a+(s[1]-s[0]),0)*FRAME_SEC;
 
-  const info=targetInfo(),target=info.syl;
+  const info=recTarget(),target=info.syl;
   const ratio=peaks.length/target;
   const complete=clamp01(1-Math.abs(ratio-1)*.72);          // 有没有读全
   const iv=[];for(let i=1;i<peaks.length;i++)iv.push(peaks[i]-peaks[i-1]);
@@ -1782,16 +1921,17 @@ function localScore(frames,hf,z){
     words,hits,notes,parts:{complete,rhythm,pace,fluency}};
 }
 function showLocal(local){
-  const num=$('scoreNum');num.textContent=local.score+'%';
-  num.className='score-num'+(local.score<60?' low':local.score<85?' mid':'');
-  $('scoreBar').style.width=local.score+'%';
-  $('wordcmp').innerHTML=local.words.map((w,i)=>`<span class="${local.hits[i]?'hit':'miss'}">${esc(w)}</span>`).join(' ');
-  $('saidText').textContent=`本地节奏 + 流畅度 · 音节核 ${local.segs}/${local.target} · 发声 ${local.speakDur}s / 总 ${local.dur}s`;
+  const ui=recUI();
+  ui.num.textContent=local.score+'%';
+  ui.num.className='score-num'+(local.score<60?' low':local.score<85?' mid':'');
+  ui.bar.style.width=local.score+'%';
+  ui.cmp.innerHTML=local.words.map((w,i)=>`<span class="${local.hits[i]?'hit':'miss'}">${esc(w)}</span>`).join(' ');
+  ui.said.textContent=`本地节奏 + 流畅度 · 音节核 ${local.segs}/${local.target} · 发声 ${local.speakDur}s / 总 ${local.dur}s`;
   const p=local.parts;
-  $('scoreDetail').innerHTML=`完整度 ${pct(p.complete)} · 节奏 ${pct(p.rhythm)} · 语速 ${pct(p.pace)} · 流畅 ${pct(p.fluency)}`
+  ui.detail.innerHTML=`完整度 ${pct(p.complete)} · 节奏 ${pct(p.rhythm)} · 语速 ${pct(p.pace)} · 流畅 ${pct(p.fluency)}`
     +(local.notes.length?`<br>提示：${local.notes.map(esc).join('；')}`:'')
     +'<br>词位按节奏推测（绿=有声、红=疑似漏读），不是逐字识别，也不是音素准确度。';
-  $('result').classList.add('show');
+  ui.result.classList.add('show');
 }
 
 /* 录音一停就自动跑本地分析：不联网、手机可用，不用再点第三个按钮 */
@@ -1803,10 +1943,13 @@ function gradeRecording(){
     if(!local){showFallback('录音太短，再说一遍试试。');return;}
     if(local.reason){showFallback(local.reason);return;}
     showLocal(local);
-    masteryEvidence(cur.id,'read',local.score>=MASTERY.READ_OK,false);
-    planOnRead(cur.id,local.score);
-    $('fallback').classList.remove('show');
-    const hint=$('localHint');if(hint)hint.textContent='已出分，下方可回放对比；再点按钮可重录。';
+    if(currentPage==='detail'){   // 例句跟读只练习，不写句子掌握度，也不计入学习计划
+      masteryEvidence(cur.id,'read',local.score>=MASTERY.READ_OK,false);
+      planOnRead(cur.id,local.score);
+    }
+    const ui=recUI();
+    ui.fallback.classList.remove('show');
+    if(ui.hint)ui.hint.textContent='已出分，下方可回放对比；再点按钮可重录。';
   }catch(e){showFallback('评分出错：'+(e&&e.message||e)+'，请重录一次。');}
 }
 
@@ -1976,9 +2119,11 @@ function revealHTML(q){
   return `<div class="rv-body" data-open-detail="${q.id}" title="点这里打开这句的详情页">`+wordsHTML(q.en,ipaMapOfPhrase(q.id))+' '+miniPlay(q.en,'播放这一句')+ipa+words+`</div>`
     +`<button type="button" class="q-go-detail" data-open-detail="${q.id}">📖 查看这句的详情（连读拆解 / 跟读） ›</button>`;
 }
-function openPhraseDetail(id){
+function openPhraseDetail(id,fromPlan){
   const p=PHRASES.find(x=>x.id===id);if(!p)return;
-  stopLoop();selectPhrase(p.id);navigate('detail');
+  stopLoop();selectPhrase(p.id);
+  if(fromPlan){planLast={page:'detail',id:p.id};navigate('detail',{plan:true,id:p.id});}
+  else navigate('detail');
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest&&e.target.closest('[data-open-detail]');
@@ -3539,9 +3684,9 @@ function planCurrentUnit(){
 function openPlanUnit(i){
   const plan=planStore.active;if(!plan||!plan.units[i])return;
   if(i>0&&!plan.units[i-1].passed)return;
-  planUnitIdx=i;
-  if(currentPage==='planunit'){history.replaceState({page:'planunit'},'','#planunit');renderPlanUnit();window.scrollTo(0,0);}
-  else navigate('planunit');
+  planUnitIdx=i;planLast={page:'planunit'};
+  if(currentPage==='planunit'){history.replaceState({page:'planunit',plan:true},'','#planunit');renderPlanUnit();window.scrollTo(0,0);}
+  else navigate('planunit',{plan:true});
 }
 function startPlanFromCfg(cfg,title){
   const old=planStore.active;
@@ -3623,7 +3768,7 @@ function renderPlanPage(){
     box.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>openPlanUnit(+b.dataset.unit));
     $('planDrop').onclick=()=>{
       if(!confirm('放弃当前学习计划？单元记录会清除（句子掌握度和收藏不受影响）。'))return;
-      planStore.active=null;planSave();renderPlanPage();
+      planStore.active=null;planLast={page:'plan'};planSave();renderPlanPage();
     };
   }
   if(!plan){
@@ -3736,7 +3881,7 @@ function renderPlanUnit(){
     <div class="list" style="padding:0">${rows}</div>`;
   box.querySelectorAll('.pl-ph[data-pid]').forEach(el=>el.onclick=ev=>{
     if(ev.target.closest('.mini-play'))return;
-    openPhraseDetail(+el.dataset.pid);
+    openPhraseDetail(+el.dataset.pid,true);
   });
   const qb=$('planQuizBtn');
   if(qb)qb.onclick=()=>{ if(plan.pass==='fill') startPlanFill(idx); else startPlanQuiz(idx); };
@@ -3754,9 +3899,9 @@ function startPlanQuiz(unitIdx){
     qs.forEach(q=>{if(q._opts)delete q._opts;});
     planQuizCache[key]={qs,cfg:{label:'第 '+(unitIdx+1)+' 单元 · '+u.title},i:0,score:0,answered:false,plan:{unitIdx}};
   }
-  quizOwner='plan';activePlanQuizKey=key;quizState=planQuizCache[key];
+  quizOwner='plan';activePlanQuizKey=key;quizState=planQuizCache[key];planLast={page:'quiz',key};
   stopLoop();
-  navigate('quiz');
+  navigate('quiz',{plan:true,key});
   renderQuiz();
 }
 function startPlanFill(unitIdx){
@@ -3770,9 +3915,9 @@ function startPlanFill(unitIdx){
     qs.forEach(q=>{if(q._block)delete q._block;});
     planFillCache[key]={qs,i:0,score:0,answered:false,level:'all',plan:{unitIdx}};
   }
-  fillOwner='plan';activePlanFillKey=key;fillState=planFillCache[key];
+  fillOwner='plan';activePlanFillKey=key;fillState=planFillCache[key];planLast={page:'fill',key};
   stopLoop();
-  navigate('fill');
+  navigate('fill',{plan:true,key});
   renderFill();
 }
 function planRecordQuiz(unitIdx,pct){
@@ -3800,7 +3945,8 @@ function planOnRead(id,score){
 /* ================= 启动 ================= */
 history.replaceState({page:'plan'},'',location.pathname+location.search);
 if(window.isSecureContext===false){
-  const lh=$('localHint');if(lh)lh.textContent='⚠ 当前是 HTTP 局域网地址，浏览器不允许使用麦克风；录音跟读请用 https 线上地址，或在电脑本机用 http://127.0.0.1 打开。';
+  const msg='⚠ 当前是 HTTP 局域网地址，浏览器不允许使用麦克风；录音跟读请用 https 线上地址，或在电脑本机用 http://127.0.0.1 打开。';
+  ['localHint','exLocalHint'].forEach(id=>{const el=$(id);if(el)el.textContent=msg;});
 }
 renderCats();renderLevels();renderList();updateStats();selectPhrase(PHRASES[0].id,true);syncExFav();renderResume();showPage('plan');
 if(history.state&&PAGES.includes(history.state.page))showPage(history.state.page);

@@ -74,21 +74,32 @@
     ok('学习计划首页显示推荐 7 天开口热身与一键开始', /7 天开口热身/.test(text('planBox')) && !!$('planQuickStart'), text('planBox').slice(0, 120));
     ok('专项页已并入练习（无 page-hub / hubBox）', !$('page-hub') && !$('hubBox'));
 
-    // 句库：列表直接可见 + 编号表入口
+    // 句库：列表直接可见 + 场景说明表入口
     tab('library'); await wait(60);
     ok('句库显示句子列表（无折叠按钮）', !$('libFold') && $('phrases').querySelectorAll('.ph').length > 0);
-    ok('句库分类栏带「编号表」入口', !!$('catTableQuick'), '缺 catTableQuick');
-    click($('catTableQuick'), '编号表按钮'); await wait(40);
-    ok('点编号表打开分类编码表弹层', !$('catModal').classList.contains('hide'));
+    ok('场景说明表入口在筛选信息行右侧，文案为「场景说明表」，不挤占分类 chips',
+      !!$('catTableQuick') && /场景说明表/.test($('catTableQuick').textContent) && $('catTableQuick').closest('.searchinfo') && !document.querySelector('.catbar').querySelector('#catTableQuick'), '入口位置不对');
+    click($('catTableQuick'), '场景说明表按钮'); await wait(40);
+    ok('点场景说明表打开弹层且标题为「场景说明表」',
+      !$('catModal').classList.contains('hide') && /场景说明表/.test($('catModal').querySelector('.modal-head').textContent),
+      $('catModal').querySelector('.modal-head').textContent);
     const rows = $('catTableBody').querySelectorAll('tbody tr');
     const th = $('catTableBody').querySelectorAll('thead th');
-    ok('分类编码表 20 行 × 4 列', rows.length === CAT_TABLE.length && th.length === 4, rows.length + '/' + th.length);
+    ok('场景说明表 20 行 × 4 列', rows.length === CAT_TABLE.length && th.length === 4, rows.length + '/' + th.length);
     const thAlign = getComputedStyle(th[3]).textAlign, tdAlign = getComputedStyle(rows[0].children[3]).textAlign;
-    ok('分类编码表表头与句数列表项都右对齐', thAlign === 'right' && tdAlign === 'right', thAlign + '/' + tdAlign);
-    ok('分类编码表首列/末列有固定列宽', getComputedStyle(th[0]).width !== 'auto' && getComputedStyle(th[3]).width !== 'auto',
+    ok('场景说明表表头与句数列表项都右对齐', thAlign === 'right' && tdAlign === 'right', thAlign + '/' + tdAlign);
+    ok('场景说明表首列/末列有固定列宽', getComputedStyle(th[0]).width !== 'auto' && getComputedStyle(th[3]).width !== 'auto',
       getComputedStyle(th[0]).width + '/' + getComputedStyle(th[3]).width);
-    click($('catModalClose'), '关闭编码表'); await wait(30);
-    ok('可关闭分类编码表', $('catModal').classList.contains('hide'));
+    click($('catModalClose'), '关闭场景说明表'); await wait(30);
+    ok('可关闭场景说明表', $('catModal').classList.contains('hide'));
+    click($('catTableQuick'), '再次打开场景说明表'); await wait(30);
+    const mbox=$('catModal').querySelector('.modal-box');
+    const fire=(type,y)=>mbox.dispatchEvent(new MouseEvent(type,{bubbles:true,cancelable:true,clientY:y}));
+    fire('touchstart',200); fire('touchmove',340); fire('touchend',340); await wait(30);
+    ok('场景说明表支持下滑手势关闭', $('catModal').classList.contains('hide'));
+    click($('catTableQuick'), '打开场景说明表测 Esc'); await wait(30);
+    document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})); await wait(30);
+    ok('场景说明表支持 Esc 关闭', $('catModal').classList.contains('hide'));
 
     // 练习：综合 + 专项两组
     tab('practice'); await wait(70);
@@ -102,7 +113,7 @@
 
     // 我的页：精简 + 收藏入口
     tab('me'); await wait(70);
-    ok('我的页不再内嵌分类编码表和四大收藏长列表', !$('meCatTable') && !$('favList') && !$('exFavList') && !$('wordFavList') && !$('transFavList'));
+    ok('我的页不再内嵌场景说明表和四大收藏长列表', !$('meCatTable') && !$('favList') && !$('exFavList') && !$('wordFavList') && !$('transFavList'));
     ok('我的页保留 4 个收藏计数入口', $('favJump').querySelectorAll('[data-fav]').length === 4);
     ok('我的页保留造句卡壳本', /造句 · 卡壳本/.test(text('page-me')));
 
@@ -245,6 +256,22 @@
       plan && JSON.stringify(plan.units.map(u => u.ids.length)));
     ok('开始后进入第 1 单元页', isActive('page-planunit') && /跟读 0\/4/.test(text('planUnitBox')) && /小测 未测/.test(text('planUnitBox')), text('planUnitBox').slice(0, 80));
 
+    // 计划单元里点开某句 → 句库看别的句子 → 回学习计划应恢复刚才那句的详情
+    const pid0 = plan.units[0].ids[0];
+    click($('planUnitBox').querySelector('.pl-ph[data-pid]'), '计划单元里的第 1 句'); await wait(80);
+    ok('从计划单元点句子进入该句详情', isActive('page-detail') && cur && cur.id === pid0, cur && cur.id);
+    tab('library'); await wait(60);
+    const libOther = [].slice.call($('phrases').querySelectorAll('.ph')).map(el => +el.dataset.id).find(id => id !== pid0);
+    click($('phrases').querySelector('.ph[data-id="' + libOther + '"]'), '句库里另一句'); await wait(70);
+    ok('句库打开的是另一句（计划记忆不应被覆盖）', isActive('page-detail') && cur && cur.id === libOther, cur && cur.id);
+    tab('plan'); await wait(80);
+    ok('点开计划句子后去了别的页面，再点学习计划仍回到该句详情',
+      isActive('page-detail') && cur && cur.id === pid0 && $('dEn').textContent.trim() === PHRASE_BY_ID[pid0].en,
+      activeIds().join(',') + ' | ' + (cur && cur.id));
+    click($('page-detail').querySelector('[data-back]'), '详情返回单元'); await wait(80);
+    ok('计划句子的详情页点返回回到计划单元页而不是别的页面',
+      isActive('page-planunit') && $('planUnitTtl').textContent.includes('第 1 / 7 单元'), activeIds().join(','));
+
     // 开始计划单元小测（听力）
     click($('planQuizBtn'), '开始单元小测'); await wait(160);
     ok('计划单元小测复用听力页但带计划标记', isActive('page-quiz') && quizState && quizState.plan && quizState.plan.unitIdx === 0 && quizState.qs.length === 4);
@@ -265,9 +292,14 @@
     const normalRef = quizState;
     ok('普通听力进行到第 2 题（1 分）', normalRef.i === 1 && normalRef.score === 1 && !normalRef.plan);
 
-    // 回到计划 → 再进单元小测：计划有自己的新进度，不碰普通听力
-    tab('plan'); await wait(70);
-    click($('planGo'), '继续第 1 单元'); await wait(100);
+    // 回到计划：仍停在刚才完成的计划小测结算页；点「返回单元」再开新一轮
+    tab('plan'); await wait(80);
+    ok('点开计划小测后去了别的页面，再点学习计划仍回到计划小测页',
+      isActive('page-quiz') && !!$('qPlanBack') && quizState && quizState.plan && quizState.qs.length === 4 && /100%/.test(text('quizBox')),
+      activeIds().join(',') + ' | ' + text('quizBox').slice(0, 80));
+    click($('qPlanBack'), '计划小测结算页返回单元'); await wait(80);
+    ok('计划小测「返回单元」真正回到单元页（中途切过 Tab 也不乱跳）',
+      isActive('page-planunit') && $('planUnitTtl').textContent.includes('第 1 / 7 单元'), activeIds().join(','));
     click($('planQuizBtn'), '重考小测'); await wait(160);
     ok('计划小测重新开始是新题组，且普通听力状态原样保留', isActive('page-quiz') && quizState && quizState.plan && quizState !== normalRef &&
       normalQuizState && normalQuizState.i === 1 && normalQuizState.score === 1 && best === null,
@@ -282,8 +314,12 @@
       quizState && (quizState.i + '/' + quizState.score));
 
     // 完成计划第 1 单元：跟读 4 句（用录音评分钩子模拟）+ 已有小测 100%
-    tab('plan'); await wait(70);
-    click($('planGo'), '继续第 1 单元'); await wait(90);
+    tab('plan'); await wait(80);
+    ok('计划小测答到一半切走，再回学习计划仍停在原题原进度',
+      isActive('page-quiz') && quizState && quizState.plan && quizState.i === 0 && quizState.score === 1 && /第 1 \/ 4 题/.test(text('quizBox')),
+      activeIds().join(',') + ' | ' + (quizState && (quizState.i + '/' + quizState.score)) + ' | ' + text('quizBox').slice(0, 60));
+    click($('qBack'), '计划小测答题中返回单元'); await wait(80);
+    ok('计划小测进行中点「返回单元」回到单元页', isActive('page-planunit') && $('planUnitTtl').textContent.includes('第 1 / 7 单元'), activeIds().join(','));
     const ids = planStore.active.units[0].ids.slice();
     ids.forEach(id => planOnRead(id, 62));
     renderPlanUnit(); await wait(40);
@@ -299,6 +335,25 @@
     const chip1 = $('planBox').querySelector('.pl-chip[data-unit="1"]');
     ok('顺序解锁防呆：第 3 单元置灰不可点，第 2 单元可点', chip2 && chip2.disabled === true && chip1 && chip1.disabled === false,
       chip2 && ('chip2.disabled=' + chip2.disabled + ' chip1.disabled=' + (chip1 && chip1.disabled)));
+    /* 在计划首页时切走再回来，仍回首页；进入单元后再切走回来则恢复单元页 */
+    tab('library'); await wait(50); tab('plan'); await wait(60);
+    ok('计划首页切走再回仍显示计划首页', isActive('page-plan') && /已过 1 \/ 7 单元/.test(text('planBox')));
+    click($('planBox').querySelector('.pl-chip[data-unit="1"]'), '进第 2 单元'); await wait(70);
+    tab('me'); await wait(50); tab('plan'); await wait(70);
+    ok('从单元页切走再回恢复该单元页', isActive('page-planunit') && $('planUnitTtl').textContent.includes('第 2 / 7 单元'), activeIds().join(','));
+
+    // 计划单元里的连读填空：切走再回也恢复填空页
+    const fillUnit = plan.units.findIndex(u => u.ids.some(id => PHRASE_BY_ID[id] && PHRASE_BY_ID[id].fillable));
+    startPlanFill(fillUnit); await wait(120);
+    ok('计划单元可进入连读填空页', isActive('page-fill') && fillState && fillState.plan, activeIds().join(','));
+    tab('me'); await wait(50); tab('plan'); await wait(80);
+    ok('计划填空切走再回仍停在计划填空页',
+      isActive('page-fill') && fillState && fillState.plan && fillState.plan.unitIdx === fillUnit, activeIds().join(','));
+    click($('fillBack'), '计划填空返回单元'); await wait(80);
+    ok('计划填空点返回回到单元页', isActive('page-planunit'), activeIds().join(','));
+
+    tab('plan'); await wait(60);
+    ok('在计划内点学习计划 Tab 回计划首页', isActive('page-plan') && !!$('planGo'));
 
     ok('无 JS 运行时报错', (!window.__errs || window.__errs.length === 0), (window.__errs || []).join(' | '));
   };
@@ -389,6 +444,69 @@
     } else {
       ok('HTTP 局域网地址会明确提示浏览器限制麦克风', /HTTP|https/.test(msg), msg);
     }
+    ok('无 JS 运行时报错', (!window.__errs || window.__errs.length === 0), (window.__errs || []).join(' | '));
+  };
+
+  /* ---------------- 例句页：循环读 + 录音跟读评分（不计入学习计划） ---------------- */
+  cases.example = async function () {
+    tab('library'); await wait(60);
+    click($('phrases').querySelector('.ph'), '第一句'); await wait(70);
+    click($('exlist').querySelector('.ex'), '第一条例句'); await wait(70);
+    ok('点句子下方的例句进入例句详情页', isActive('page-example') && !!curEx);
+    ok('例句页带循环读控件与速度/次数/缓冲设置',
+      !!$('btnLoop') && !!$('loopStat') && !!$('loopRate') && !!$('loopTimes') && !!$('loopGap'));
+    ok('例句循环读沿用句子详情同款样式（同款播放按钮 + 状态行 + 设置行）',
+      $('btnLoop').classList.contains('play') && $('btnLoop').classList.contains('loop') && !!$('btnLoop').closest('.playbar') &&
+      $('loopStat').classList.contains('detail-loopstat') && !!$('loopRate').closest('.detail-looprow') &&
+      $('exSlow').closest('.playbar') === $('btnLoop').closest('.playbar') && !document.querySelector('.loopbox'),
+      $('btnLoop').className + ' / ' + $('loopStat').className);
+    click($('btnLoop'), '例句循环读'); await wait(40);
+    ok('例句循环读可启动', /停止循环/.test($('btnLoop').textContent) && /第 1\/5 遍/.test(text('loopStat')),
+      $('btnLoop').textContent + ' / ' + text('loopStat'));
+    click($('btnLoop'), '停止例句循环读'); await wait(30);
+    ok('例句循环读可停止', /循环读/.test($('btnLoop').textContent) && !/停止/.test($('btnLoop').textContent), $('btnLoop').textContent);
+
+    ok('例句页带录音跟读评分控件', !!$('exRecBtn') && !!$('exPlayback') && !!$('exResult') && !!$('exFallback'));
+    if (navigator.mediaDevices) {
+      navigator.mediaDevices.getUserMedia = () => Promise.reject(new Error('Permission denied'));
+    }
+    click($('exRecBtn'), '例句录音'); await wait(150);
+    ok('例句页权限被拒时在例句卡内给出明确提示', $('exFallback').classList.contains('show') && /无法使用麦克风|不支持录音/.test(text('exFallback')),
+      text('exFallback'));
+
+    /* 用本地评分的帧数据模拟一次完整跟读（绕过麦克风硬件） */
+    const fakeFrames = () => {
+      const t = Math.max(1, recTarget().syl);
+      const expect = t * 0.19 + 0.35;
+      const burst = Math.max(4, Math.round(expect * 100 / (2 * t)));
+      const period = burst + 2;
+      const total = period * t + 10;
+      return Array.from({ length: total }, (_, i) => {
+        const k = i % period;
+        return (i < period * t && k < burst) ? 0.18 * Math.sin(Math.PI * k / burst) : 0.003;
+      });
+    };
+    const m0 = Object.keys(mastery).length;
+    env = fakeFrames(); envHF = env.map(() => 0.2); envZ = env.map(() => 0.01);
+    gradeRecording(); await wait(40);
+    ok('例句跟读能出本地四维评分', $('exResult').classList.contains('show') && /%/.test(text('exScoreNum')) &&
+      /完整度/.test(text('exScoreDetail')), text('exScoreNum') + ' ' + text('exScoreDetail').slice(0, 90));
+    ok('例句跟读不写句子掌握度', Object.keys(mastery).length === m0, JSON.stringify(mastery));
+
+    /* 有进行中计划时，例句录音不写 planOnRead，详情页录音仍然写 */
+    startPlanFromCfg(PLAN_TPL[0].cfg, PLAN_TPL[0].title);
+    const pid = planStore.active.units[0].ids[0];
+    showPage('library'); selectPhrase(pid); navigate('example'); await wait(70);
+    const before = JSON.stringify(planStore.active.units[0].read || {});
+    env = fakeFrames(); envHF = env.map(() => 0.2); envZ = env.map(() => 0.01);
+    gradeRecording(); await wait(40);
+    ok('计划进行中，例句跟读不写单元跟读记录', JSON.stringify(planStore.active.units[0].read || {}) === before,
+      JSON.stringify(planStore.active.units[0].read));
+    navigate('detail'); await wait(60);
+    env = fakeFrames(); envHF = env.map(() => 0.2); envZ = env.map(() => 0.01);
+    gradeRecording(); await wait(40);
+    ok('详情页跟读仍按评分写入计划单元', !!planStore.active.units[0].read[pid],
+      JSON.stringify(planStore.active.units[0].read));
     ok('无 JS 运行时报错', (!window.__errs || window.__errs.length === 0), (window.__errs || []).join(' | '));
   };
 
