@@ -94,9 +94,15 @@
     ok('可关闭场景说明表', $('catModal').classList.contains('hide'));
     click($('catTableQuick'), '再次打开场景说明表'); await wait(30);
     const mbox=$('catModal').querySelector('.modal-box');
-    const fire=(type,y)=>mbox.dispatchEvent(new MouseEvent(type,{bubbles:true,cancelable:true,clientY:y}));
+    if (view === 'mobile') {
+      const mh = mbox.getBoundingClientRect().height;
+      ok('手机端场景说明表弹层更紧凑，不铺满全屏（高度 ≤ 屏高 75%）', mh <= window.innerHeight * 0.75 + 1, mh + '/' + window.innerHeight);
+    }
+    // 手指按在表格内容上向下拖也能关（不只是顶部拖动条）
+    const mcell = mbox.querySelector('table.codetable tbody tr:nth-child(3) td:nth-child(2)');
+    const fire=(type,y)=>mcell.dispatchEvent(new MouseEvent(type,{bubbles:true,cancelable:true,clientY:y}));
     fire('touchstart',200); fire('touchmove',340); fire('touchend',340); await wait(30);
-    ok('场景说明表支持下滑手势关闭', $('catModal').classList.contains('hide'));
+    ok('场景说明表支持下滑手势关闭（按在表格上也能滑走）', $('catModal').classList.contains('hide'));
     click($('catTableQuick'), '打开场景说明表测 Esc'); await wait(30);
     document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})); await wait(30);
     ok('场景说明表支持 Esc 关闭', $('catModal').classList.contains('hide'));
@@ -355,6 +361,40 @@
     tab('plan'); await wait(60);
     ok('在计划内点学习计划 Tab 回计划首页', isActive('page-plan') && !!$('planGo'));
 
+    // 每份计划各自保存进度：切到别的计划再切回来，两边进度都不丢
+    const warmId = planStore.active.id;
+    click($('planBox').querySelector('[data-tpl="daily21"]'), '切换到 21 天日常高频'); await wait(120);
+    ok('切换另一份计划不会覆盖原计划，两份计划并存', planStore.plans.length === 2 && planStore.active.title === '21 天日常高频' &&
+      planStore.active.id !== warmId && planStore.plans.find(p => p.id === warmId).units[0].passed === true,
+      'plans=' + planStore.plans.length + ' active=' + (planStore.active && planStore.active.title));
+    const dailyId = planStore.active.id;
+    const dailyFirst = planStore.active.units[0].ids[0];
+    planOnRead(dailyFirst, 70); await wait(20);
+    tab('plan'); await wait(80);
+    const ptext = text('planBox');
+    ok('计划页列表分别显示每份计划的进度', /21 天日常高频/.test(ptext) && /7 天开口热身/.test(ptext) &&
+      /已过 1\/7 单元/.test(ptext) && /已过 0\/21 单元/.test(ptext), ptext.slice(0, 260));
+    const pbarOf = id => {
+      const c = $('planBox').querySelector(`[data-tpl="${id}"]`);
+      return c ? c.querySelector('.hub-pbar') : null;
+    };
+    const warmBar = pbarOf('warm7'), dailyBar = pbarOf('daily21');
+    ok('计划列表每份已有计划各显示自己的进度条（7 天 1/7、21 天 0/21，未开始的没有）',
+      !!warmBar && warmBar.dataset.pct === '14' && warmBar.querySelector('i').style.width === '14%' &&
+      !!dailyBar && dailyBar.dataset.pct === '0' && !pbarOf('cet30'),
+      (warmBar && warmBar.dataset.pct) + '/' + (dailyBar && dailyBar.dataset.pct) + '/' + (!!pbarOf('cet30')));
+    click($('planBox').querySelector('[data-tpl="warm7"]'), '切回 7 天开口热身'); await wait(120);
+    ok('切回原计划恢复原有进度（第 2 单元），不是新开', planStore.active.id === warmId && planStore.active.units[0].passed === true &&
+      isActive('page-planunit') && /第 2 \/ 7 单元/.test($('planUnitTtl').textContent),
+      $('planUnitTtl').textContent + ' | ' + (planStore.active && planStore.active.id));
+    ok('另一份计划的跟读进度同样保留', (() => {
+      const p = planStore.plans.find(x => x.id === dailyId);
+      return !!p && !!p.units[0].read[dailyFirst] && p.units.filter(x => x.passed).length === 0;
+    })());
+    const savedPlan = JSON.parse(localStorage.getItem('lk_plan') || '{}');
+    ok('本地存档按计划列表保存并记住当前计划', Array.isArray(savedPlan.plans) && savedPlan.plans.length === 2 &&
+      savedPlan.activeId === warmId && !('active' in savedPlan), 'keys=' + Object.keys(savedPlan).join(','));
+
     ok('无 JS 运行时报错', (!window.__errs || window.__errs.length === 0), (window.__errs || []).join(' | '));
   };
 
@@ -444,6 +484,42 @@
     } else {
       ok('HTTP 局域网地址会明确提示浏览器限制麦克风', /HTTP|https/.test(msg), msg);
     }
+
+    // 录音说明：页面只留一句操作提示，长说明收进「更多说明」气泡，点别处关闭
+    ok('录音区只留短提示，长说明不再平铺在页面上',
+      !!$('recHelpBtn') && !!$('localHint') && !/不联网也能用/.test(text('localHint')) && !document.querySelector('#page-detail .shadow .note'),
+      text('localHint'));
+    click($('recHelpBtn'), '更多说明'); await wait(30);
+    ok('点「更多说明」弹出气泡说明', !$('recPop').classList.contains('hide') && /分数怎么来的/.test(text('recPop')) && $('recHelpBtn').getAttribute('aria-expanded') === 'true',
+      text('recPop').slice(0, 40));
+    click($('page-detail').querySelector('.sec-title'), '点别处'); await wait(30);
+    ok('点别处关闭「更多说明」气泡', $('recPop').classList.contains('hide') && $('recHelpBtn').getAttribute('aria-expanded') === 'false');
+
+    // 本地评分：开头直接念、念完立刻停（没有前后静音）也能正常出分，与前后留白版接近
+    const t = Math.max(1, recTarget().syl);
+    const tightFrames = () => {
+      const expect = t * 0.19 + 0.35;
+      const burst = Math.max(4, Math.round(expect * 100 / (2 * t)));
+      const out = [];
+      for (let s = 0; s < t; s++) {
+        const amp = 0.18 * (s === 0 || s === t - 1 ? 0.9 : 0.6 + 0.3 * ((s * 7) % 5) / 4);
+        for (let k = 0; k < burst; k++) out.push(amp * (0.58 + 0.42 * Math.sin(Math.PI * (k + 0.5) / burst)));
+        out.push(amp * 0.4, amp * 0.4);   // 句内低谷较高，模拟连读少停顿
+      }
+      return out;
+    };
+    const durOf = s => parseFloat((s.match(/总 ([\d.]+)s/) || [])[1] || '0');
+    env = tightFrames(); envHF = env.map(() => 0.2); envZ = env.map(() => 0.01);
+    gradeRecording(); await wait(40);
+    const tightScore = parseInt(text('scoreNum'), 10), tightDur = durOf(text('saidText'));
+    ok('开头直接念、念完立刻停（无前后静音）也能正常评分', tightScore >= 85, tightScore + ' · ' + text('saidText'));
+    const pad = new Array(20).fill(0.003);
+    env = pad.concat(tightFrames(), pad); envHF = env.map(() => 0.2); envZ = env.map(() => 0.01);
+    gradeRecording(); await wait(40);
+    const padScore = parseInt(text('scoreNum'), 10), padDur = durOf(text('saidText'));
+    ok('前后留白与否分数接近', Math.abs(tightScore - padScore) <= 8, tightScore + ' vs ' + padScore);
+    ok('前后静音不计入「总时长」', tightDur > 0 && Math.abs(padDur - tightDur) <= 0.3, tightDur + ' vs ' + padDur);
+
     ok('无 JS 运行时报错', (!window.__errs || window.__errs.length === 0), (window.__errs || []).join(' | '));
   };
 
@@ -467,6 +543,15 @@
     ok('例句循环读可停止', /循环读/.test($('btnLoop').textContent) && !/停止/.test($('btnLoop').textContent), $('btnLoop').textContent);
 
     ok('例句页带录音跟读评分控件', !!$('exRecBtn') && !!$('exPlayback') && !!$('exResult') && !!$('exFallback'));
+    ok('例句页录音提示保持简短并带「更多说明」入口',
+      !!$('exRecHelpBtn') && /不计入学习计划/.test(text('exLocalHint')) &&
+      !$('exLocalHint').closest('.shadow').querySelector('.note') && /点一下开始录音/.test(text('exLocalHint')),
+      text('exLocalHint'));
+    click($('exRecHelpBtn'), '例句更多说明'); await wait(30);
+    ok('例句「更多说明」气泡说明不计入计划', !$('recPop').classList.contains('hide') && /例句跟读/.test(text('recPop')) && /不计入学习计划/.test(text('recPop')),
+      text('recPop').slice(-40));
+    click($('exBigEn'), '点别处'); await wait(30);
+    ok('点别处关闭例句说明气泡', $('recPop').classList.contains('hide'));
     if (navigator.mediaDevices) {
       navigator.mediaDevices.getUserMedia = () => Promise.reject(new Error('Permission denied'));
     }
