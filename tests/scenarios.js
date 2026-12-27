@@ -263,6 +263,8 @@
     ok('开始后进入第 1 单元页', isActive('page-planunit') && /跟读 0\/4/.test(text('planUnitBox')) && /小测 未测/.test(text('planUnitBox')), text('planUnitBox').slice(0, 80));
     const titles7 = plan.units.map(u => u.title);
     ok('7 天计划单元按场景轮转（不再 7 天全是同一个场景）', new Set(titles7).size >= 5, titles7.join(','));
+    const newIds7 = plan.units.reduce((a, u) => a.concat(u.ids), []).filter(id => id >= 1021);
+    ok('新建计划选入新收录的生活常用句（同难度下新句优先）', newIds7.length >= 4, 'new=' + newIds7.length);
 
     // 计划单元里点开某句 → 句库看别的句子 → 回学习计划应恢复刚才那句的详情
     const pid0 = plan.units[0].ids[0];
@@ -413,6 +415,27 @@
     const linkIntro = linkIds.filter(id => introPoolIds.indexOf(id) >= 0).length;
     ok('连读特训把可填空的精讲句全部优先排进去', introPoolIds.length > 0 && linkIntro === introPoolIds.length,
       linkIntro + '/' + introPoolIds.length);
+
+    // 重建本计划：按当前句库重新排单元，进度清零，不影响其他计划
+    tab('plan'); await wait(70);
+    ok('计划卡上有「重建本计划」入口', !!$('planRebuild') && /重建本计划/.test($('planRebuild').textContent), text('planBox').slice(0, 120));
+    const linkRef = planStore.active, linkId = linkRef.id;
+    const otherSnap = () => planStore.plans.filter(p => p.id !== linkId).map(p =>
+      p.id + ':' + p.units.filter(u => u.passed).length + ':' + JSON.stringify(p.units[0].ids)).join('|');
+    const otherBefore = otherSnap();
+    linkRef.units[0].passed = true; linkRef.units[0].quizBest = 100; linkRef.units[0].read[linkRef.units[0].ids[0]] = true;
+    const beforeIds = linkRef.units.reduce((a, u) => a.concat(u.ids), []);
+    click($('planRebuild'), '重建本计划'); await wait(150);
+    const rb = planStore.active;
+    ok('重建后单元数不变、进度清零', rb && rb.id === linkId && rb.units.length === 14 &&
+      rb.units.every(u => !u.passed && u.quizBest === null && Object.keys(u.read || {}).length === 0),
+      rb && JSON.stringify(rb.units.map(u => [u.passed, u.quizBest, Object.keys(u.read || {}).length])).slice(0, 120));
+    const rbIds = rb.units.reduce((a, u) => a.concat(u.ids), []);
+    ok('重建按当前句库选句，新收录句进入单元', rbIds.length === 70 && rbIds.some(id => id >= 1021),
+      'new=' + rbIds.filter(id => id >= 1021).length);
+    ok('重建真的换了句子（不是同一批原样重排）', rbIds.join(',') !== beforeIds.join(','),
+      'same=' + rbIds.filter(id => beforeIds.indexOf(id) >= 0).length + '/' + rbIds.length);
+    ok('重建本计划不影响其他计划', otherSnap() === otherBefore, otherBefore.slice(0, 100));
 
     ok('无 JS 运行时报错', (!window.__errs || window.__errs.length === 0), (window.__errs || []).join(' | '));
   };

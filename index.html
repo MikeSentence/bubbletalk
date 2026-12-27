@@ -847,15 +847,15 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:24px 16px 8px;line
   </div>
 </div>
 
-<script src="data.js?v=10"></script>
-<script src="extra.js?v=10"></script>
-<script src="ipa.js?v=10"></script>
+<script src="data.js?v=11"></script>
+<script src="extra.js?v=11"></script>
+<script src="ipa.js?v=11"></script>
 <script src="stage.js?v=11"></script>
 <script src="phonics.js?v=10"></script>
 <script>
 /* ================= 合并精讲句库 + 扩展句库 ================= */
 /* 分类用编号编码：window.CATEGORIES = [{code,name,desc}] 是编码表；每句的 cats 是编号数组（可多个，第 1 个为主分类）。
-   精讲 30 条有完整连读拆解；扩展 990 条带重点词块、语境例句与用法提示，simple=true。 */
+   精讲 30 条有完整连读拆解；扩展 1166 条带重点词块、语境例句与用法提示，simple=true。 */
 const CAT_TABLE=(window.CATEGORIES||[]).slice();
 const CAT_BY_CODE={};CAT_TABLE.forEach(c=>CAT_BY_CODE[c.code]=c);
 const catName=code=>(CAT_BY_CODE[code]||{}).name||code;
@@ -1512,7 +1512,7 @@ $('chainHint').onclick=()=>{
 function selectPhrase(id,noResume){
   cur=PHRASES.find(p=>p.id===id);
   stopLoop();stopRec();
-  /* 精讲 30 条用原手写拆解；扩展 990 条用 MAIN_IPA 自动拆解，统一渲染同一张「连读拆解」卡 */
+  /* 精讲 30 条用原手写拆解；扩展 1166 条用 MAIN_IPA 自动拆解，统一渲染同一张「连读拆解」卡 */
   const auto=cur.simple?(window.MAIN_IPA||{})[String(cur.id)]:null;
   if(cur.simple&&auto&&auto.words&&auto.words.length){
     /* ipa.js 的 joinToNext 标在「前一个词」上，这里统一改挂到后一个词（与手写层 join 方向一致） */
@@ -3759,7 +3759,8 @@ function planUnitTitle(ids){
   let best='',n=0;Object.keys(cnt).forEach(c=>{if(cnt[c]>n){n=cnt[c];best=c;}});
   return best?catName(best):'综合';
 }
-function buildPlanUnits(cfg,selfKey){
+function buildPlanUnits(cfg,selfKey,opts){
+  const gen=!!(opts&&opts.shuffle);
   const pool=planPool(cfg);
   /* 其他计划已经排进去的句子：本计划选句时排到后面，池子够大时两份计划互补不抢题 */
   const otherUsed=new Set();
@@ -3769,7 +3770,13 @@ function buildPlanUnits(cfg,selfKey){
   });
   const intro=p=>cfg.preferIntro&&p.id<=30;
   const mastered=id=>{const v=mastery[id];return v&&v.lv>=3?1:0;};
-  const rank=p=>[intro(p)?0:1,otherUsed.has(p.id)?1:0,mastered(p.id),p.diff||0,p.id];
+  /* 新建计划：按 精讲优先 → 未在其他计划出现 → 未掌握优先 → 难度由低到高 → 同难度新收录优先；
+     重建（gen）：保留前三项优先级，其余随机洗牌，让每次重建换一批句子（否则同配置重排结果完全一样） */
+  const rnd=new Map();
+  if(gen)pool.forEach(p=>rnd.set(p.id,Math.random()));
+  const rank=p=>gen
+    ?[intro(p)?0:1,otherUsed.has(p.id)?1:0,mastered(p.id),rnd.get(p.id)]
+    :[intro(p)?0:1,otherUsed.has(p.id)?1:0,mastered(p.id),p.diff||0,intro(p)?p.id:-p.id];
   const cmp=(a,b)=>{
     const ra=rank(a),rb=rank(b);
     for(let i=0;i<ra.length;i++)if(ra[i]!==rb[i])return ra[i]-rb[i];
@@ -3790,7 +3797,8 @@ function buildPlanUnits(cfg,selfKey){
   introBucket.sort(cmp);
   const size=cfg.unitSize,total=pool.length,maxU=Math.floor(total/size);
   const n=Math.min(cfg.units||7,maxU),units=[];
-  let head=0;
+  /* 重建时轮转起点也随机，避免每次从同一个场景开头 */
+  let head=gen&&keys.length?Math.floor(Math.random()*keys.length):0;
   while(units.length<n){
     const picked=[];
     /* 精讲桶在前几单元连续取完，取完后再按场景轮转 */
@@ -3836,6 +3844,23 @@ function startPlanFromCfg(cfg,title){
   openPlanUnit(0);
   return true;
 }
+function rebuildPlan(plan){
+  if(!plan)return false;
+  const before=new Set();plan.units.forEach(u=>u.ids.forEach(id=>before.add(id)));
+  const units=buildPlanUnits(plan.cfg,plan.key,{shuffle:true});
+  if(!units.length)return false;
+  plan.units=units;plan.createdAt=Date.now();
+  /* 清掉这份计划旧单元的小测 / 填空缓存，避免重建后还抽到旧题 */
+  const pre=plan.id+':';
+  Object.keys(planQuizCache).forEach(k=>{if(k.indexOf(pre)===0)delete planQuizCache[k];});
+  Object.keys(planFillCache).forEach(k=>{if(k.indexOf(pre)===0)delete planFillCache[k];});
+  planUnitIdx=0;planLast={page:'plan'};
+  planSave();
+  let swapped=0;
+  const after=new Set();units.forEach(u=>u.ids.forEach(id=>after.add(id)));
+  after.forEach(id=>{if(!before.has(id))swapped++;});
+  return {units:units.length,swapped};
+}
 function planCustomToCfg(){
   return {units:planCustom.units,unitSize:planCustom.unitSize,level:planCustom.level,
     stages:planCustom.stage==='all'?[]:[planCustom.stage],
@@ -3870,7 +3895,7 @@ function renderPlanPage(){
         const lock=i>0&&!plan.units[i-1].passed;
         return `<button class="pl-chip ${u.passed?'done':(i===cur?'cur':'')}" type="button" data-unit="${i}" ${lock?'disabled title="先通过上一单元"':''}>${u.passed?'✓':i+1}</button>`;
       }).join('')}</div>
-      <div style="margin-top:8px"><button class="qs-ghost" id="planDrop" type="button" style="flex:none;width:auto;padding:7px 12px;font-size:12px;border-radius:10px">放弃当前计划</button></div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="qs-ghost" id="planRebuild" type="button" style="flex:none;width:auto;padding:7px 12px;font-size:12px;border-radius:10px">🔄 重建本计划</button><button class="qs-ghost" id="planDrop" type="button" style="flex:none;width:auto;padding:7px 12px;font-size:12px;border-radius:10px">放弃当前计划</button></div>
     </div>`;
   }
   if(!plan){
@@ -3932,6 +3957,14 @@ function renderPlanPage(){
   if(plan){
     $('planGo').onclick=()=>openPlanUnit(planCurrentUnit());
     box.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>openPlanUnit(+b.dataset.unit));
+    $('planRebuild').onclick=()=>{
+      const cur=planStore.active;if(!cur)return;
+      if(!confirm(`重建「${cur.title}」？会按当前句库重新随机选一批句子重排单元，这一份计划的跟读 / 小测进度清零；其他计划和句子掌握度不受影响。`))return;
+      const rb=rebuildPlan(cur);
+      if(!rb){alert('符合条件的句子不足一个单元，无法重建。');return;}
+      renderPlanPage();
+      toast(`已重排 ${rb.units} 个单元，换入 ${rb.swapped} 句不同的句子`);
+    };
     $('planDrop').onclick=()=>{
       const dropped=planStore.active;if(!dropped)return;
       if(!confirm(`放弃「${dropped.title}」？只会清除这一份计划的单元记录，其他计划和句子掌握度不受影响。`))return;

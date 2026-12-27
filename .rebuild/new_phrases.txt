@@ -1,0 +1,207 @@
+# 新增句批次：每行 group|en|zh|cats|key|keyZh|ex1en|ex1zh|ex2en|ex2zh
+# 规则：只收「生活常用」级（口语对话能直接用）。不用第三人称叙述、书面正式腔、过时说法、谚语。
+# 分类见 .rebuild/taxonomy.py；key 必须原样出现在 en 里（例句尽量原样复现 key）。
+
+# ---------- 对话感：话语标记 ----------
+marker|First of all, thank you for coming.|首先，感谢大家的到来。|02,01|first of all|首先|First of all, let me check the time.|首先，我看一下时间。|First of all, we need a plan.|首先，我们需要一个计划。
+marker|Actually, I'm not sure.|其实我不太确定。|02|actually|其实|Actually, I don't know him.|其实我不认识他。|Actually, it's not that bad.|其实没那么糟。
+marker|By the way, how's your sister?|顺便问一下，你姐姐怎么样？|02,01|by the way|顺便问一下|By the way, I like your jacket.|顺便说一句，我喜欢你的外套。|By the way, did you get my email?|顺便问一下，你收到我的邮件了吗？
+marker|Anyway, let's get back to work.|总之，咱们回去干活吧。|02,04|anyway|总之/不管怎样|Anyway, thanks for your help.|不管怎样，谢谢你的帮助。|Anyway, I have to go now.|总之，我现在得走了。
+marker|I mean, it's not that hard.|我是说，这没那么难。|02|I mean|我是说|I mean, you can try again.|我是说，你可以再试一次。|I mean, it's only a game.|我是说，这只是一场游戏。
+marker|You know what I mean?|你懂我意思吧？|02,06|you know what I mean|你懂我意思吧|It's like a break, you know what I mean?|就像休息一下，你懂我意思吧？|You know what I mean, right?|你懂我意思吧？
+marker|To be honest, I don't like it.|说实话，我不喜欢。|02|to be honest|说实话|To be honest, I'm a little tired.|说实话，我有点累。|To be honest, I forgot.|说实话，我忘了。
+marker|In fact, I've never been there.|其实我从没去过那儿。|02|in fact|其实/事实上|In fact, I don't eat meat.|其实我不吃肉。|In fact, it's my first time here.|其实这是我第一次来。
+marker|On the other hand, it's really cheap.|另一方面，它真的很便宜。|02,17|on the other hand|另一方面|On the other hand, the food is great.|另一方面，吃的东西很棒。|On the other hand, I could be wrong.|另一方面，我也可能错了。
+marker|That's why I called you.|这就是我给你打电话的原因。|18,15|that's why|这就是为什么|That's why I'm late.|这就是我迟到的原因。|That's why I need your help.|这就是我需要你帮忙的原因。
+marker|For example, you can take the subway.|比如，你可以坐地铁。|02,08|for example|例如|For example, I often walk to work.|比如，我经常走路去上班。|For example, this one is cheaper.|比如，这个更便宜。
+marker|Basically, it's a long story.|简单说，说来话长。|02|basically|基本上/简单说|Basically, I don't have time.|简单说，我没时间。|Basically, we're done.|基本上我们完成了。
+marker|At least we tried.|至少我们试过了。|02,05|at least|至少|At least it's not raining.|至少现在没下雨。|At least we have each other.|至少我们还有彼此。
+marker|In the end, everything worked out.|最后一切都解决了。|02,18|in the end|最后/最终|In the end, we stayed home.|最后我们待在家里了。|In the end, she said yes.|最后她答应了。
+marker|Speaking of food, I'm hungry.|说到吃的，我饿了。|02,01|speaking of|说到/提起|Speaking of work, how's your new job?|说到工作，你的新工作怎么样？|Speaking of Tom, did you see him?|说到汤姆，你见到他了吗？
+marker|In my opinion, it's too risky.|在我看来，这太冒险了。|02|in my opinion|在我看来|In my opinion, we should wait.|在我看来，我们应该等等。|In my opinion, it's perfect.|在我看来，这很完美。
+
+# ---------- 对话感：应答反馈 ----------
+reply|Really? That's amazing!|真的吗？太棒了！|05,06|really|真的吗|Really? I can't believe it.|真的吗？我简直不敢相信。|Really? Tell me more.|真的吗？跟我说说。
+reply|Exactly!|没错！|02|exactly|没错/正是|Exactly! That's what I said.|没错！我就是这个意思。|Exactly! You got it.|没错！你说对了。
+reply|Absolutely!|当然！/绝对！|02|absolutely|绝对/当然|Absolutely! I'd love to.|当然！我很愿意。|Absolutely, you can count on me.|当然，包在我身上。
+reply|Definitely!|一定！/肯定！|02|definitely|一定/肯定|Definitely! I'll be there.|一定！我会去的。|Definitely, let's do it.|肯定，我们做吧。
+reply|Fair enough.|有道理/行吧。|02|fair enough|有道理（表示接受）|Fair enough, I'll wait.|行吧，我等着。|Fair enough, you have a point.|有道理，你说得对。
+reply|That makes sense.|有道理。/说得通。|02|that makes sense|有道理|That makes sense. I'll try it.|有道理，我试试。|That makes sense now.|现在说得通了。
+reply|Got it.|明白了。|02|got it|明白了|Got it, I'll do it right now.|明白了，我马上做。|Got it, thanks for explaining.|明白了，谢谢解释。
+reply|No worries.|没事/别担心。|02,01|no worries|没事/别担心|No worries, take your time.|没事，慢慢来。|No worries, it happens.|别担心，这很正常。
+reply|Not really.|不太…/其实不。|02|not really|不太/其实不|Not really, I'm just tired.|不太，我只是累了。|Not really, it's kind of boring.|其实不，有点无聊。
+reply|Same here.|我也是。/我这也一样。|02|same here|我也是|Same here, I love pizza.|我也是，我爱吃披萨。|Same here, I'm starving.|我也是，我饿坏了。
+reply|Tell me about it.|可不是嘛。/我太知道了。|02|tell me about it|可不是嘛|Tell me about it, I've been there.|可不是嘛，我也经历过。|Tell me about it, work is crazy.|可不是嘛，工作忙疯了。
+reply|You bet.|当然。/没问题。|02|you bet|当然/没问题|You bet, I'll be there.|当然，我会去的。|You bet I'm hungry.|我当然饿了。
+reply|I couldn't agree more.|我完全同意。|02|couldn't agree more|完全同意|I couldn't agree more with you.|我完全同意你的看法。|I couldn't agree more, it's a great idea.|我完全同意，这是个好主意。
+reply|Good point.|说得好。/有道理。|02|good point|说得好|Good point, I hadn't thought of that.|说得好，我没想到这一点。|Good point, let's try it.|有道理，我们试试。
+reply|I guess so.|我想是吧。|02|I guess so|我想是吧|I guess so, we'll see.|我想是吧，再看吧。|I guess so, but I'm not sure.|我想是吧，不过我不确定。
+reply|I don't think so.|我觉得不是。|02|I don't think so|我觉得不是|I don't think so, it's too late.|我觉得不是，太晚了。|I don't think so, sorry.|我觉得不行，抱歉。
+
+# ---------- 对话感：澄清与拖延 ----------
+clarify|What do you mean?|你什么意思？|06,03|what do you mean|你什么意思|What do you mean by that?|你这是什么意思？|What do you mean, he's gone?|你什么意思，他走了？
+clarify|Could you repeat that?|你能再说一遍吗？|03|repeat that|再说一遍|Could you repeat that a little slower?|你能慢一点再说一遍吗？|Could you repeat that, please?|能再说一遍吗？
+clarify|Say that again, please.|请再说一遍。|03|say that again|再说一遍|Say that again, I didn't hear you.|再说一遍，我没听见。|Say that again, slowly.|再说一遍，慢点。
+clarify|What did you say?|你说什么？|06|what did you say|你说什么|What did you say just now?|你刚才说什么？|What did you say to him?|你跟他说了什么？
+clarify|How do you spell that?|这个怎么拼？|06|how do you spell|怎么拼写|How do you spell your name?|你的名字怎么拼？|How do you spell that word?|那个词怎么拼？
+clarify|How do you say this in English?|这个用英语怎么说？|06|how do you say|怎么说|How do you say this word?|这个词怎么说？|How do you say it in English?|这个用英语怎么说？
+clarify|Let me think.|让我想想。|03|let me think|让我想想|Let me think for a second.|让我想一下。|Let me think about it.|让我考虑一下。
+clarify|Just a second.|稍等一下。|03|just a second|稍等一下|Just a second, I'm almost done.|稍等一下，我快好了。|Just a second, I'll check.|稍等，我看一下。
+clarify|Give me a minute.|给我一点时间/稍等。|03|give me a minute|给我一分钟/稍等|Give me a minute to get ready.|给我一分钟准备。|Give me a minute, I'll be right back.|稍等一下，我马上回来。
+clarify|I'm not sure what you mean.|我不太明白你的意思。|02|not sure what you mean|不太明白你的意思|I'm not sure what you mean by that.|我不太明白你这话的意思。|I'm not sure what you mean, sorry.|抱歉，我不太明白你的意思。
+clarify|Sorry, I didn't catch that.|抱歉，我没听清。|03|didn't catch that|没听清|Sorry, I didn't catch that last part.|抱歉，最后一部分我没听清。|Sorry, I didn't catch that name.|抱歉，没听清那个名字。
+clarify|Could you speak more slowly?|你能说慢点吗？|03|speak more slowly|说慢点|Could you speak more slowly, please?|请说慢一点好吗？|Sorry, could you speak more slowly?|抱歉，你能说慢点吗？
+clarify|Let me rephrase that.|我换个说法。|02|rephrase|换个说法|Let me rephrase that in simple words.|我换个简单的说法。|Let me rephrase that. I mean no.|我换个说法：我的意思是不行。
+clarify|Wait, what?|等等，什么？|06,02|wait, what|等等，什么|Wait, what? Say that again.|等等，什么？再说一遍。|Wait, what happened?|等等，发生什么了？
+
+# ---------- 对话感：缓和与模糊限制 ----------
+hedge|Sort of.|算是吧。|02|sort of|算是吧|Sort of, but not exactly.|算是吧，但不完全是。|Sort of, I guess.|算是吧，我想。
+hedge|Pretty much.|差不多。/基本是。|02|pretty much|差不多|Pretty much, yeah.|差不多吧。|Pretty much the same.|基本上一样。
+hedge|A little bit.|一点点。|02|a little bit|一点点|A little bit, but I'm fine.|有一点点，但我没事。|A little bit of sugar, please.|请放一点点糖。
+hedge|I'm afraid so.|恐怕是的。|02|I'm afraid so|恐怕是的|I'm afraid so, we're late.|恐怕是的，我们迟到了。|I'm afraid so, sorry.|恐怕是这样，抱歉。
+hedge|I'm afraid not.|恐怕不行。/恐怕不是。|02|I'm afraid not|恐怕不行|I'm afraid not, it's sold out.|恐怕不行，卖完了。|I'm afraid not, I have to work.|恐怕不行，我得工作。
+hedge|I'd rather stay home.|我宁愿待在家。|02,04|I'd rather|我宁愿|I'd rather walk than take a taxi.|我宁愿走路也不打车。|I'd rather not say.|我还是不说了。
+hedge|If you don't mind.|如果你不介意的话。|03|if you don't mind|如果你不介意|If you don't mind, I'll open the window.|如果你不介意，我开下窗。|If you don't mind, let's sit here.|不介意的话，我们坐这儿吧。
+hedge|I'm not sure about that.|这个我不太确定。|02|not sure about that|不太确定|I'm not sure about that, to be honest.|说实话，这个我不太确定。|I'm not sure about that plan.|那个计划我不太确定。
+hedge|Maybe later.|也许以后吧。|02|maybe later|也许以后|Maybe later, I'm busy now.|也许以后吧，我现在忙。|Maybe later, after dinner.|也许以后吧，晚饭后。
+hedge|My bad.|我的错。/不好意思。|05,02|my bad|我的错|My bad, I forgot to call.|我的错，我忘了打电话。|My bad, wrong number.|不好意思，打错了。
+hedge|No offense.|别介意。/没有冒犯的意思。|02|no offense|别介意|No offense, but this is too loud.|别介意，但这太吵了。|No offense, I just don't like it.|没别的意思，我只是不喜欢。
+
+# ---------- 数量时间频率提问 ----------
+ask|How long does it take?|要多久？|06|how long does it take|要多久|How long does it take to get there?|到那儿要多久？|How long does it take to cook?|做这个要多久？
+ask|How far is it?|有多远？|06|how far is it|有多远|How far is it from here?|离这儿有多远？|How far is it to the beach?|到海滩有多远？
+ask|How many people are coming?|有多少人来？|06|how many people|多少人|How many people are coming to the party?|有多少人来参加聚会？|How many people are in your family?|你家有几口人？
+ask|How often do you go?|你多久去一次？|06|how often|多久一次|How often do you go to the gym?|你多久去一次健身房？|How often do you see her?|你多久见她一次？
+ask|What time does it open?|几点开门？|06,11|what time does it open|几点开门|What time does it open on Sundays?|周日几点开门？|Excuse me, what time does it open?|打扰一下，几点开门？
+ask|How long have you been here?|你在这儿多久了？|06|how long have you been|你…多久了|How long have you been in Beijing?|你在北京多久了？|How long have you been waiting?|你等了多久了？
+ask|How much time do we have?|我们还有多少时间？|06,11|how much time|多少时间|How much time do we have left?|我们还剩多少时间？|How much time do you need?|你需要多少时间？
+ask|How many do you want?|你要几个？|06|how many do you want|你要几个|How many do you want to buy?|你想买几个？|How many do you want, two or three?|你要几个，两个还是三个？
+ask|How often should I take this?|这个多久吃一次？|06,09|how often should I take|多久吃一次|How often should I take this medicine?|这药多久吃一次？|How often should I take the pills?|这些药片多久吃一次？
+
+# ---------- 电话 / 线上 / 职场 ----------
+call|Can I call you back?|我能回头给你打吗？|03,10|call you back|回头打电话|Can I call you back in ten minutes?|我十分钟后给你回电话行吗？|Can I call you back later?|我晚点回你电话行吗？
+call|I'll email you later.|我晚点给你发邮件。|15,07|email you|给你发邮件|I'll email you later today.|我今天晚点给你发邮件。|I'll email you the details.|我把细节发邮件给你。
+call|Sorry, I missed your call.|抱歉，没接到你电话。|02,10|missed your call|没接到你电话|Sorry, I missed your call. I was driving.|抱歉，没接到你电话，我在开车。|Sorry, I missed your call last night.|抱歉，昨晚没接到你电话。
+call|Hi, this is Mike.|你好，我是迈克。|01,10|this is|我是（电话里）|Hi, this is Mike from the office.|你好，我是办公室的迈克。|Hello, this is Mike speaking.|你好，我是迈克。
+call|Could you send me the link?|你能把链接发我吗？|03,07|send me the link|把链接发给我|Could you send me the link to the meeting?|能发我会议链接吗？|Could you send me the link again?|能再发我一次链接吗？
+call|The meeting is at three.|会议三点开始。|07,11|the meeting is at|会议在…|The meeting is at three tomorrow.|会议明天三点。|The meeting is at ten in the morning.|会议上午十点。
+call|I'll be there in five minutes.|我五分钟到。|15,08|in five minutes|五分钟内|I'll be there in five minutes, sorry.|我五分钟到，抱歉。|Wait, I'll be there in five minutes.|等等，我五分钟就到。
+call|Let me check my calendar.|我看看日程。|03,07|check my calendar|看日程|Let me check my calendar first.|我先看看日程。|Let me check my calendar and get back to you.|我查下日程再回复你。
+call|Sorry, I have to take this call.|抱歉，我得接个电话。|02,10|take this call|接这个电话|Sorry, I have to take this call. Can I call you back?|抱歉，我得接个电话，回头打给你行吗？|Sorry, I have to take this call, it's urgent.|抱歉，我得接个电话，急事。
+call|Can you hear me now?|现在能听见吗？|06,10|hear me|听见我|Can you hear me now? The signal is bad.|现在能听见吗？信号不好。|Can you hear me okay?|你能听清我吗？
+
+# ---------- 现代生活：手机 / WiFi / 消息 ----------
+modern|What's the WiFi password?|WiFi 密码是多少？|06,10|WiFi password|WiFi 密码|What's the WiFi password here?|这里的 WiFi 密码是多少？|What's the WiFi password for the room?|房间的 WiFi 密码是多少？
+modern|Is there free WiFi here?|这里有免费 WiFi 吗？|06,08|free WiFi|免费 WiFi|Is there free WiFi here?|这里有免费 WiFi 吗？|Is there free WiFi in the room?|房间有免费 WiFi 吗？
+modern|My phone is running out of battery.|我手机快没电了。|14,10|running out of battery|快没电了|My phone is running out of battery. Can I charge it here?|我手机快没电了，能在这儿充电吗？|My phone is running out of battery, let's hurry.|我手机快没电了，快点吧。
+modern|Do you have a charger?|你有充电器吗？|03,10|charger|充电器|Do you have a charger for my phone?|你有我的手机充电器吗？|Do you have a charger I can borrow?|你有充电器能借我吗？
+modern|Can I charge my phone here?|我能在这儿充电吗？|03,08|charge my phone|给手机充电|Can I charge my phone here?|我能在这儿充电吗？|Can I charge my phone at the counter?|我能在柜台充电吗？
+modern|I can't get a signal.|我没信号。|14,10|get a signal|有信号|I can't get a signal in the basement.|我在地下室没信号。|I can't get a signal here.|我这儿没信号。
+modern|My phone is dead.|我手机没电了。|14,10|phone is dead|手机没电了|My phone is dead. Can I use yours?|我手机没电了，能用你的吗？|My phone is dead again.|我手机又没电了。
+modern|I'll text you when I get there.|到了我给你发消息。|15,10|text you|给你发消息|I'll text you when I get there.|到了我给你发消息。|I'll text you when I'm on my way.|我上路了给你发消息。
+modern|Just text me.|给我发个消息就行。|03,10|text me|给我发消息|Just text me the address.|把地址发我消息就行。|Just text me when you're free.|你有空给我发个消息就行。
+modern|I sent you a message.|我给你发了条消息。|13,10|sent you a message|给你发了消息|I sent you a message about the meeting.|我给你发了关于会议的消息。|I sent you a message this morning.|我今早给你发了条消息。
+modern|Did you get my message?|你收到我的消息了吗？|06,10|get my message|收到我的消息|Did you get my message last night?|你收到我昨晚的消息了吗？|Did you get my message about dinner?|你收到我关于晚饭的消息了吗？
+modern|Add me on WeChat.|加我微信。|03,10|add me on WeChat|加我微信|Add me on WeChat and I'll send you the photo.|加我微信，我把照片发你。|Add me on WeChat, my name is Mike.|加我微信，我叫迈克。
+modern|Can you scan this QR code?|你能扫一下这个二维码吗？|03,08|scan this QR code|扫这个二维码|Can you scan this QR code to pay?|你扫这个二维码付款行吗？|Can you scan this QR code and check in?|你扫这个二维码签到行吗？
+modern|Just scan the code.|扫一下码就行。|03,08|scan the code|扫码|Just scan the code and you're in.|扫一下码就能进。|Just scan the code to pay.|扫码就能付款。
+modern|I don't have internet.|我没网。|14,10|have internet|有网络|I don't have internet on my phone.|我手机没网。|Sorry, I don't have internet here.|抱歉，我这儿没网。
+modern|The internet is really slow.|网太慢了。|14,10|really slow|真的很慢|The internet is really slow today.|今天网太慢了。|The internet is really slow in this hotel.|这家酒店的网太慢了。
+modern|Can you download it for me?|你能帮我下载吗？|03,10|download it|下载它|Can you download it for me before the trip?|你能在出发前帮我下载好吗？|Can you download it for me? I don't know how.|你能帮我下载吗？我不会。
+modern|I forgot my password.|我忘记密码了。|14,10|forgot my password|忘记密码|I forgot my password again.|我又忘密码了。|I forgot my password for the app.|我忘了这个 App 的密码。
+modern|I can't log in.|我登录不上。|14,10|log in|登录|I can't log in to my account.|我登录不上账号。|I can't log in. It says wrong password.|我登录不上，提示密码错误。
+modern|The app keeps crashing.|这个 App 老是闪退。|14,10|keeps crashing|老是闪退|The app keeps crashing on my phone.|这 App 在我手机上老是闪退。|The app keeps crashing when I pay.|这 App 一付款就闪退。
+modern|Can you send me the file?|你能把文件发我吗？|03,07|send me the file|把文件发我|Can you send me the file by email?|你能把文件发我邮箱吗？|Can you send me the file again?|你能再发一次文件吗？
+modern|I'll send you the photo.|我把照片发你。|15,10|send you the photo|把照片发你|I'll send you the photo tonight.|我今晚把照片发你。|I'll send you the photo by email.|我把照片发你邮箱。
+modern|Let me take a picture.|我拍张照。|03,10|take a picture|拍照|Let me take a picture of the sign.|我拍一下这个指示牌。|Let me take a picture of you.|我给你拍张照。
+modern|Can you forward it to me?|你能转发给我吗？|03,10|forward it to me|转发给我|Can you forward it to me on WeChat?|你能在微信转发给我吗？|Can you forward it to me? Thanks.|你能转发给我吗？谢谢。
+modern|I don't have the app.|我没装这个 App。|14,10|have the app|有 App|I don't have the app on my phone.|我手机上没装这个 App。|I don't have the app, can I use the website?|我没装这个 App，能用网页吗？
+
+# ---------- 现代生活：支付 / 打车 / 外卖 / 快递 ----------
+modern|Can I pay by card?|能刷卡吗？|06,08|pay by card|刷卡付款|Can I pay by card here?|这儿能刷卡吗？|Can I pay by card or only cash?|能刷卡还是只能付现金？
+modern|Can I pay with my phone?|能手机支付吗？|06,08|pay with my phone|手机支付|Can I pay with my phone here?|这儿能手机支付吗？|Can I pay with my phone or do you need cash?|能手机支付吗，还是要现金？
+modern|Do you take cash?|收现金吗？|06,08|take cash|收现金|Do you take cash here?|这儿收现金吗？|Do you take cash or card?|你们收现金还是刷卡？
+modern|Can you send me the location?|你能把位置发给我吗？|03,08|send me the location|把位置发我|Can you send me the location of the hotel?|你能把酒店位置发我吗？|Can you send me the location on WeChat?|你能在微信发我位置吗？
+modern|I'm booking a taxi.|我在叫车。|13,08|booking a taxi|叫车|I'm booking a taxi to the airport.|我在叫去机场的车。|I'm booking a taxi on the app.|我在 App 上叫车。
+modern|The driver is two minutes away.|司机还有两分钟到。|14,08|minutes away|还有…分钟到|The driver is two minutes away.|司机还有两分钟到。|The driver is five minutes away.|司机还有五分钟到。
+modern|I ordered food online.|我在网上点了餐。|13,09|ordered food online|在网上点餐|I ordered food online for dinner.|我晚饭在网上点了餐。|I ordered food online, it's on the way.|我点了外卖，马上到。
+modern|Can I get it delivered?|能送到吗？/能送外卖吗？|06,08|get it delivered|送到/送货上门|Can I get it delivered to my hotel?|能送到我酒店吗？|Can I get it delivered tonight?|今晚能送到吗？
+modern|How long is the delivery?|配送要多久？|06,09|the delivery|配送|How long is the delivery to the hotel?|送到酒店要多久？|How long is the delivery, about an hour?|配送要多久，大概一小时？
+modern|Do you deliver?|你们送外卖吗？/送货吗？|06,09|deliver|送货/送外卖|Do you deliver to this area?|你们这片送吗？|Do you deliver at night?|你们晚上送吗？
+modern|Where can I pick up my package?|我在哪儿取包裹？|06,08|pick up my package|取包裹|Where can I pick up my package?|我在哪儿取包裹？|Where can I pick up my package, at the front desk?|我在哪儿取包裹，前台吗？
+modern|I'm expecting a package.|我在等一个包裹。|14,08|expecting a package|等包裹|I'm expecting a package today.|我今天有个包裹到。|I'm expecting a package from the US.|我在等一个美国寄来的包裹。
+modern|Can you check my order?|能帮我查一下订单吗？|03,08|check my order|查订单|Can you check my order, please?|能帮我查一下订单吗？|Can you check my order? I think it's missing.|能查一下我的订单吗？好像少东西了。
+modern|Could you cancel my order?|能取消我的订单吗？|03,08|cancel my order|取消订单|Could you cancel my order, please?|能取消我的订单吗？|Could you cancel my order? I ordered the wrong one.|能取消我的订单吗？我点错了。
+
+# ---------- 出国旅游：机场 / 出入境 ----------
+travel|Where is the check-in counter?|值机柜台在哪儿？|08,06|check-in counter|值机柜台|Where is the check-in counter for this flight?|这趟航班的值机柜台在哪儿？|Where is the check-in counter for international flights?|国际航班的值机柜台在哪儿？
+travel|I'd like to check in for my flight.|我要办理航班值机。|03,08|check in|办理值机|I'd like to check in for my flight to Tokyo.|我要办理去东京的航班值机。|I'd like to check in for my flight. Here's my passport.|我要办航班值机，这是我的护照。
+travel|Can I have a window seat?|能给我个靠窗的座位吗？|06,08|window seat|靠窗座位|Can I have a window seat, please?|能给我个靠窗的座位吗？|Can I have a window seat or an aisle seat?|能给我靠窗或靠过道的座位吗？
+travel|Where is the boarding gate?|登机口在哪儿？|08,06|boarding gate|登机口|Where is the boarding gate for this flight?|这趟航班的登机口在哪儿？|Where is the boarding gate? I'm in a hurry.|登机口在哪儿？我赶时间。
+travel|How long is the flight?|飞多久？|08,06|how long is the flight|飞多久|How long is the flight to Tokyo?|到东京飞多久？|How long is the flight, about ten hours?|飞多久，大概十小时？
+travel|Is this the line for security?|这是安检的队伍吗？|08,06|line for security|安检队伍|Is this the line for security?|这是安检的队伍吗？|Is this the line for security or for check-in?|这是安检队还是值机队？
+travel|I'm here on vacation.|我是来度假的。|08,01|on vacation|度假|I'm here on vacation for two weeks.|我来度假两周。|I'm here on vacation with my family.|我和家人来这儿度假。
+travel|I'm staying for a week.|我待一周。|08,11|staying for a week|待一周|I'm staying for a week in Beijing.|我在北京待一周。|I'm staying for a week, then going home.|我待一周，然后回家。
+travel|I have nothing to declare.|我没有要申报的东西。|08|nothing to declare|没有要申报的|I have nothing to declare.|我没有要申报的东西。|I have nothing to declare except some gifts.|除了些礼物，我没有要申报的。
+travel|Where do I pick up my luggage?|我在哪儿取行李？|08,06|pick up my luggage|取行李|Where do I pick up my luggage?|我在哪儿取行李？|Where do I pick up my luggage after the flight?|下飞机后我在哪儿取行李？
+travel|I think my luggage is missing.|我的行李好像不见了。|08,05|my luggage is missing|行李不见了|I think my luggage is missing.|我的行李好像不见了。|I think my luggage is missing. Who should I talk to?|我行李好像不见了，该找谁？
+travel|Where can I get a SIM card?|我在哪儿能买到电话卡？|08,06|SIM card|电话卡|Where can I get a SIM card at the airport?|机场哪儿能买到电话卡？|Where can I get a SIM card for my phone?|我手机去哪儿买电话卡？
+travel|How do I get to the city center?|市中心怎么走？|08,06|get to the city center|去市中心|How do I get to the city center from here?|从这儿怎么去市中心？|How do I get to the city center by train?|坐火车怎么去市中心？
+
+# ---------- 出国旅游：酒店 ----------
+hotel|I have a reservation.|我有预订。|08|have a reservation|有预订|I have a reservation under the name Zhao.|我有预订，姓赵。|I have a reservation for two nights.|我订了两晚。
+hotel|I'd like to check in, please.|我要办入住。|03,08|check in|办理入住|I'd like to check in, please.|我要办入住。|I'd like to check in. Here's my ID.|我要办入住，这是我的证件。
+hotel|Is breakfast included?|含早餐吗？|08,06|breakfast included|含早餐|Is breakfast included in the price?|价格含早餐吗？|Is breakfast included for two people?|两人的早餐包括吗？
+hotel|What time is check-out?|几点退房？|08,06|what time is check-out|几点退房|What time is check-out tomorrow?|明天几点退房？|What time is check-out, eleven or twelve?|几点退房，十一点还是十二点？
+hotel|Can I leave my bags here?|我能把行李放这儿吗？|03,08|leave my bags|放行李|Can I leave my bags here after check-out?|退房后我能把行李放这儿吗？|Can I leave my bags here for an hour?|我能把行李放这儿一小时吗？
+hotel|Could I get a wake-up call?|能叫早吗？|03,08|wake-up call|叫早电话|Could I get a wake-up call at seven?|能七点叫我起床吗？|Could I get a wake-up call tomorrow morning?|明早能叫早吗？
+hotel|The room key doesn't work.|房卡不好使。|14,08|room key|房卡|The room key doesn't work. Can you help?|房卡不好使，能帮我看下吗？|The room key doesn't work on the door.|房卡开不了门。
+hotel|Can I change rooms?|能换个房间吗？|03,08|change rooms|换房间|Can I change rooms? Mine is too noisy.|能换个房间吗？我这间太吵。|Can I change rooms to a quieter one?|能换个安静点的房间吗？
+hotel|The air conditioner isn't working.|空调坏了。|14,08|air conditioner|空调|The air conditioner isn't working in my room.|我房间的空调坏了。|The air conditioner isn't working. Can you check it?|空调坏了，能来看看吗？
+hotel|Could you call a taxi for me?|能帮我叫辆出租车吗？|03,08|call a taxi|叫出租车|Could you call a taxi for me to the airport?|能帮我叫辆去机场的出租车吗？|Could you call a taxi for me? Thanks.|能帮我叫辆出租车吗？谢谢。
+
+# ---------- 出国旅游：餐饮 ----------
+food|Can I see the menu?|能看一下菜单吗？|03,09|see the menu|看菜单|Can I see the menu, please?|能看一下菜单吗？|Can I see the menu in English?|有英文菜单能看一下吗？
+food|What do you recommend?|你推荐什么？|06,09|recommend|推荐|What do you recommend here?|你们这儿推荐什么？|What do you recommend for two people?|两个人你推荐什么？
+food|I'm allergic to peanuts.|我对花生过敏。|09|allergic to|对…过敏|I'm allergic to peanuts and nuts.|我对花生和坚果过敏。|I'm allergic to seafood, is this safe?|我对海鲜过敏，这个能吃吗？
+food|I'm a vegetarian.|我吃素。|09|vegetarian|素食者|I'm a vegetarian. Are there any meat-free dishes?|我吃素，有素菜吗？|I'm a vegetarian, no meat please.|我吃素，不要肉。
+food|Could I have this without onions?|这个能不要洋葱吗？|03,09|without onions|不要洋葱|Could I have this without onions?|这个能不放洋葱吗？|Could I have this without onions and garlic?|这个能不放洋葱和大蒜吗？
+food|Is there a table for two?|有两人的位子吗？|09,06|table for two|两人位|Is there a table for two?|有两人的位子吗？|Is there a table for two near the window?|窗边有两人的位子吗？
+food|Could we sit outside?|我们能坐外面吗？|03,09|sit outside|坐外面|Could we sit outside?|我们能坐外面吗？|Could we sit outside if it's not too cold?|不太冷的话我们能坐外面吗？
+food|For here or to go?|在这儿吃还是带走？|09,06|for here or to go|堂食还是外带|For here or to go? — To go, please.|在这儿吃还是带走？——带走。|For here or to go? — For here.|在这儿吃还是带走？——在这儿吃。
+food|Can we have the bill, please?|能买单吗？|03,09|the bill|账单|Can we have the bill, please?|能买单吗？|Can we have the bill, please? We're in a hurry.|能买单吗？我们赶时间。
+food|Can I pay separately?|能分开付吗？|08,06|pay separately|分开付|Can I pay separately?|能分开付吗？|Can I pay separately? We split the bill.|能分开付吗？我们分摊。
+food|Could we have some water, please?|能给我们倒点水吗？|03,09|some water|水|Could we have some water, please?|能给我们倒点水吗？|Could we have some water for the table, please?|能给这桌倒点水吗？
+food|This isn't what I ordered.|这不是我点的。|05,09|what I ordered|我点的|This isn't what I ordered. I asked for chicken.|这不是我点的，我要的是鸡肉。|This isn't what I ordered, sorry.|这不是我点的，不好意思。
+food|Can I get a refill?|能续杯吗？|09,06|refill|续杯|Can I get a refill on this coffee?|这杯咖啡能续吗？|Can I get a refill, please?|能续杯吗？
+
+# ---------- 出国旅游：购物 ----------
+shop|Can I try this on?|我能试穿吗？|08,06|try this on|试穿|Can I try this on?|我能试穿吗？|Can I try this on in a bigger size?|这个能拿大一号试穿吗？
+shop|Do you have this in a smaller size?|有小一点的码吗？|08,06|smaller size|小一点的码|Do you have this in a smaller size?|有小一点的码吗？|Do you have this in a smaller size or a larger size?|有小码或大码吗？
+shop|Do you have this in another color?|有别的颜色吗？|08,06|another color|别的颜色|Do you have this in another color?|有别的颜色吗？|Do you have this in another color, like blue?|有别的颜色吗，比如蓝色？
+shop|Can I get a tax refund?|能退税吗？|08,06|tax refund|退税|Can I get a tax refund on this?|这个能退税吗？|Can I get a tax refund at the airport?|到机场能退税吗？
+shop|Is this on sale?|这个打折吗？|08,06|on sale|打折|Is this on sale this week?|这个这周打折吗？|Is this on sale or full price?|这是打折还是原价？
+shop|Can I get a receipt?|能给我小票吗？|08,03|receipt|小票|Can I get a receipt, please?|能给我小票吗？|Can I get a receipt for the refund?|能给我退税用的小票吗？
+shop|Can I return this?|这个能退吗？|08,06|return this|退这个|Can I return this without the receipt?|没小票能退这个吗？|Can I return this if it doesn't fit?|不合适能退吗？
+shop|Where is the fitting room?|试衣间在哪儿？|08,06|fitting room|试衣间|Where is the fitting room?|试衣间在哪儿？|Where is the fitting room for women?|女试衣间在哪儿？
+shop|Could you wrap it for me?|能帮我包起来吗？|03,08|wrap it|包起来|Could you wrap it for me? It's a gift.|能帮我包起来吗？是个礼物。|Could you wrap it for me, please?|能帮我包一下吗？
+
+# ---------- 出国旅游：交通 / 问路 ----------
+way|Where is the nearest subway station?|最近的地铁站在哪儿？|08,06|nearest subway station|最近的地铁站|Where is the nearest subway station?|最近的地铁站在哪儿？|Where is the nearest subway station from here?|离这儿最近的地铁站在哪儿？
+way|Which line goes to the airport?|哪条线去机场？|08,06|which line|哪条线|Which line goes to the airport?|哪条线去机场？|Which line goes to the city center?|哪条线去市中心？
+way|Do I need to change trains?|要换乘吗？|08,06|change trains|换乘|Do I need to change trains?|要换乘吗？|Do I need to change trains at Central Station?|要在中央站换乘吗？
+way|How much is a ticket?|票多少钱？|08,06|how much is a ticket|票多少钱|How much is a ticket to the airport?|到机场的票多少钱？|How much is a ticket for one day?|一日票多少钱？
+way|Could you take me to this address?|能带我去这个地址吗？|03,08|this address|这个地址|Could you take me to this address?|能带我去这个地址吗？|Could you take me to this address, please?|能麻烦带我去这个地址吗？
+way|Can you drop me off here?|能在这儿停一下吗？|03,08|drop me off|让我下车|Can you drop me off here?|能在这儿停一下吗？|Can you drop me off at the next corner?|能下个路口放我下来吗？
+way|Is it within walking distance?|走路能到吗？|08,06|walking distance|步行距离|Is it within walking distance?|走路能到吗？|Is it within walking distance from the hotel?|从酒店走路能到吗？
+way|Could you show me on the map?|能在地图上指给我看吗？|03,08|show me on the map|在地图上指给我看|Could you show me on the map?|能在地图上指给我看吗？|Could you show me on the map where I am?|能在地图上指给我看我在哪儿吗？
+way|How do I get there?|怎么去那儿？|08,06|how do I get there|怎么去那儿|How do I get there from here?|从这儿怎么去那儿？|How do I get there by bus?|坐公交怎么去那儿？
+
+# ---------- 出国旅游：紧急 / 听不懂 ----------
+help|Could you write it down?|能写下来吗？|03,06|write it down|写下来|Could you write it down for me?|能帮我写下来吗？|Could you write it down in English?|能用英文写下来吗？
+help|I need a doctor.|我需要看医生。|03,09|need a doctor|需要看医生|I need a doctor. Is there one nearby?|我需要看医生，附近有吗？|I need a doctor, please help.|我需要看医生，请帮帮忙。
+help|Please call the police.|请报警。|03,08|call the police|报警|Please call the police right now.|请马上报警。|Please call the police. My wallet was stolen.|请报警，我的钱包被偷了。
+help|I lost my wallet.|我丢钱包了。|05,08|lost my wallet|丢了钱包|I lost my wallet. What should I do?|我丢了钱包，该怎么办？|I lost my wallet on the subway.|我在地铁上丢了钱包。
+help|I need help.|我需要帮助。|03,08|need help|需要帮助|I need help, please.|我需要帮助。|I need help finding my hotel.|我需要帮忙找到我的酒店。
+help|Where is the nearest hospital?|最近的医院在哪儿？|09,06|nearest hospital|最近的医院|Where is the nearest hospital?|最近的医院在哪儿？|Where is the nearest hospital from here?|离这儿最近的医院在哪儿？
+help|I feel sick.|我不舒服。/我想吐。|05,09|feel sick|不舒服|I feel sick. Can I sit down?|我不舒服，能坐一下吗？|I feel sick after eating that.|吃完那个我不舒服。

@@ -28,7 +28,7 @@ ARP = {
     'NG': 'ŋ', 'P': 'p', 'R': 'ɹ', 'S': 's', 'SH': 'ʃ', 'T': 't',
     'TH': 'θ', 'V': 'v', 'W': 'w', 'Y': 'j', 'Z': 'z', 'ZH': 'ʒ',
 }
-EXTRA = {'stomachache': 'ˈstʌməkˌeɪk'}
+EXTRA = {'stomachache': 'ˈstʌməkˌeɪk', 'wechat': 'ˈwiˌtʃæt', 'qr': 'ˌkjuˈɑr'}
 STOPS = ('p', 'b', 't', 'd', 'k', 'ɡ')
 WORD_RE = re.compile(r"^[a-z][a-z']*$")
 
@@ -80,24 +80,30 @@ def main():
     freq_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE, '.rebuild', 'en_50k.txt')
     top_n = int(sys.argv[2]) if len(sys.argv) > 2 else 20000
     out = {}
-    rank = 0
-    seen = set()
-    with io.open(freq_path, encoding='utf-8') as f:
-        for line in f:
-            parts = line.split()
-            if not parts:
-                continue
-            w = parts[0].lower()
-            if w in seen or not WORD_RE.match(w):
-                continue
-            seen.add(w)
-            # 词频表里排在前 top_n 的有效英文词；命中 CMUdict 的收进词典
-            if rank >= top_n:
-                continue
-            rank += 1
-            ipa = lookup(w)
-            if ipa:
-                out[w] = ipa
+    if os.path.exists(freq_path):
+        rank = 0
+        seen = set()
+        with io.open(freq_path, encoding='utf-8') as f:
+            for line in f:
+                parts = line.split()
+                if not parts:
+                    continue
+                w = parts[0].lower()
+                if w in seen or not WORD_RE.match(w):
+                    continue
+                seen.add(w)
+                # 词频表里排在前 top_n 的有效英文词；命中 CMUdict 的收进词典
+                if rank >= top_n:
+                    continue
+                rank += 1
+                ipa = lookup(w)
+                if ipa:
+                    out[w] = ipa
+    else:
+        # 没带词频表时：沿用现有 en_ipa.js 的全量词表，只补句库新词，不缩小已有词表
+        src = io.open(os.path.join(BASE, 'en_ipa.js'), encoding='utf-8').read()
+        out, _ = json.JSONDecoder().raw_decode(src[src.index('{'):])
+        print('未找到词频表，沿用现有词表并在其基础上补充句库词')
     # 并入句库词，防止翻译结果命中原句时个别词查不到
     for w in sorted(lib_words()):
         if w not in out:

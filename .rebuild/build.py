@@ -201,6 +201,25 @@ for i, o in enumerate(orig, 1):
     out.append({'num': i, 'en': en, 'zh': zh, 'cats': b['cats'], 'simple': True,
                 'key': b['key'], 'keyZh': b['keyZh'], 'examples': b['examples'], 'tip': tip})
 
+# 追加 new_phrases.txt：后续新增句统一走这个批次（group|en|zh|cats|key|keyZh|ex1en|ex1zh|ex2en|ex2zh）
+# 规则：只收「生活常用」级（日常口语能直接用）；校验/单跑用 add_phrases.py
+npath = os.path.join(BASE, 'new_phrases.txt')
+if os.path.exists(npath):
+    nxt = max(e['num'] for e in out) + 1
+    for raw in io.open(npath, encoding='utf-8'):
+        sline = raw.strip()
+        if not sline or sline.startswith('#'):
+            continue
+        p = [x.strip() for x in sline.split('|')]
+        assert len(p) == 10, sline[:60]
+        _g, en, zh, codes_s, key, kzh, e1, z1, e2, z2 = p
+        codes = codes_s.split(',')
+        assert all(c in CODES for c in codes), codes
+        out.append({'num': nxt, 'en': en, 'zh': zh, 'cats': codes, 'simple': True, 'key': key, 'keyZh': kzh,
+                    'examples': [{'en': e1, 'zh': z1}, {'en': e2, 'zh': z2}],
+                    'tip': f'核心词块：{key}（{kzh}）。把这个词块当成一个整体记，后面两句例句只是换了场景和搭配，词块原样出现。'})
+        nxt += 1
+
 js = 'window.EXTRA_PHRASES = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n'
 io.open(os.path.join(OUT, 'extra.js'), 'w', encoding='utf-8', newline='\n').write(js)
 

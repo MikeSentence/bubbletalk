@@ -46,6 +46,8 @@ FUNC = set(WEAK) | {'is', 'he', 'she', 'it', 'we', 'they', 'you', 'your',
 EXTRA_LEX = {
     'bai': 'baɪ', 'li': 'li', 'prof': 'prɑf',
     'stomachache': 'ˈstʌməkˌeɪk',
+    'wechat': 'ˈwiˌtʃæt',
+    'qr': 'ˌkjuˈɑr',
 }
 TOKEN_RE = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?|[.,!?;:]")
 
